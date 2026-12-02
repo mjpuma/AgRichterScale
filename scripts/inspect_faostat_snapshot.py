@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Inspect an existing FAOSTAT snapshot before choosing the end-year cutoff."""
 import argparse
+import os
 import csv
 import json
 from collections import Counter, defaultdict
@@ -62,9 +63,14 @@ def main():
     sibling = root.parent / "FoodShockCascadeModel" / "inputs"
     candidates = [sibling/"faostat_bulk_cache"/"production.zip",
                   sibling/"Production_Crops_Livestock_E_All_Data_(Normalized).csv"]
+    shared = os.environ.get("FAOSTAT_DATA_DIR")
+    if shared:
+        snapshot = Path(shared).expanduser() / "raw" / os.environ.get("FAOSTAT_SNAPSHOT", "2026-11-19")
+        candidates = [snapshot / "production.zip",
+                      snapshot / "Production_Crops_Livestock_E_All_Data_(Normalized).csv"]
     path = args.source or next((p for p in candidates if p.is_file()), None)
     if path is None:
-        p.error("No sibling repository snapshot found; supply original ZIP or CSV path")
+        p.error("No configured or legacy FAOSTAT snapshot found; supply original ZIP or CSV path")
     audit = inspect(path, args.encoding)
     args.out.parent.mkdir(parents=True, exist_ok=True)
     with args.out.open("x", encoding="utf-8") as f:
