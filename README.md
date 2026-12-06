@@ -140,4 +140,13 @@ Detailed documentation for the codebase and methodologies can be found in `archi
 
 [Insert License Information Here]
 
+## FoodNutritionDB energy reporting
 
+The [FoodNutritionDB reporter](https://github.com/mjpuma/FoodNutritionDB/blob/fe397b5b00f0402e2688efc5798130115d51447d/docs/model-energy-reporting.md#agrichterscale) can annotate the raw FAOSTAT wheat and maize production context. From this repository, with FoodNutritionDB checked out alongside it:
+
+```sh
+python ../FoodNutritionDB/scripts/report_model_energy.py agrichter \
+  ancillary/faostat_event_link_rows_v1.csv agrichter_energy.csv
+```
+
+These are national production equivalents, not event losses. Existing historical tables already expressed in kcal are unchanged.
