@@ -150,3 +150,5 @@ python ../FoodNutritionDB/scripts/report_model_energy.py agrichter \
 ```
 
 These are national production equivalents, not event losses. Existing historical tables already expressed in kcal are unchanged.
+
+See [Research Model Connections](https://mjpuma.github.io/model-connections.html) for the cross-project map.
