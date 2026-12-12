@@ -1,0 +1,50 @@
+# Laki 1783 footprint check (December 2026)
+
+The plotted Laki1783 point uses the workbook footprint in `ancillary/DisruptionCountry.xls` and `ancillary/DisruptionStateProvince.xls`: 26 countries (whole China, Russia, Japan, Egypt and most of Europe) plus 9 Indian states. Its all-grain exposure is 1.74× the 3-month buffer and 1.46× Total Stocks. The workbook names no source for these places. This note checks each place against what the opened sources say. The workbook and the registry are not edited.
+
+Place-by-place evidence is in [`ancillary/laki_footprint_evidence_v1.csv`](../ancillary/laki_footprint_evidence_v1.csv).
+
+## What the sources support
+
+| Place | 1783–84 shortfall in a source | Tied to Laki? | Disposition |
+|---|---|---|---|
+| Iceland | Yes: hay, grass and livestock lost; famine (Wieners and Hálfdanarson 2024; Kleemann 2023) | Yes | traced |
+| Egypt | Yes: Nile flood too low in 1783 and 1784; famine in late 1784 (Volney, via Oman et al. 2006) | Model only; 1782 was also a low year, before the eruption | traced, contested |
+| India, 8 Chalisa states | Yes: Chalisa famine in Delhi, present Uttar Pradesh, Punjab, Rajputana, Kashmir | Contested: weak monsoon (Oman et al. 2006) or 1780s El Niño (Grove 2007) | traced, contested |
+| India, Chhattisgarh | No source places the famine in central India | No | unsupported |
+| China | Yes, only regionally: North China Plain drought in 1784, spreading to the Yangtze in 1785 (Gao et al. 2021) | Yes by reconstruction; a concurrent El Niño offset the drought in 1783–84 | whole country unsupported; North China Plain traced, contested |
+| Japan | Yes: Tenmei famine, worst in Tōhoku | Weak: Asama and Iwaki eruptions and a decline since the 1770s are the named causes | other cause |
+| Denmark, Sweden | Yes: harvest failure | No: the drought came before the eruption (Collet et al. 2026 preprint) | other cause |
+| Norway, Finland | None quantified | No | unsupported |
+| West and central Europe (16 countries) | No: "no evidence for harvest failure in 1783 in west and central Europe" (Wieners and Hálfdanarson 2024, §6.2); June leaf damage recovered (Kleemann 2023, pp. 119–124) | Haze damaged leaves only. The cold winter of 1783–84 is put down to negative NAO plus El Niño (D'Arrigo et al. 2011) | contradicted |
+| Russia | No source found | No | unsupported |
+
+## What it does to the plotted point
+
+All-grain, from `results/laki_footprint_sensitivity_repo_only.csv`. These two variants drop whole countries, so they are exact from the July-merge points (China and Russia are the single-country ChineseFamine1960 and SovietFamine1921 footprints).
+
+| Footprint | Harvested area (Mha) | Magnitude | × 3-month buffer | × Total Stocks |
+|---|---|---|---|---|
+| Workbook (plotted) | 229.5 | 6.36 | 1.74 | 1.46 |
+| Without China | 131.0 | 6.12 | 0.81 | 0.68 |
+| Without China and Russia | 87.1 | 5.94 | 0.63 | 0.53 |
+
+China alone is 2.19 × 10¹⁵ kcal, 53 percent of the workbook total and 0.93× the buffer by itself. No opened source ties whole-China grain to 1783–84. Without China, Laki is below the 3-month buffer.
+
+The traced variants (`traced_any_cause`, `traced_laki`, `iceland_only`) narrow China to the North China Plain and Japan to Tōhoku, so they need SPAM 2020:
+
+    python scripts/laki_footprint_sensitivity.py --spam-root "$AGRICHTER_SPAM_ROOT" --out results/laki_footprint_sensitivity.csv
+
+They will be smaller than "without China and Russia", because they also drop the 16 west and central European countries.
+
+## Wording
+
+Until the plotted point is changed, the manuscript should not say Laki's exposure exceeds the 3-month buffer without saying that the footprint is the workbook's, that 53 percent of it is China, and that no source places a 1783–84 grain shortfall across China or west and central Europe.
+
+## Still to open
+
+- Kleemann 2023, *A Mist Connection*, ch. 3, "The Harvest", p. 156 onward. Open access at library.oapen.org, which this session's network blocks. It covers the 1783 and possibly 1784 harvests in Europe.
+- Gao, Yang and Liu 2021, full text (province list for 1784). Open access, but ScienceDirect blocks automated reading.
+- Mooley and Pant 1981 (Indian drought, 1783) and Grove 2007, p. 80 (El Niño and the Chalisa famine).
+- Mikami and Tsukamura 1992, in Harrington (ed.), *The Year Without a Summer?* (Tōhoku 1783).
+- Damodaran et al. 2018, "The 1780s", *Palgrave Handbook of Climate History*, pp. 517–550: Egypt, India and Japan case studies. This chapter is the likeliest origin of the workbook's non-European places.

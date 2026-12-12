@@ -1,0 +1,13 @@
+crop,variant,harvest_area_2020_ha,production_2020_kcal,magnitude,x_3month_buffer,x_total_stocks,grid_cells,basis,what_it_tests
+allgrain,workbook,229494655.0,4.088652e+15,6.3608,1.74,1.463,,event_points_july_merge.csv minus single-country events,"The 26-country workbook footprint, as plotted."
+allgrain,minus_china,130963551.0,1.901906e+15,6.1172,0.809,0.68,,event_points_july_merge.csv minus single-country events,Workbook without China; no opened source ties whole-China grain to 1783-84.
+allgrain,minus_china_russia,87075983.0,1.491327e+15,5.9399,0.635,0.534,,event_points_july_merge.csv minus single-country events,Workbook without China and Russia; no source found for Russia.
+wheat,workbook,91608411.9,1.392321e+15,5.9619,,,,event_points_july_merge.csv minus single-country events,"The 26-country workbook footprint, as plotted."
+wheat,minus_china,68049225.9,9.416524e+14,5.8328,,,,event_points_july_merge.csv minus single-country events,Workbook without China; no opened source ties whole-China grain to 1783-84.
+wheat,minus_china_russia,39933855.9,6.784164e+14,5.6013,,,,event_points_july_merge.csv minus single-country events,Workbook without China and Russia; no source found for Russia.
+maize,workbook,53607091.1,1.205408e+15,5.7292,,,,event_points_july_merge.csv minus single-country events,"The 26-country workbook footprint, as plotted."
+maize,minus_china,11652763.1,2.633388e+14,5.0664,,,,event_points_july_merge.csv minus single-country events,Workbook without China; no opened source ties whole-China grain to 1783-84.
+maize,minus_china_russia,8939628.4,2.118342e+14,4.9513,,,,event_points_july_merge.csv minus single-country events,Workbook without China and Russia; no source found for Russia.
+rice,workbook,47656883.9,1.061346e+15,5.6781,,,,event_points_july_merge.csv minus single-country events,"The 26-country workbook footprint, as plotted."
+rice,minus_china,17759889.9,3.001667e+14,5.2494,,,,event_points_july_merge.csv minus single-country events,Workbook without China; no opened source ties whole-China grain to 1783-84.
+rice,minus_china_russia,17568907.6,2.961865e+14,5.2447,,,,event_points_july_merge.csv minus single-country events,Workbook without China and Russia; no source found for Russia.
