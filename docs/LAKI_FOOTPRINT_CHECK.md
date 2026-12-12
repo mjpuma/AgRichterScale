@@ -31,15 +31,24 @@ All-grain, from `results/laki_footprint_sensitivity_repo_only.csv`. These two va
 
 China alone is 2.19 × 10¹⁵ kcal, 53 percent of the workbook total and 0.93× the buffer by itself. No opened source ties whole-China grain to 1783–84. Without China, Laki is below the 3-month buffer.
 
-The traced variants (`traced_any_cause`, `traced_laki`, `iceland_only`) narrow China to the North China Plain and Japan to Tōhoku, so they need SPAM 2020:
+The traced variants narrow China to the North China Plain (Hebei, Shandong, Henan, Beijing, Tianjin) and Japan to Tōhoku, and use the 8 Chalisa states. They were run on SPAM 2020 V2r0 (`results/laki_footprint_sensitivity.csv`, reproducing the three rows above exactly):
 
-    python scripts/laki_footprint_sensitivity.py --spam-root "$AGRICHTER_SPAM_ROOT" --out results/laki_footprint_sensitivity.csv
+| Footprint | Harvested area (Mha) | Magnitude | × 3-month buffer | × Total Stocks |
+|---|---|---|---|---|
+| Documented 1783–84 shortfall, any cause | 64.6 | 5.81 | 0.49 | 0.41 |
+| Shortfall attributed to Laki (documents or model) | 61.9 | 5.79 | 0.46 | 0.39 |
+| Iceland only | 0 | – | 0 | 0 |
 
-They will be smaller than "without China and Russia", because they also drop the 16 west and central European countries.
+Only the workbook footprint is above the 3-month buffer. Mapping notes from the run:
+
+- SPAM spells Fukushima "Hukusima", so it is missing from `traced_any_cause`. Adding it moves all-grain from 0.485× to 0.486×.
+- SPAM has no Delhi unit under India, so Delhi adds nothing in any variant, the workbook one included.
+- Iceland has no SPAM grain cells. Its zero means no grain area, not no impact.
+- Liechtenstein and the Holy See have no FIPS mapping (workbook variants only).
 
 ## Wording
 
-Until the plotted point is changed, the manuscript should not say Laki's exposure exceeds the 3-month buffer without saying that the footprint is the workbook's, that 53 percent of it is China, and that no source places a 1783–84 grain shortfall across China or west and central Europe.
+Main.tex lines 47 and 88 and SI line 431 currently say Laki exceeds Total Stocks and the 3-month buffer. Until the plotted point is changed, the manuscript should not say Laki's exposure exceeds the 3-month buffer without saying that the footprint is the workbook's, that 53 percent of it is China, and that no source places a 1783–84 grain shortfall across China or west and central Europe.
 
 ## Still to open
 
