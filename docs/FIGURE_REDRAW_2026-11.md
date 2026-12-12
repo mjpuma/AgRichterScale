@@ -1,5 +1,7 @@
 # Figures 1–4 redraw (November 27, 2026)
 
+> **Superseded for Laki1783** by [FIGURE_REDRAW_2026-12.md](FIGURE_REDRAW_2026-12.md): Laki now plots on its source-traced footprint at 0.46× the 3-month buffer. The 1.74× below is the workbook footprint.
+
 Figures 1–4 were redrawn from main after PR 10 (parser fix), PR 12 (quantity label) and PR 13 (redraw gate). Every replaced image is kept beside the new one with a `_pre_fix` suffix. Observed losses were not filled and are not plotted. SPAM was not rerun; the same SPAM 2020 V2r0 files were read.
 
 ## Caption text

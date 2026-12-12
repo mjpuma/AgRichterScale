@@ -46,9 +46,27 @@ Only the workbook footprint is above the 3-month buffer. Mapping notes from the 
 - Iceland has no SPAM grain cells. Its zero means no grain area, not no impact.
 - Liechtenstein and the Holy See have no FIPS mapping (workbook variants only).
 
-## Wording
+## Decision (December 12, 2026)
 
-Main.tex lines 47 and 88 and SI line 431 currently say Laki exceeds Total Stocks and the 3-month buffer. Until the plotted point is changed, the manuscript should not say Laki's exposure exceeds the 3-month buffer without saying that the footprint is the workbook's, that 53 percent of it is China, and that no source places a 1783–84 grain shortfall across China or west and central Europe.
+Michael chose to plot Laki on the `traced_laki` footprint (0.46× the 3-month buffer), keeping the workbook footprint as an SI sensitivity row. See [FIGURE_REDRAW_2026-12.md](FIGURE_REDRAW_2026-12.md).
+
+## Wording for the manuscript
+
+Main.tex line 47, replace "the two largest (Great Drought 1876--78, Laki 1783) exceed the Total Stocks line" with:
+
+> the largest (Great Drought 1876--78) exceeds the Total Stocks line
+
+Main.tex line 88, replace "the 2020 exposure of the Great Drought (1876--78) and Laki (1783) footprints sits above that crossing (2.1 and 1.7 times the 3-month buffer), and China 1959--61 reaches 0.93 of it" with:
+
+> the 2020 exposure of the Great Drought (1876--78) footprint sits above that crossing (2.1 times the 3-month buffer); China 1959--61 reaches 0.93 of it, and Laki (1783), mapped only to places where sources tie a 1783--84 shortfall to the eruption, reaches 0.46 (1.7 on the catalogue's 26-country footprint; SI)
+
+Supplementary_Information.tex line 431, replace "Laki (1783) is above it only at full intensity, and" with:
+
+> Laki (1783), mapped to its source-traced footprint, reaches 0.46 of the buffer at full intensity, and
+
+New SI paragraph (Laki footprint):
+
+> The catalogue footprint for the Laki eruption (1783--84) listed 26 countries and nine Indian states, including all of China, Russia and west and central Europe. We checked each place against published sources. Iceland's hay and livestock losses are well documented. A low Nile flood in Egypt and drought in northern India (the Chalisa famine) have been attributed to a Laki-weakened monsoon, though the Nile was also low in 1782 and El Ni\~no is a competing explanation. In China, drought linked to the eruption began on the North China Plain in 1784. Historical records show no harvest failure in west and central Europe in 1783, and we found no source for Russia. The plotted footprint is therefore Iceland, Egypt, eight north Indian states and the North China Plain. Its 2020 all-grain exposure is 0.46 times the 3-month buffer, against 1.74 times for the catalogue footprint, 53\% of which is China.
 
 ## Still to open
 
