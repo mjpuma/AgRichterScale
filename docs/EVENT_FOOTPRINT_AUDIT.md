@@ -51,3 +51,7 @@ United States is United States of America, code 240. North Korea is Democratic P
 ## What this inventory does not do
 
 It does not fill observed affected area or observed loss fraction. It does not recalculate 2020 exposure. It does not redraw Figures 1–4. The figure files on disk still come from the previous parser. The next figure run will keep these seven countries and will bind each subdivision to its own country.
+
+## Laki 1783
+
+Each Laki place is checked against its sources in [LAKI_FOOTPRINT_CHECK.md](LAKI_FOOTPRINT_CHECK.md). Without China, which no opened source ties to a 1783–84 grain shortfall, Laki falls from 1.74× to 0.81× the 3-month buffer.

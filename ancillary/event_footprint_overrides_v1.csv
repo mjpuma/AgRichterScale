@@ -1,0 +1,18 @@
+event_id,level,gdam_code,name,iso_3166_2,reason,evidence
+Laki1783,country,104,Iceland,,traced_laki,ancillary/laki_footprint_evidence_v1.csv
+Laki1783,country,69,Egypt,,traced_laki_contested,ancillary/laki_footprint_evidence_v1.csv
+Laki1783,country_by_subdivision,105,India,,traced_laki_contested,ancillary/laki_footprint_evidence_v1.csv
+Laki1783,subdivision,105,Jammu and Kashmir,IN.JK,traced_laki_contested,ancillary/laki_footprint_evidence_v1.csv
+Laki1783,subdivision,105,Himachal Pradesh,IN.HP,traced_laki_contested,ancillary/laki_footprint_evidence_v1.csv
+Laki1783,subdivision,105,Punjab,IN.PB,traced_laki_contested,ancillary/laki_footprint_evidence_v1.csv
+Laki1783,subdivision,105,Uttarakhand,IN.UT,traced_laki_contested,ancillary/laki_footprint_evidence_v1.csv
+Laki1783,subdivision,105,Haryana,IN.HR,traced_laki_contested,ancillary/laki_footprint_evidence_v1.csv
+Laki1783,subdivision,105,Delhi,IN.DL,traced_laki_contested,ancillary/laki_footprint_evidence_v1.csv
+Laki1783,subdivision,105,Uttar Pradesh,IN.UP,traced_laki_contested,ancillary/laki_footprint_evidence_v1.csv
+Laki1783,subdivision,105,Rajasthan,IN.RJ,traced_laki_contested,ancillary/laki_footprint_evidence_v1.csv
+Laki1783,country_by_subdivision,48,China,,traced_laki_contested,ancillary/laki_footprint_evidence_v1.csv
+Laki1783,subdivision,48,Hebei,CN.HE,traced_laki_contested,ancillary/laki_footprint_evidence_v1.csv
+Laki1783,subdivision,48,Shandong,CN.SD,traced_laki_contested,ancillary/laki_footprint_evidence_v1.csv
+Laki1783,subdivision,48,Henan,CN.HA,traced_laki_contested,ancillary/laki_footprint_evidence_v1.csv
+Laki1783,subdivision,48,Beijing,CN.BJ,traced_laki_contested,ancillary/laki_footprint_evidence_v1.csv
+Laki1783,subdivision,48,Tianjin,CN.TJ,traced_laki_contested,ancillary/laki_footprint_evidence_v1.csv
