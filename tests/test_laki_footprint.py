@@ -26,7 +26,7 @@ def sheets():
 def process(c, s):
     config = Mock()
     config.get_crop_indices.return_value = [1]
-    return EventsProcessor(config).process_event_sheets({"country": {"Laki1783": c}, "state": {"Laki1783": s}})["Laki1783"]
+    return EventsProcessor(config, use_footprint_overrides=False).process_event_sheets({"country": {"Laki1783": c}, "state": {"Laki1783": s}})["Laki1783"]
 
 
 class LakiFootprintTests(unittest.TestCase):
@@ -71,6 +71,26 @@ class LakiFootprintTests(unittest.TestCase):
             if name == "India":
                 continue
             self.assertIn(name, text, name)
+
+    def test_plotted_laki_uses_the_traced_footprint(self):
+        c, s = sheets()
+        config = Mock()
+        ev = EventsProcessor(config).process_event_sheets({"country": {"Laki1783": c}, "state": {"Laki1783": s}})["Laki1783"]
+        traced = process(*laki.build_sheets("traced_laki", c, s))
+        self.assertEqual(sorted(ev["country_codes"]), sorted(traced["country_codes"]))
+        self.assertEqual(sorted(ev["state_names"]), sorted(traced["state_names"]))
+        flags = dict(zip(ev["country_codes"], ev["state_flags"]))
+        self.assertEqual(flags[48.0], 1)
+        self.assertEqual(flags[69.0], 0)
+        records = {(r["country_code"], r["name"]) for r in ev["state_records"]}
+        self.assertIn((48.0, "Hebei"), records)
+        self.assertIn((105.0, "Rajasthan"), records)
+
+    def test_other_events_are_untouched(self):
+        import pandas as pd
+        x = pd.read_excel(ROOT / "ancillary/DisruptionCountry.xls", sheet_name="GreatFamine", engine="xlrd")
+        ev = EventsProcessor(Mock()).process_event_sheets({"country": {"GreatFamine": x}, "state": {}})["GreatFamine"]
+        self.assertEqual(len(ev["country_codes"]), len(x))
 
 
 if __name__ == "__main__":

@@ -1,6 +1,8 @@
 """Historical events data processing for AgRichter framework."""
 
+import csv
 import logging
+from pathlib import Path
 from typing import Dict, List, Optional, Tuple, Any
 import pandas as pd
 import numpy as np
@@ -8,18 +10,45 @@ import numpy as np
 from ..core.config import Config
 from ..core.constants import HISTORICAL_EVENTS
 
+# Footprints that replace a workbook sheet because the sheet's places were checked
+# against sources and not supported (see docs/LAKI_FOOTPRINT_CHECK.md). The
+# workbooks themselves are never edited.
+FOOTPRINT_OVERRIDES = Path(__file__).resolve().parents[2] / "ancillary" / "event_footprint_overrides_v1.csv"
+
+
+def load_footprint_overrides(path: Path = FOOTPRINT_OVERRIDES) -> Dict[str, Tuple[pd.DataFrame, pd.DataFrame]]:
+    """Country and state sheets, in workbook layout, for each overridden event."""
+    if not Path(path).exists():
+        return {}
+    with open(path, newline="", encoding="utf-8") as handle:
+        rows = list(csv.DictReader(handle))
+    out = {}
+    for event in dict.fromkeys(r["event_id"] for r in rows):
+        mine = [r for r in rows if r["event_id"] == event]
+        countries = [[r["name"], int(r["gdam_code"]), 0] for r in mine if r["level"] == "country"]
+        countries += [[r["name"], int(r["gdam_code"]), 1] for r in mine if r["level"] == "country_by_subdivision"]
+        states = [[r["iso_3166_2"], int(r["gdam_code"]), r["name"]] for r in mine if r["level"] == "subdivision"]
+        out[event] = (
+            pd.DataFrame(countries, columns=["Country", "Code", "state flag"]),
+            pd.DataFrame(states, columns=["ISO 3166-2", "Country Code", "Subdivision name"]),
+        )
+    return out
+
 
 class EventsProcessor:
     """Processor for historical disruption events data."""
     
-    def __init__(self, config: Config):
+    def __init__(self, config: Config, use_footprint_overrides: bool = True):
         """
         Initialize events processor.
         
         Args:
             config: Configuration instance
+            use_footprint_overrides: replace workbook sheets listed in
+                ancillary/event_footprint_overrides_v1.csv (False gives the raw workbook)
         """
         self.config = config
+        self.use_footprint_overrides = use_footprint_overrides
         self.logger = logging.getLogger('agrichter.events')
         self.events_list = HISTORICAL_EVENTS
         
@@ -40,8 +69,14 @@ class EventsProcessor:
         """
         self.logger.info("Processing historical disruption events")
         
-        country_sheets = events_data.get('country', {})
-        state_sheets = events_data.get('state', {})
+        country_sheets = dict(events_data.get('country', {}))
+        state_sheets = dict(events_data.get('state', {}))
+        if self.use_footprint_overrides:
+            for event, (country_df, state_df) in load_footprint_overrides().items():
+                if event in country_sheets or event in state_sheets:
+                    self.logger.info(f"{event}: workbook footprint replaced by {FOOTPRINT_OVERRIDES.name}")
+                    country_sheets[event] = country_df
+                    state_sheets[event] = state_df
         
         processed_events = {}
         

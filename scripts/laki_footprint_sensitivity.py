@@ -137,7 +137,7 @@ def with_spam(spam_root, out):
         calc = EventCalculator(config, grid, mapper)
         for variant in VARIANTS:
             c, s = build_sheets(variant, cdf, sdf)
-            ev = EventsProcessor(config).process_event_sheets({"country": {"Laki1783": c}, "state": {"Laki1783": s}})["Laki1783"]
+            ev = EventsProcessor(config, use_footprint_overrides=False).process_event_sheets({"country": {"Laki1783": c}, "state": {"Laki1783": s}})["Laki1783"]
             res = calc.calculate_single_event("Laki1783", ev)
             fails = ";".join(f"{int(f['country_code'])}:{f['reason']}" for f in calc.mapping_failures)
             rows.append(row(crop, variant, res["harvest_area_loss_ha"], res["production_loss_kcal"],
