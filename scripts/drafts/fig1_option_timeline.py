@@ -30,13 +30,13 @@ WIDTHS = [0.9, 2.2, 4.4]
 ONGOING_END = 2024
 # label offsets in points (dx, dy, ha); default sits above-right of the onset marker
 LABEL_POS = {
-    'GreatFamine': (0, 16, 'center'), 'Laki1783': (-6, 14, 'left'), 'NoSummer': (-6, 14, 'left'),
+    'GreatFamine': (0, -26, 'center'), 'Laki1783': (8, 36, 'left'), 'NoSummer': (-6, 14, 'left'),
     'PotatoFamine': (12, -14, 'center'), 'Drought18761878': (-6, 14, 'right'),
     'SovietFamine1921': (-4, 14, 'left'), 'DustBowl': (-4, 14, 'left'), 'ChineseFamine1960': (-4, 14, 'left'),
     'Bangladesh': (-8, 12, 'right'), 'Ethiopia': (-8, -12, 'right'), 'MillenniumDrought': (-8, 12, 'right'),
-    'SahelDrought2010': (-8, 12, 'right'), 'ENSO2015_2016': (-8, 12, 'right'),
-    'Syria': (-8, 10, 'right'), 'NorthKorea1990s': (-8, 10, 'right'), 'SierraLeone': (-8, -12, 'right'),
-    'Liberia': (-8, -12, 'right'), 'Laos': (-8, 0, 'right'), 'Yemen': (-8, 0, 'right'), 'Haiti': (-8, -14, 'right'),
+    'SahelDrought2010': (-10, 0, 'right'), 'ENSO2015_2016': (-8, 12, 'right'),
+    'Syria': (-8, 10, 'right'), 'NorthKorea1990s': (-10, 0, 'right'), 'SierraLeone': (-8, -12, 'right'),
+    'Liberia': (-8, -12, 'right'), 'Laos': (-10, 0, 'right'), 'Yemen': (-8, 0, 'right'), 'Haiti': (0, -18, 'center'),
     'EastTimor': (-8, 0, 'right'), 'Solomon': (-8, -9, 'right'), 'Vanuatu': (-8, 9, 'right'),
 }
 
@@ -61,11 +61,16 @@ def main():
     ev['ongoing'] = ev.year_end.astype(str).str.contains('ongoing')
     viz = AgRichterScaleVisualizer(Config(crop_type='allgrain', root_dir=str(ROOT)), use_event_types=True)
     ev['cls'] = ev.event_type.map(viz._consolidate_event_type)
-    styles = viz.event_type_styles
+    styles = {k: dict(v) for k, v in viz.event_type_styles.items()}
+    styles['Compound/Other']['marker'] = 'h'   # the star was too small to read
+    # Alternative footprints that have been computed (only Laki so far): workbook catalogue footprint
+    sens = pd.read_csv(ROOT / 'results/laki_footprint_sensitivity.csv')
+    sens = sens[sens.crop == 'allgrain'].set_index('variant')['magnitude']
+    alt = {'Laki1783': float(sens['workbook'])}
     cross = envelope_crossings()
     print(cross)
 
-    fig, axes = plt.subplots(1, 3, figsize=(13, 7), sharey=True, gridspec_kw={'width_ratios': WIDTHS, 'wspace': 0.05})
+    fig, axes = plt.subplots(1, 3, figsize=(11, 6.5), sharey=True, gridspec_kw={'width_ratios': WIDTHS, 'wspace': 0.05})
     for ax, (lo, hi) in zip(axes, SEGMENTS):
         ax.set_xlim(lo, hi); ax.set_ylim(0.8, 7.0)
         for k, lab in (('1 Month', '1-month supply'), ('3 Months', '3-month supply')):
@@ -78,23 +83,30 @@ def main():
             if r.ongoing:
                 ax.annotate('', xy=(r.y1 + 2, r.magnitude_MD), xytext=(r.y1, r.magnitude_MD),
                             arrowprops=dict(arrowstyle='->', color=st['color'], lw=1))
-            ax.scatter(r.y0, r.magnitude_MD, marker=st['marker'], s=70 if st['marker'] != '*' else 140,
-                       color=st['color'], edgecolor='white', linewidth=0.8, zorder=3)
+            if r.event_name in alt:
+                ax.plot([r.y0, r.y0], [r.magnitude_MD, alt[r.event_name]], color=st['color'], lw=1.5, zorder=2)
+                ax.scatter(r.y0, alt[r.event_name], marker=st['marker'], s=110, facecolor='white',
+                           edgecolor=st['color'], linewidth=1.5, zorder=3)
+            ax.scatter(r.y0, r.magnitude_MD, marker=st['marker'], s=130 if st['marker'] == 'h' else 110,
+                       color=st['color'], edgecolor='#222222', linewidth=0.6, zorder=3)
             dx, dy, ha = LABEL_POS.get(r.event_name, (0, 8, 'left'))
-            ax.annotate(r.display_name, (r.y0, r.magnitude_MD), xytext=(dx, dy), textcoords='offset points', color='#222222', ha=ha, va='center', fontsize=11.5)
+            ax.annotate(r.display_name.replace('Great Famine ', 'Great Famine\n'), (r.y0, r.magnitude_MD), xytext=(dx, dy), textcoords='offset points', color='#222222', ha=ha, va='center', fontsize=12)
         if ax is not axes[0]:
             ax.tick_params(left=False)
         if ax is not axes[-1]:
             ax.tick_params(right=False)
     axes[0].set_xticks([1310, 1325]); axes[1].set_xticks([1780, 1820, 1860]); axes[2].set_xticks([1920, 1950, 1980, 2010])
-    axes[2].text(1918, cross['1 Month'] - 0.06, "1-month supply", color='#333333', va='top', fontsize=12)
-    axes[2].text(1964, cross['3 Months'] + 0.05, "3-month supply", color='#333333', va='bottom', fontsize=12)
+    for k, lab in (('1 Month', '1-month\nsupply'), ('3 Months', '3-month\nsupply')):
+        axes[2].text(SEGMENTS[-1][1] + 1.5, cross[k], lab, color='#333333', va='center', ha='left', fontsize=12, clip_on=False)
     # break marks
     axes[0].set_ylabel('Magnitude $M_D$')
     fig.supxlabel('Year of onset')
-    handles = [mpl.lines.Line2D([0], [0], marker=v['marker'], color='w', markerfacecolor=v['color'], markersize=9, label=k)
+    handles = [mpl.lines.Line2D([0], [0], marker=v['marker'], color='w', markerfacecolor=v['color'], markeredgecolor='#222222',
+                                markeredgewidth=0.6, markersize=11, label=k)
                for k, v in styles.items() if k in set(ev.cls)]
-    fig.legend(handles=handles, loc='upper center', ncol=len(handles), frameon=False, bbox_to_anchor=(0.5, 1.0))
+    handles.append(mpl.lines.Line2D([0], [0], marker='^', color='#555555', lw=1.5, markerfacecolor='white', markersize=10,
+                                    label='Catalogue footprint (Laki)'))
+    fig.legend(handles=handles, loc='upper center', ncol=3, frameon=False, bbox_to_anchor=(0.5, 1.03), fontsize=13)
     fig.savefig(ROOT / 'results/drafts/fig1_option_timeline.png', dpi=200, bbox_inches='tight', facecolor='white')
     print('saved')
 
