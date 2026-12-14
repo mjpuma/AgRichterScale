@@ -3,7 +3,7 @@
 
 a  Map of envelope width (upper / lower production at 10% of national grain area).
 b  Normalised envelopes for three example countries.
-c  Share of national grain area whose loss can reach the national 3-month supply.
+(Panel c, the breach-share scatter, moved to SI Table S3: scripts/drafts/tableS3_country_leverage.py.)
 Reads results/drafts/country_envelope_metrics.csv (country_envelope_metrics.py).
 """
 import logging, sys
@@ -98,13 +98,12 @@ def panel_breach(fig, rect, m):
 
 def main():
     m = pd.read_csv(ROOT / 'results/drafts/country_envelope_metrics.csv')
-    fig = plt.figure(figsize=(12, 9.5))
-    panel_map(fig, [0.0, 0.50, 0.70, 0.46], m)
-    cax = fig.add_axes([0.10, 0.52, 0.50, 0.015])
+    fig = plt.figure(figsize=(12, 5.4))
+    panel_map(fig, [0.0, 0.12, 0.70, 0.86], m)
+    cax = fig.add_axes([0.10, 0.10, 0.50, 0.03])
     cb = fig.colorbar(mpl.cm.ScalarMappable(norm=NORM, cmap=CMAP), cax=cax, orientation='horizontal', extend='max')
     cb.set_label('Envelope width at 10% of national grain area')
-    panel_examples(fig, 0.78, 0.93, 0.20, 0.12, 0.03, m)
-    panel_breach(fig, [0.08, 0.05, 0.90, 0.33], m)
+    panel_examples(fig, 0.78, 0.93, 0.20, 0.22, 0.06, m)
     out = ROOT / 'results/drafts'
     fig.savefig(out / 'fig3_combined.png', dpi=200, bbox_inches='tight', facecolor='white')
     fig.savefig(out / 'fig3_combined.svg', bbox_inches='tight', facecolor='white')
