@@ -22,7 +22,9 @@ from agrichter.data.grid_manager import GridDataManager
 from agrichter.analysis.envelope_v2 import HPEnvelopeCalculatorV2
 from agrichter.visualization.agrichter_scale import AgRichterScaleVisualizer
 
-mpl.rcParams.update({'font.size': 11, 'axes.linewidth': 0.8})
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import classic_style
+classic_style.apply()
 SEGMENTS = [(1305, 1330), (1775, 1885), (1915, 2026)]
 WIDTHS = [0.6, 2.2, 4.4]
 ONGOING_END = 2024
@@ -81,15 +83,14 @@ def main():
             dx, dy, ha = LABEL_POS.get(r.event_name, (0, 8, 'left'))
             ax.annotate(r.display_name.replace('Great Famine ', 'Great Famine\n'), (r.y0, r.magnitude_MD), xytext=(dx, dy), textcoords='offset points',
                         fontsize=8.5, color='#222222', ha=ha, va='center')
-        for s in ('top', 'right'): ax.spines[s].set_visible(False)
         if ax is not axes[0]:
-            ax.spines['left'].set_visible(False); ax.tick_params(left=False)
+            ax.tick_params(left=False)
+        if ax is not axes[-1]:
+            ax.tick_params(right=False)
     axes[0].set_xticks([1310, 1325]); axes[1].set_xticks([1780, 1820, 1860]); axes[2].set_xticks([1920, 1950, 1980, 2010])
-    axes[2].text(1918, cross['1 Month'] - 0.06, f"upper envelope reaches 1-month supply (M$_D$ {cross['1 Month']:.1f})", fontsize=8, color='#666666', va='top')
-    axes[2].text(1966, cross['3 Months'] + 0.05, f"upper envelope reaches\n3-month supply (M$_D$ {cross['3 Months']:.1f})", fontsize=8, color='#666666', va='bottom')
+    axes[2].text(1918, cross['1 Month'] - 0.06, f"upper envelope reaches 1-month supply (M$_D$ {cross['1 Month']:.1f})", fontsize=8, color='#333333', va='top')
+    axes[2].text(1966, cross['3 Months'] + 0.05, f"upper envelope reaches\n3-month supply (M$_D$ {cross['3 Months']:.1f})", fontsize=8, color='#333333', va='bottom')
     # break marks
-    for ax in axes[1:]:
-        ax.plot([0, 0], [-0.02, 0.02], transform=ax.transAxes, color='k', lw=0.8, clip_on=False)
     axes[0].set_ylabel('$M_D$ = log$_{10}$ SPAM 2020 grain area in footprint (km$^2$)')
     fig.supxlabel('Year of event onset (bars span the event; axis broken at 1330 and 1885)', fontsize=11)
     handles = [mpl.lines.Line2D([0], [0], marker=v['marker'], color='w', markerfacecolor=v['color'], markersize=9, label=k)

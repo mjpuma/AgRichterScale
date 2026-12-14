@@ -24,7 +24,9 @@ from agrichter.core.config import Config
 from agrichter.data.grid_manager import GridDataManager
 from agrichter.analysis.envelope_v2 import HPEnvelopeCalculatorV2
 
-mpl.rcParams.update({'font.size': 11, 'axes.linewidth': 0.8})
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import classic_style
+classic_style.apply()
 EXAMPLES = ['Belarus', 'Egypt', 'Pakistan']
 BOUNDS = [1, 1.5, 2, 3, 5, 8, 13, 20, 40]
 CMAP = mpl.colors.ListedColormap(plt.get_cmap('Blues')(np.linspace(0.18, 1.0, len(BOUNDS))))
@@ -48,7 +50,7 @@ def panel_map(fig, rect, m):
     for geom, v in zip(world.geometry, world.width_10pct):
         fc = '#eeeeee' if pd.isna(v) else CMAP(NORM(v))
         ax.add_geometries([geom], ccrs.PlateCarree(), facecolor=fc, edgecolor='white', linewidth=0.3)
-    ax.set_title('a  Envelope width: location leverage of national grain production', loc='left', fontsize=12)
+    ax.set_title(r'$\bf{A}$  Envelope width: location leverage of national grain production', loc='left', fontsize=12)
     return ax
 
 
@@ -64,12 +66,12 @@ def panel_examples(fig, x0, y_top, w, h, gap, m):
         wv = float(m.loc[m.country == name, 'width_10pct'].iloc[0])
         bx.fill_between(a, l, u, color=CMAP(NORM(wv)), linewidth=0)
         bx.plot(a, u, color='#08306b', lw=1.1); bx.plot(a, l, color='#08306b', lw=1.1)
-        bx.axvline(10, color='#555555', lw=0.8, ls='--')
+        bx.axvline(10, color='#333333', lw=0.8, ls='--')
         bx.set_xlim(0, 100); bx.set_ylim(0, 100); bx.set_xticks([0, 10, 50, 100]); bx.set_yticks([0, 50, 100])
         bx.tick_params(labelsize=9)
         bx.text(0.97, 0.06, f'{name}\n{wv:.1f}x', transform=bx.transAxes, ha='right', fontsize=9)
-        for sp in ('top', 'right'): bx.spines[sp].set_visible(False)
-        if i == 0: bx.set_title('b  Normalised envelopes', loc='left', fontsize=12)
+        pass
+        if i == 0: bx.set_title(r'$\bf{B}$  Normalized envelopes', loc='left', fontsize=12)
         if i == 1: bx.set_ylabel('Production disrupted (%)', fontsize=10)
         if i == len(EXAMPLES) - 1: bx.set_xlabel('Grain area disrupted (%)', fontsize=10)
         else: bx.set_xticklabels([])
@@ -80,7 +82,7 @@ def panel_breach(fig, rect, m):
     m = m[m.frac_cross_3m.notna()]
     uniform = (m.threshold_3m_kcal / m.production_kcal).iloc[0]
     ax.axhline(uniform * 100, color='#999999', lw=0.9, ls='--', zorder=0)
-    ax.text(6.18, uniform * 100 + 0.3, f'uniform yields: {uniform:.1%} of area', fontsize=8.5, color='#666666', ha='right', va='bottom')
+    ax.text(6.18, uniform * 100 + 0.3, f'uniform yields: {uniform:.1%} of area', fontsize=8.5, color='#333333', ha='right', va='bottom')
     size = 12 + 700 * np.sqrt(m.share_global / m.share_global.max())
     ax.scatter(m.M_national, m.frac_cross_3m * 100, s=size, c=m.width_10pct, cmap=CMAP, norm=NORM,
                edgecolor='#08306b', linewidth=0.4, zorder=2)
@@ -90,10 +92,9 @@ def panel_breach(fig, rect, m):
     ax.set_xlim(2.9, 6.2); ax.set_ylim(0, 25)
     ax.set_xlabel('$M_D$ of national grain area (log$_{10}$ km$^2$)')
     ax.set_ylabel('Share of national grain area whose\nloss can reach 3-month supply (%)')
-    ax.set_title('c  How little of a country must fail to breach its 3-month supply (upper envelope)', loc='left', fontsize=12)
-    for sp in ('top', 'right'): ax.spines[sp].set_visible(False)
-    ax.text(2.95, 1.0, 'Marker area: share of global grain production; colour: envelope width as in a',
-            fontsize=8, color='#555555')
+    ax.set_title(r'$\bf{C}$  How little of a country must fail to breach its 3-month supply (upper envelope)', loc='left', fontsize=12)
+    ax.text(2.95, 1.0, 'Marker area: share of global grain production; shading: envelope width as in A',
+            fontsize=8, color='#333333')
     return ax
 
 
