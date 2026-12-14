@@ -32,10 +32,10 @@ BOUNDS = [1, 1.5, 2, 3, 5, 8, 13, 20, 40]
 CMAP = mpl.colors.ListedColormap(plt.get_cmap('Blues')(np.linspace(0.18, 1.0, len(BOUNDS))))
 NORM = BoundaryNorm(BOUNDS, CMAP.N, extend='max')
 LABEL = ['China', 'United States of America', 'India', 'Brazil', 'Russian Federation', 'France', 'Egypt',
-         'Belarus', 'Pakistan', 'Ethiopia', 'Nigeria', 'Sudan', 'Mexico', 'South Africa', 'Ukraine']
+         'Belarus', 'Pakistan', 'Sudan', 'South Africa', 'Ukraine']
 SHORT = {'United States of America': 'USA', 'Russian Federation': 'Russia'}
-OFFSETS = {'Russian Federation': (-45, 12), 'Pakistan': (-14, 14), 'Nigeria': (8, -10), 'United States of America': (-12, -16),
-           'India': (-30, -14), 'China': (-10, 20), 'Egypt': (6, 2), 'Belarus': (6, -3), 'Ukraine': (6, 4),
+OFFSETS = {'Sudan': (8, -14), 'South Africa': (-40, -24), 'Russian Federation': (-45, 12), 'Pakistan': (-75, 2), 'Nigeria': (8, -10), 'United States of America': (-48, -4),
+           'India': (-48, -4), 'China': (-10, 20), 'Egypt': (6, 2), 'Belarus': (6, -3), 'Ukraine': (6, 4),
            'France': (-36, 6), 'Brazil': (8, -4)}
 
 
@@ -50,7 +50,7 @@ def panel_map(fig, rect, m):
     for geom, v in zip(world.geometry, world.width_10pct):
         fc = '#eeeeee' if pd.isna(v) else CMAP(NORM(v))
         ax.add_geometries([geom], ccrs.PlateCarree(), facecolor=fc, edgecolor='white', linewidth=0.3)
-    ax.set_title(r'$\bf{A}$  Envelope width: location leverage of national grain production', loc='left', fontsize=12)
+    ax.set_title('A', loc='left', fontweight='bold', fontsize=20)
     return ax
 
 
@@ -68,12 +68,12 @@ def panel_examples(fig, x0, y_top, w, h, gap, m):
         bx.plot(a, u, color='#08306b', lw=1.1); bx.plot(a, l, color='#08306b', lw=1.1)
         bx.axvline(10, color='#333333', lw=0.8, ls='--')
         bx.set_xlim(0, 100); bx.set_ylim(0, 100); bx.set_xticks([0, 10, 50, 100]); bx.set_yticks([0, 50, 100])
-        bx.tick_params(labelsize=9)
-        bx.text(0.97, 0.06, f'{name}\n{wv:.1f}x', transform=bx.transAxes, ha='right', fontsize=9)
+        bx.tick_params(labelsize=12)
+        bx.text(0.96, 0.06, f'{name}\n{wv:.1f}x', transform=bx.transAxes, ha='right', fontsize=13)
         pass
-        if i == 0: bx.set_title(r'$\bf{B}$  Normalized envelopes', loc='left', fontsize=12)
-        if i == 1: bx.set_ylabel('Production disrupted (%)', fontsize=10)
-        if i == len(EXAMPLES) - 1: bx.set_xlabel('Grain area disrupted (%)', fontsize=10)
+        if i == 0: bx.set_title('B', loc='left', fontweight='bold', fontsize=20)
+        if i == 1: bx.set_ylabel('Production (%)')
+        if i == len(EXAMPLES) - 1: bx.set_xlabel('Grain area (%)')
         else: bx.set_xticklabels([])
 
 
@@ -82,19 +82,17 @@ def panel_breach(fig, rect, m):
     m = m[m.frac_cross_3m.notna()]
     uniform = (m.threshold_3m_kcal / m.production_kcal).iloc[0]
     ax.axhline(uniform * 100, color='#999999', lw=0.9, ls='--', zorder=0)
-    ax.text(6.18, uniform * 100 + 0.3, f'uniform yields: {uniform:.1%} of area', fontsize=8.5, color='#333333', ha='right', va='bottom')
+    ax.text(6.18, uniform * 100 + 0.3, 'uniform yields', color='#333333', ha='right', va='bottom')
     size = 12 + 700 * np.sqrt(m.share_global / m.share_global.max())
     ax.scatter(m.M_national, m.frac_cross_3m * 100, s=size, c=m.width_10pct, cmap=CMAP, norm=NORM,
                edgecolor='#08306b', linewidth=0.4, zorder=2)
     for _, r in m[m.country.isin(LABEL)].iterrows():
         ax.annotate(SHORT.get(r.country, r.country), (r.M_national, r.frac_cross_3m * 100),
-                    xytext=OFFSETS.get(r.country, (6, -3)), textcoords='offset points', fontsize=9, color='#222222')
+                    xytext=OFFSETS.get(r.country, (6, -3)), textcoords='offset points', color='#222222', fontsize=13)
     ax.set_xlim(2.9, 6.2); ax.set_ylim(0, 25)
     ax.set_xlabel('$M_D$ of national grain area (log$_{10}$ km$^2$)')
-    ax.set_ylabel('Share of national grain area whose\nloss can reach 3-month supply (%)')
-    ax.set_title(r'$\bf{C}$  How little of a country must fail to breach its 3-month supply (upper envelope)', loc='left', fontsize=12)
-    ax.text(2.95, 1.0, 'Marker area: share of global grain production; shading: envelope width as in A',
-            fontsize=8, color='#333333')
+    ax.set_ylabel('Area share to reach\n3-month supply (%)')
+    ax.set_title('C', loc='left', fontweight='bold', fontsize=20)
     return ax
 
 
@@ -104,7 +102,7 @@ def main():
     panel_map(fig, [0.0, 0.50, 0.70, 0.46], m)
     cax = fig.add_axes([0.10, 0.52, 0.50, 0.015])
     cb = fig.colorbar(mpl.cm.ScalarMappable(norm=NORM, cmap=CMAP), cax=cax, orientation='horizontal', extend='max')
-    cb.set_label('Upper / lower envelope production when 10% of national grain area is disrupted\n(grey: under 1,000 km$^2$ of grain or no SPAM match)', fontsize=10)
+    cb.set_label('Envelope width at 10% of national grain area')
     panel_examples(fig, 0.78, 0.93, 0.20, 0.12, 0.03, m)
     panel_breach(fig, [0.08, 0.05, 0.90, 0.33], m)
     out = ROOT / 'results/drafts'

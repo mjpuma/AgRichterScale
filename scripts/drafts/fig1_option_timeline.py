@@ -26,18 +26,18 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import classic_style
 classic_style.apply()
 SEGMENTS = [(1305, 1330), (1775, 1885), (1915, 2026)]
-WIDTHS = [0.6, 2.2, 4.4]
+WIDTHS = [0.9, 2.2, 4.4]
 ONGOING_END = 2024
 # label offsets in points (dx, dy, ha); default sits above-right of the onset marker
 LABEL_POS = {
-    'GreatFamine': (-8, -16, 'left'), 'Laki1783': (-6, 12, 'left'), 'NoSummer': (-6, 12, 'left'),
-    'PotatoFamine': (-6, 12, 'left'), 'Drought18761878': (-6, 12, 'right'),
-    'SovietFamine1921': (-4, 12, 'left'), 'DustBowl': (-4, 12, 'left'), 'ChineseFamine1960': (-4, 12, 'left'),
-    'Bangladesh': (-8, 10, 'right'), 'Ethiopia': (-8, -10, 'right'), 'MillenniumDrought': (-8, 9, 'right'),
-    'SahelDrought2010': (-8, 9, 'right'), 'ENSO2015_2016': (-8, 10, 'right'),
-    'Syria': (-8, 8, 'right'), 'NorthKorea1990s': (-8, 8, 'right'), 'SierraLeone': (-8, -9, 'right'),
-    'Liberia': (-8, -9, 'right'), 'Laos': (-8, 4, 'right'), 'Yemen': (-8, 4, 'right'), 'Haiti': (-8, -8, 'right'),
-    'EastTimor': (-8, 0, 'right'), 'Solomon': (-8, -6, 'right'), 'Vanuatu': (-8, 8, 'right'),
+    'GreatFamine': (0, 16, 'center'), 'Laki1783': (-6, 14, 'left'), 'NoSummer': (-6, 14, 'left'),
+    'PotatoFamine': (12, -14, 'center'), 'Drought18761878': (-6, 14, 'right'),
+    'SovietFamine1921': (-4, 14, 'left'), 'DustBowl': (-4, 14, 'left'), 'ChineseFamine1960': (-4, 14, 'left'),
+    'Bangladesh': (-8, 12, 'right'), 'Ethiopia': (-8, -12, 'right'), 'MillenniumDrought': (-8, 12, 'right'),
+    'SahelDrought2010': (-8, 12, 'right'), 'ENSO2015_2016': (-8, 12, 'right'),
+    'Syria': (-8, 10, 'right'), 'NorthKorea1990s': (-8, 10, 'right'), 'SierraLeone': (-8, -12, 'right'),
+    'Liberia': (-8, -12, 'right'), 'Laos': (-8, 0, 'right'), 'Yemen': (-8, 0, 'right'), 'Haiti': (-8, -14, 'right'),
+    'EastTimor': (-8, 0, 'right'), 'Solomon': (-8, -9, 'right'), 'Vanuatu': (-8, 9, 'right'),
 }
 
 
@@ -65,7 +65,7 @@ def main():
     cross = envelope_crossings()
     print(cross)
 
-    fig, axes = plt.subplots(1, 3, figsize=(13, 5.6), sharey=True, gridspec_kw={'width_ratios': WIDTHS, 'wspace': 0.05})
+    fig, axes = plt.subplots(1, 3, figsize=(13, 7), sharey=True, gridspec_kw={'width_ratios': WIDTHS, 'wspace': 0.05})
     for ax, (lo, hi) in zip(axes, SEGMENTS):
         ax.set_xlim(lo, hi); ax.set_ylim(0.8, 7.0)
         for k, lab in (('1 Month', '1-month supply'), ('3 Months', '3-month supply')):
@@ -81,18 +81,17 @@ def main():
             ax.scatter(r.y0, r.magnitude_MD, marker=st['marker'], s=70 if st['marker'] != '*' else 140,
                        color=st['color'], edgecolor='white', linewidth=0.8, zorder=3)
             dx, dy, ha = LABEL_POS.get(r.event_name, (0, 8, 'left'))
-            ax.annotate(r.display_name.replace('Great Famine ', 'Great Famine\n'), (r.y0, r.magnitude_MD), xytext=(dx, dy), textcoords='offset points',
-                        fontsize=8.5, color='#222222', ha=ha, va='center')
+            ax.annotate(r.display_name, (r.y0, r.magnitude_MD), xytext=(dx, dy), textcoords='offset points', color='#222222', ha=ha, va='center', fontsize=11.5)
         if ax is not axes[0]:
             ax.tick_params(left=False)
         if ax is not axes[-1]:
             ax.tick_params(right=False)
     axes[0].set_xticks([1310, 1325]); axes[1].set_xticks([1780, 1820, 1860]); axes[2].set_xticks([1920, 1950, 1980, 2010])
-    axes[2].text(1918, cross['1 Month'] - 0.06, f"upper envelope reaches 1-month supply (M$_D$ {cross['1 Month']:.1f})", fontsize=8, color='#333333', va='top')
-    axes[2].text(1966, cross['3 Months'] + 0.05, f"upper envelope reaches\n3-month supply (M$_D$ {cross['3 Months']:.1f})", fontsize=8, color='#333333', va='bottom')
+    axes[2].text(1918, cross['1 Month'] - 0.06, "1-month supply", color='#333333', va='top', fontsize=12)
+    axes[2].text(1964, cross['3 Months'] + 0.05, "3-month supply", color='#333333', va='bottom', fontsize=12)
     # break marks
-    axes[0].set_ylabel('$M_D$ = log$_{10}$ SPAM 2020 grain area in footprint (km$^2$)')
-    fig.supxlabel('Year of event onset (bars span the event; axis broken at 1330 and 1885)', fontsize=11)
+    axes[0].set_ylabel('Magnitude $M_D$')
+    fig.supxlabel('Year of onset')
     handles = [mpl.lines.Line2D([0], [0], marker=v['marker'], color='w', markerfacecolor=v['color'], markersize=9, label=k)
                for k, v in styles.items() if k in set(ev.cls)]
     fig.legend(handles=handles, loc='upper center', ncol=len(handles), frameon=False, bbox_to_anchor=(0.5, 1.0))
