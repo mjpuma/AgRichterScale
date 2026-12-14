@@ -26,11 +26,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import classic_style
 classic_style.apply()
 SEGMENTS = [(1305, 1330), (1775, 1885), (1915, 2026)]
-WIDTHS = [0.9, 2.2, 4.4]
+WIDTHS = [1.0, 2.2, 4.4]
 ONGOING_END = 2024
 # label offsets in points (dx, dy, ha); default sits above-right of the onset marker
 LABEL_POS = {
-    'GreatFamine': (0, -26, 'center'), 'Laki1783': (8, 36, 'left'), 'NoSummer': (-6, 14, 'left'),
+    'GreatFamine': (0, -44, 'center'), 'Laki1783': (8, 36, 'left'), 'NoSummer': (-6, 14, 'left'),
     'PotatoFamine': (12, -14, 'center'), 'Drought18761878': (-6, 14, 'right'),
     'SovietFamine1921': (-4, 14, 'left'), 'DustBowl': (-4, 14, 'left'), 'ChineseFamine1960': (-4, 14, 'left'),
     'Bangladesh': (-8, 12, 'right'), 'Ethiopia': (-8, -12, 'right'), 'MillenniumDrought': (-8, 12, 'right'),
@@ -90,7 +90,8 @@ def main():
             ax.scatter(r.y0, r.magnitude_MD, marker=st['marker'], s=130 if st['marker'] == 'h' else 110,
                        color=st['color'], edgecolor='#222222', linewidth=0.6, zorder=3)
             dx, dy, ha = LABEL_POS.get(r.event_name, (0, 8, 'left'))
-            ax.annotate(r.display_name.replace('Great Famine ', 'Great Famine\n'), (r.y0, r.magnitude_MD), xytext=(dx, dy), textcoords='offset points', color='#222222', ha=ha, va='center', fontsize=12)
+            ax.annotate(r.display_name.replace('Great Famine ', 'Great\nFamine\n'), (r.y0, r.magnitude_MD), xytext=(dx, dy), textcoords='offset points', color='#222222', ha=ha, va='center', fontsize=12, zorder=4,
+                        bbox=dict(boxstyle='square,pad=0.05', facecolor='white', edgecolor='none'))
         if ax is not axes[0]:
             ax.tick_params(left=False)
         if ax is not axes[-1]:
