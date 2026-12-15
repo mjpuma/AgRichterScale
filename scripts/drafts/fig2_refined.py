@@ -52,7 +52,7 @@ DIRECT = {'Solomon': (10, 5, 'left'), 'Vanuatu': (10, -6, 'left'), 'EastTimor': 
 SPLIT_LOW, SPLIT_HIGH = 4.6, 5.75
 YLIM = (1e8, 3e16)
 # log10 heights of the right-column labels (largest M_D first)
-RIGHT_Y = [14.3, 13.6, 12.85, 12.25]
+RIGHT_Y = [14.3, 13.6, 12.9]
 # Zoom inset for the crowded mid-size cluster (4.6 <= M_D < 5.75): data window and label offsets (points)
 ZOOM_X, ZOOM_Y = (4.95, 5.85), (10 ** 13.8, 10 ** 15.25)
 INSET_RECT = [0.555, 0.045, 0.425, 0.355]
@@ -61,8 +61,8 @@ MODE = next((a.split('=')[1] for a in sys.argv if a.startswith('--mode=')), 'ins
 # Numbered variant: number offsets (points) for the cluster, numbered by M_D
 SUFFIX = '' if MODE == 'inset' else f'_{MODE}'
 NUM_OFF = {'Ethiopia': (0, -11), 'Bangladesh': (-9, 0), 'MillenniumDrought': (0, -11), 'DustBowl': (-9, 2),
-           'PotatoFamine': (-3, 11), 'GreatFamine': (3, 11), 'SahelDrought2010': (0, -11),
-           'SovietFamine1921': (9, -2), 'NoSummer': (0, 11)}
+           'PotatoFamine': (2, -12), 'GreatFamine': (-4, 11), 'SahelDrought2010': (0, -11),
+           'SovietFamine1921': (9, -2), 'NoSummer': (2, 14), 'ENSO2015_2016': (3, 11)}
 INSET = {'Ethiopia': (8, -12, 'left'), 'MillenniumDrought': (9, 0, 'left'), 'Bangladesh': (9, 0, 'left'),
          'DustBowl': (0, -14, 'center'), 'PotatoFamine': (-10, 3, 'right'), 'GreatFamine': (9, 0, 'left'),
          'SovietFamine1921': (0, -14, 'center'), 'NoSummer': (-9, 0, 'right'), 'SahelDrought2010': (6, -14, 'left')}
