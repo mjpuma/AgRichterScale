@@ -37,13 +37,14 @@ def main():
     lo_M, lo = d['lo_M'], d['lo']
     th = d['th']
     fig = plt.figure(figsize=(11, 7.4))
-    ax = fig.add_axes([0.10, 0.13, 0.68, 0.82])
-    ax2 = fig.add_axes([0.80, 0.13, 0.12, 0.82], sharey=ax)
+    ax = fig.add_axes([0.10, 0.13, 0.62, 0.82])
+    ax2 = fig.add_axes([0.76, 0.13, 0.19, 0.82], sharey=ax)
 
     ax.fill_between(M, np.interp(M, lo_M, lo), up, color=FILL, lw=0, zorder=0)
     ax.plot(M, up, color=NAVY, lw=2.4, zorder=1)
     ax.plot(lo_M, lo, color=NAVY, lw=1.6, zorder=1)
-    ax.axhspan(th['Total stocks'], Y1, color=GAPC, alpha=0.07, lw=0, zorder=0)
+    for a in (ax, ax2):
+        a.axhspan(th['Total stocks'], Y1, color=GAPC, alpha=0.07, lw=0, zorder=0)
 
     # where the envelope bounds reach total stocks: between them, location decides
     m_up, m_lo = cross(M, up, th['Total stocks']), cross(lo_M, lo, th['Total stocks'])
@@ -75,6 +76,7 @@ def main():
     ax.set_xscale('linear')
     ax.set_yscale('log')
     ax.set_xlim(X0, X1)
+    ax.set_xticks([5.0, 5.5, 6.0, 6.5])
     ax.set_ylim(Y0, Y1)
     yt = [0.01, 0.03, 0.1, 0.3, 1.0]
     ax.set_yticks(yt)
@@ -83,16 +85,19 @@ def main():
     ax.set_xlabel('Magnitude ($M_D$)')
     ax.set_ylabel('Share of world grain production')
 
-    rng = np.random.default_rng(3)
-    obs = d['obs'][d['obs'] >= Y0]
-    ax2.scatter(rng.uniform(-0.28, 0.28, len(obs)), obs, s=55, facecolor='white', edgecolor='#222222', lw=1.1, zorder=3)
+    # observed record: shortfall below trend against year (same share axis)
+    keep = d['obs'] >= Y0
+    obs, yrs = d['obs'][keep], d['yrs'][keep]
+    ax2.vlines(yrs, Y0, obs, color='#888888', lw=0.9, zorder=2)
+    ax2.scatter(yrs, obs, s=40, facecolor='white', edgecolor='#222222', lw=1.1, zorder=3)
     i = obs.argmax()
-    ax2.annotate(f'{int(d["yrs"][d["obs"] == obs[i]][0])}', (0, obs[i]), xytext=(0, 13), textcoords='offset points',
+    ax2.annotate(f'{int(yrs[i])}', (yrs[i], obs[i]), xytext=(0, 11), textcoords='offset points',
                  ha='center', fontsize=13)
-    ax2.set_xlim(-0.6, 0.6)
-    ax2.set_xticks([0])
-    ax2.set_xticklabels(['Observed\n1960–2025'], fontsize=14)
-    ax2.tick_params(labelleft=False, left=False, right=False, bottom=False)
+    ax2.set_xlim(1957, 2028)
+    ax2.set_xticks([1960, 1990, 2020])
+    ax2.tick_params(axis='x', labelsize=13)
+    ax2.set_xlabel('Year (observed)')
+    ax2.tick_params(labelleft=False, left=False, right=False)
 
     styles = d['styles']
     handles = [mpl.lines.Line2D([0], [0], marker=v['marker'], color='w', markerfacecolor=v['color'],
