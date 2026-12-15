@@ -46,7 +46,7 @@ SHORT = {'ChineseFamine1960': 'China 1959', 'ENSO2015_2016': 'El Niño 2015', 'D
 # points); mid-size events go in a column at upper left, ordered by production; the largest (M_D >= 5.75) in a
 # column at lower right, ordered by M_D, so the leaders do not cross. The crop panels carry no names.
 DIRECT = {'Solomon': (10, 5, 'left'), 'Vanuatu': (10, -6, 'left'), 'EastTimor': (8, -12, 'left'),
-          'Liberia': (2, -16, 'center'), 'Haiti': (-8, 12, 'right'), 'Yemen': (8, -14, 'left'),
+          'Liberia': (-8, 0, 'right'), 'Haiti': (-8, 12, 'right'), 'Yemen': (8, -14, 'left'),
           'SierraLeone': (10, -2, 'left'), 'Laos': (-8, 12, 'right'), 'NorthKorea1990s': (4, 12, 'left'),
           'Syria': (10, -4, 'left')}
 SPLIT_LOW, SPLIT_HIGH = 4.6, 5.75
@@ -104,12 +104,12 @@ def panel(ax, crop, title, d):
         mid = ev[(ev.M >= SPLIT_LOW) & (ev.M < SPLIT_HIGH)].sort_values('production_loss_kcal', ascending=False)
         for k, (_, r) in enumerate(mid.iterrows()):
             ax.annotate(SHORT.get(r.event_name, r.display_name), (r.M, r.production_loss_kcal),
-                        xytext=(1.12, 10 ** (16.15 - 0.36 * k)), textcoords='data', fontsize=12, color='#222222',
+                        xytext=(1.12, 10 ** (16.2 - 0.40 * k)), textcoords='data', fontsize=12, color='#222222',
                         ha='left', va='center', bbox=box, zorder=4, arrowprops=dict(lead, relpos=(1, 0.5)))
         big = ev[ev.M >= SPLIT_HIGH].sort_values('M', ascending=False)
         for k, (_, r) in enumerate(big.iterrows()):
             ax.annotate(SHORT.get(r.event_name, r.display_name), (r.M, r.production_loss_kcal),
-                        xytext=(6.0, 10 ** (13.7 - 0.5 * k)), textcoords='data', fontsize=12, color='#222222',
+                        xytext=(5.88, 10 ** (13.7 - 0.5 * k)), textcoords='data', fontsize=12, color='#222222',
                         ha='left', va='center', bbox=box, zorder=4, arrowprops=dict(lead, relpos=(0, 0.5)))
     ax.set_yscale('log')
     ax.set_xlim(1, 7)
@@ -124,9 +124,9 @@ def main():
     d = compute() if ('--recompute' in sys.argv or not CACHE.exists()) else pickle.load(open(CACHE, 'rb'))
     mpl.rcParams.update(mpl.rcParamsDefault)
     classic_style.apply()
-    fig = plt.figure(figsize=(12, 13.2))
-    top = fig.add_axes([0.09, 0.47, 0.89, 0.51])
-    bottom = [fig.add_axes([0.09 + i * 0.305, 0.135, 0.28, 0.27]) for i in range(3)]
+    fig = plt.figure(figsize=(9, 10))
+    top = fig.add_axes([0.09, 0.485, 0.89, 0.495])
+    bottom = [fig.add_axes([0.09 + i * 0.305, 0.155, 0.28, 0.265]) for i in range(3)]
     axes = [top] + bottom
     for ax, (crop, title) in zip(axes, CROPS):
         panel(ax, crop, title, d[crop])
