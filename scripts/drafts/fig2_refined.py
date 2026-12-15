@@ -101,16 +101,23 @@ def panel(ax, crop, title, d):
                 dx, dy, ha = DIRECT[r.event_name]
                 ax.annotate(SHORT.get(r.event_name, r.display_name), (r.M, r.production_loss_kcal), xytext=(dx, dy),
                             textcoords='offset points', fontsize=12, color='#222222', ha=ha, va='center', bbox=box, zorder=4)
-        mid = ev[(ev.M >= SPLIT_LOW) & (ev.M < SPLIT_HIGH)].sort_values('production_loss_kcal', ascending=False)
-        for k, (_, r) in enumerate(mid.iterrows()):
+        mid = ev[(ev.M >= SPLIT_LOW) & (ev.M < SPLIT_HIGH)]
+        ys = [16.2 - 0.40 * k for k in range(len(mid))]
+        for (_, r), y in zip(uncrossed(mid, 2.55, ys), ys):
             ax.annotate(SHORT.get(r.event_name, r.display_name), (r.M, r.production_loss_kcal),
-                        xytext=(1.12, 10 ** (16.2 - 0.40 * k)), textcoords='data', fontsize=12, color='#222222',
-                        ha='left', va='center', bbox=box, zorder=4, arrowprops=dict(lead, relpos=(1, 0.5)))
+                        xytext=(2.55, 10 ** y), textcoords='data', fontsize=12, color='#222222',
+                        ha='right', va='center', bbox=box, zorder=4, arrowprops=dict(lead, relpos=(1, 0.5)))
+        # Right column, top to bottom by M: each leader leaves the label's left edge and runs up-left,
+        # so it passes beside the labels above it; the top label (largest M) runs up-right.
         big = ev[ev.M >= SPLIT_HIGH].sort_values('M', ascending=False)
         for k, (_, r) in enumerate(big.iterrows()):
-            ax.annotate(SHORT.get(r.event_name, r.display_name), (r.M, r.production_loss_kcal),
-                        xytext=(5.88, 10 ** (13.7 - 0.5 * k)), textcoords='data', fontsize=12, color='#222222',
-                        ha='left', va='center', bbox=box, zorder=4, arrowprops=dict(lead, relpos=(0, 0.5)))
+            name = SHORT.get(r.event_name, r.display_name)
+            if k == 0:
+                name = name.replace(' ', '\n', 1) if len(name) > 14 else name
+            ax.annotate(name, (r.M, r.production_loss_kcal),
+                        xytext=(6.05, 10 ** (13.9 - 0.55 * k)), textcoords='data', fontsize=12, color='#222222',
+                        ha='left', va='center', bbox=box, zorder=4,
+                        arrowprops=dict(lead, relpos=(0.5, 1) if k == 0 else (0, 0.5)))
     ax.set_yscale('log')
     ax.set_xlim(1, 7)
     ax.set_ylim(1e8, 3e16)
@@ -118,6 +125,28 @@ def panel(ax, crop, title, d):
     ax.set_yticks([1e8, 1e10, 1e12, 1e14, 1e16])
     ax.minorticks_off()
     ax.text(0.96, 0.04, title, transform=ax.transAxes, ha='right', va='bottom', fontsize=16, fontweight='bold')
+
+
+def _cross(a, b, c, d):
+    def o(p, q, r):
+        return np.sign((q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0]))
+    return o(a, b, c) * o(a, b, d) < 0 and o(c, d, a) * o(c, d, b) < 0
+
+
+def uncrossed(df, x0, ys):
+    """Assign label slots to events so that leader lines cross as little as possible."""
+    import itertools
+    rows = list(df.iterrows())
+    pts = [(r.M, np.log10(r.production_loss_kcal)) for _, r in rows]
+    best, best_n = None, None
+    for perm in itertools.permutations(range(len(rows))):
+        segs = [((x0, y), pts[i]) for y, i in zip(ys, perm)]
+        n = sum(_cross(*segs[a], *segs[b]) for a in range(len(segs)) for b in range(a + 1, len(segs)))
+        if best_n is None or n < best_n:
+            best, best_n = perm, n
+            if n == 0:
+                break
+    return [rows[i] for i in best]
 
 
 def main():
