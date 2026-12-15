@@ -50,6 +50,13 @@ DIRECT = {'Solomon': (10, 5, 'left'), 'Vanuatu': (10, -6, 'left'), 'EastTimor': 
           'SierraLeone': (10, -2, 'left'), 'Laos': (-8, 12, 'right'), 'NorthKorea1990s': (4, 12, 'left'),
           'Syria': (10, -4, 'left')}
 SPLIT_LOW, SPLIT_HIGH = 4.6, 5.75
+YLIM = (1e8, 3e16)
+# Zoom inset for the crowded mid-size cluster (4.6 <= M_D < 5.75): data window and label offsets (points)
+ZOOM_X, ZOOM_Y = (4.95, 5.85), (10 ** 13.8, 10 ** 15.25)
+INSET_RECT = [0.555, 0.045, 0.425, 0.355]
+INSET = {'Ethiopia': (8, -12, 'left'), 'MillenniumDrought': (9, 0, 'left'), 'Bangladesh': (9, 0, 'left'),
+         'DustBowl': (0, -14, 'center'), 'PotatoFamine': (-10, 3, 'right'), 'GreatFamine': (9, 0, 'left'),
+         'SovietFamine1921': (0, -14, 'center'), 'NoSummer': (-9, 0, 'right'), 'SahelDrought2010': (6, -14, 'left')}
 
 
 def consolidate(event_type):
@@ -102,11 +109,7 @@ def panel(ax, crop, title, d):
                 ax.annotate(SHORT.get(r.event_name, r.display_name), (r.M, r.production_loss_kcal), xytext=(dx, dy),
                             textcoords='offset points', fontsize=12, color='#222222', ha=ha, va='center', bbox=box, zorder=4)
         mid = ev[(ev.M >= SPLIT_LOW) & (ev.M < SPLIT_HIGH)]
-        ys = [16.2 - 0.40 * k for k in range(len(mid))]
-        for (_, r), y in zip(uncrossed(mid, 2.55, ys), ys):
-            ax.annotate(SHORT.get(r.event_name, r.display_name), (r.M, r.production_loss_kcal),
-                        xytext=(2.55, 10 ** y), textcoords='data', fontsize=12, color='#222222',
-                        ha='right', va='center', bbox=box, zorder=4, arrowprops=dict(lead, relpos=(1, 0.5)))
+        zoom_inset(ax, d, mid, box, lead)
         # Right column, top to bottom by M: each leader leaves the label's left edge and runs up-left,
         # so it passes beside the labels above it; the top label (largest M) runs up-right.
         big = ev[ev.M >= SPLIT_HIGH].sort_values('M', ascending=False)
@@ -120,11 +123,51 @@ def panel(ax, crop, title, d):
                         arrowprops=dict(lead, relpos=(0.5, 1) if k == 0 else (0, 0.5)))
     ax.set_yscale('log')
     ax.set_xlim(1, 7)
-    ax.set_ylim(1e8, 3e16)
+    ax.set_ylim(*YLIM)
     ax.set_xticks(range(1, 8))
     ax.set_yticks([1e8, 1e10, 1e12, 1e14, 1e16])
     ax.minorticks_off()
-    ax.text(0.96, 0.04, title, transform=ax.transAxes, ha='right', va='bottom', fontsize=16, fontweight='bold')
+    if crop == 'allgrain':
+        ax.text(0.03, 0.96, title, transform=ax.transAxes, ha='left', va='top', fontsize=16, fontweight='bold')
+    else:
+        ax.text(0.96, 0.04, title, transform=ax.transAxes, ha='right', va='bottom', fontsize=16, fontweight='bold')
+
+
+def zoom_inset(ax, d, mid, box, lead):
+    """Magnify the mid-size cluster in the empty lower right of the All grains panel and name each event."""
+    ins = ax.inset_axes(INSET_RECT)
+    M = np.log10(d['A'])
+    ins.fill_between(M, d['lo'], d['up'], color=FILL, lw=0, zorder=0)
+    ins.plot(M, d['up'], color=NAVY, lw=1.5, zorder=1)
+    ins.plot(M, d['lo'], color=NAVY, lw=1.5, zorder=1)
+    for key, (lab, col, ls) in THRESH.items():
+        ins.axhline(d['thr'][key], color=col, ls=ls, lw=1.8, zorder=0.5)
+    for cls, (col, mk) in STYLES.items():
+        e = mid[mid.cls == cls]
+        ins.scatter(e.M, e.production_loss_kcal, s=70 if mk != 'h' else 85, marker=mk, color=col,
+                    edgecolor='#222222', linewidth=0.6, zorder=3)
+    for _, r in mid.iterrows():
+        dx, dy, ha = INSET[r.event_name]
+        ins.annotate(SHORT.get(r.event_name, r.display_name), (r.M, r.production_loss_kcal), xytext=(dx, dy),
+                     textcoords='offset points', fontsize=11, color='#222222', ha=ha, va='center', bbox=box,
+                     zorder=4, arrowprops=None)
+    ins.set_yscale('log')
+    ins.set_xlim(*ZOOM_X)
+    ins.set_ylim(*ZOOM_Y)
+    ins.set_xticks([5.0, 5.25, 5.5, 5.75])
+    ins.set_yticks([1e14, 1e15])
+    ins.minorticks_off()
+    ins.tick_params(labelsize=11, direction='in', length=3)
+    ins.set_facecolor('white')
+    for sp in ins.spines.values():
+        sp.set_color('#444444')
+    # Outline the zoomed window and join it to the inset with one vertical line that clears the labels
+    import matplotlib.patches as mpatches
+    ax.add_patch(mpatches.Rectangle((ZOOM_X[0], ZOOM_Y[0]), ZOOM_X[1] - ZOOM_X[0], ZOOM_Y[1] - ZOOM_Y[0],
+                                    fill=False, ec='#444444', lw=0.9, zorder=2.5))
+    xm = 0.5 * (ZOOM_X[0] + ZOOM_X[1])
+    y_top = 10 ** (np.log10(YLIM[0]) + (INSET_RECT[1] + INSET_RECT[3]) * np.ptp(np.log10(YLIM)))
+    ax.plot([xm, xm], [ZOOM_Y[0], y_top], color='#444444', lw=0.9, zorder=2.5)
 
 
 def _cross(a, b, c, d):
