@@ -12,7 +12,7 @@ from agrichter.data.events import EventsProcessor
 
 ROOT = Path(__file__).resolve().parents[1]
 SPEC = importlib.util.spec_from_file_location(
-    "audit_event_footprints", ROOT / "scripts" / "audit_event_footprints.py")
+    "audit_event_footprints", ROOT / "scripts" / "audit" / "audit_event_footprints.py")
 audit = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(audit)
 

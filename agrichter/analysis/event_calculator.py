@@ -1,4 +1,14 @@
-"""Event Calculator for historical agricultural disruption events."""
+"""Event Calculator for historical agricultural disruption events.
+
+For each event, finds the SPAM grid cells of its countries (or, where the workbook lists states, only
+those states), sums harvested area and production over them, converts production to kcal and computes
+the magnitude M_D = log10(harvested area in km2). The sums are 2020 exposure at loss fraction 1, not
+observed losses (see event_quantity.py).
+
+Provenance: Python port (Oct 2025) of the MATLAB AgRichter_Events.m. Changed in the July 2026 fixes (FIPS mapping,
+all-grain basket, per-crop kcal) and in the Nov-Dec 2026 audit (every workbook country kept, each
+subdivision bound to its own country).
+"""
 
 import logging
 from typing import Dict, List, Optional, Tuple, Any

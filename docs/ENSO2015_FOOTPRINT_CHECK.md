@@ -16,7 +16,7 @@ Place-by-place evidence is in [`ancillary/enso2015_footprint_evidence_v1.csv`](.
 
 ## What it does to the plotted point
 
-All-grain values are from `results/enso2015_footprint_sensitivity.csv` (`scripts/enso_footprint_sensitivity.py`, SPAM 2020 V2r0). The workbook row reproduces the plotted point exactly.
+All-grain values are from `results/enso2015_footprint_sensitivity.csv` (`scripts/audit/enso_footprint_sensitivity.py`, SPAM 2020 V2r0). The workbook row reproduces the plotted point exactly.
 
 | Footprint | Harvested area (Mha) | Magnitude | × 3-month buffer |
 |---|---|---|---|

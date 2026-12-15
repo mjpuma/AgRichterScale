@@ -118,7 +118,7 @@ class TestEnvelopeBuilderIntegration:
         
         result = build_envelope(P_mt, H_ha)
         
-        qa = result['summary']['qa_results']
+        qa = result['summary']['discrete_qa_results']
         
         # All properties should pass (use == not 'is' for numpy bool compatibility)
         assert qa['lower_H_monotonic'] == True
@@ -192,7 +192,7 @@ class TestEnvelopeBuilderIntegration:
         )
         
         # Check QA
-        assert result['summary']['qa_results']['dominance_holds'] is True
+        assert result['summary']['discrete_qa_results']['dominance_holds'] is True
     
     def test_deterministic_output(self):
         """Test that same inputs produce same outputs."""

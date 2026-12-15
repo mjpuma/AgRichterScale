@@ -4,6 +4,8 @@ The calculator sums SPAM 2020 harvested area and production for the crops
 in the run, over the places it received, and treats that sum as a loss.
 No event-specific loss fraction is applied, so the implicit fraction is 1.
 This module names that quantity. It does not recompute it.
+
+Provenance: Nov-Dec 2026 audit (PR 12).
 """
 import csv
 from pathlib import Path

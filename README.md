@@ -21,7 +21,7 @@ See [historical-event audit](docs/HISTORICAL_EVENT_AUDIT.md), [historical-loss c
 
 The event registry now preserves **all 23 legacy cases** and separately identifies **four additional screening candidates**: the Soviet famine of 1932–33, the war in Ukraine (from 2022), the Sudan conflict (from 2023), and conflict-related disruptions in South Sudan. The first evidence records for the modern cases come from FAO and FAO/WFP crop assessments. A registered event is **not** evidence of an observed crop-production shortfall, and none of the new records is yet a harmonized quantitative comparison with an H–P envelope.
 
-To avoid cherry-picking, selection does not depend on whether the reported crop change is large, negative, or even quantifiable; the protocol requires documenting positive changes, missing data, causal ambiguity, and overlapping events. The current additions are illustrative candidates, **not a completed global conflict census**. See the [selection protocol](docs/HISTORICAL_EVENT_SELECTION_PROTOCOL.md), [27-case registry](ancillary/historical_event_registry.csv), [historical evidence inventory](ancillary/historical_loss_evidence_seed.csv), and [registry validation script](scripts/validate_historical_registry.py).
+To avoid cherry-picking, selection does not depend on whether the reported crop change is large, negative, or even quantifiable; the protocol requires documenting positive changes, missing data, causal ambiguity, and overlapping events. The current additions are illustrative candidates, **not a completed global conflict census**. See the [selection protocol](docs/HISTORICAL_EVENT_SELECTION_PROTOCOL.md), [27-case registry](ancillary/historical_event_registry.csv), [historical evidence inventory](ancillary/historical_loss_evidence_seed.csv), and [registry validation script](scripts/audit/validate_historical_registry.py).
 
 ### Systematic production screening (in development)
 
@@ -29,27 +29,36 @@ The [v1.0 selection protocol](docs/HISTORICAL_EVENT_SELECTION_PROTOCOL.md) separ
 
 ## Repository Architecture
 
-The repository is structured into two main components:
+Where each piece of code and data came from is recorded in [PROVENANCE.md](PROVENANCE.md). In short, the
+method and the event catalogue come from Michael J. Puma's original MATLAB AgRichter code. The `agrichter/`
+package is its Python port with SPAM 2020 (Oct 2025 – Feb 2026), corrected in July 2026. The December 2026
+figures and the historical-event audit were added in Nov–Dec 2026.
 
-1.  **`agrichter/` (Core Library)**: This is the engine room of the project. It is structured as a modular Python package containing the reusable scientific logic, data loaders, and mathematical algorithms (e.g., H-P envelope calculation, magnitude mapping). Core scripts should **not** be modified for one-off figure adjustments; they provide the "source of truth" for the analysis.
-    -   `core/`: Unified configuration, caloric constants, and unit conversions.
-    -   `data/`: Robust loaders for SPAM 2020 gridded data and USDA FAS PSD time-series.
-    -   `analysis/`: The mathematical core, including `HPEnvelopeCalculatorV2` (backed by `envelope_builder` and the runtime `ConvergenceValidator`) and `EventCalculator`.
-    -   `visualization/`: Base plotting modules that ensure consistent styling and dimensional analysis across all outputs.
+1.  **`agrichter/` (core library)**: the reusable scientific logic. Change it only when a calculation must
+    change, never to adjust one figure.
+    -   `core/`: configuration (crop selection, paths, thresholds), constants (crop columns, kcal/g, disruption ranges), unit conversions.
+    -   `data/`: loaders for SPAM 2020 grids, USDA PSD, and the historical-event footprint workbooks, and the mapping from event places to grid cells.
+    -   `analysis/`: the H-P envelope (`HPEnvelopeCalculatorV2`, built on `envelope_builder` and checked by `ConvergenceValidator`) and the event calculation (`EventCalculator`).
+    -   `visualization/`: plotting helpers and the journal style shared by the December figures.
+    -   `workflow.py`: steps shared by several manuscript scripts (event loading, global envelope, USDA shocks).
 
-2.  **`scripts/` (Output Generation)**: These are standalone execution scripts that "call" the `agrichter` library to generate specific publication assets. They handle the "layout" logic (e.g., multi-panel subplots, specific country selections) for the journal.
+2.  **`scripts/`**: standalone scripts that call the library.
+    -   `scripts/manuscript/`: one script per manuscript figure or table, and `make_all.sh` to rebuild them all.
+    -   `scripts/audit/`: the Nov–Dec 2026 historical-event audit tools.
+    -   `scripts/data/`: the USDA data refresh.
 
 ## Repository Structure
 
--   **`agrichter/`**: The main Python package containing the core logic (see Architecture above).
--   **`scripts/`**: Main entry point for figure generation. Contains scripts to generate publication figures.
--   **`results/`**: Output directory for generated figures and tables.
-    -   Main figures (e.g., `figure1_agrichter_scale.png`) are located in the root of this folder.
-    -   Individual component plots (e.g., single-crop or single-country versions) are saved in the `results/individual_plots/` subfolder.
--   **`USDAdata/`**: Refreshed USDA PSD data (Jan 2026 update).
--   **`ancillary/`**: Helper data files (country codes, event definitions, etc.).
--   **`tests/`**: Unit, integration, and validation tests (includes regression tests for unit conversions, ISO3→FIPS country mappings, event-sheet parsing, and envelope mathematical invariants).
--   **`archive/`**: Obsolete data, legacy scripts, and old outputs (ignored by Git to keep the repo clean).
+-   **`agrichter/`**: the Python package (see above).
+-   **`scripts/`**: figure, table, audit and data scripts. See [scripts/README.md](scripts/README.md) for the map from each script to its output and its Overleaf file.
+-   **`results/`**: generated figures and tables, the event points (`historical_events_computed.csv`), and the audit outputs. `results/cache/` is not tracked.
+    -   `results/individual_plots/`: per-country envelope panels (Fig. S3).
+    -   `*_pre_fix.*` files and `results/redraw_2026-11/`: the figures and points before the November 2026 parser fix, kept as a record.
+-   **`USDAdata/`**: USDA PSD world grain data (refreshed 2026-07-14).
+-   **`ancillary/`**: event footprint workbooks, footprint overrides, event metadata, code tables, and the audit's evidence tables.
+-   **`docs/`**: audit notes and protocols. `docs/history/` holds the port's design specs and July 2026 copies of the SI and outline. `docs/RETIRED_SCRIPTS.md` lists every removed script.
+-   **`tests/`**: unit, integration and audit tests. They cover unit conversions, ISO3→FIPS mappings, event-sheet parsing, envelope invariants, and the rule that observed losses stay empty.
+-   **`archive/`**: obsolete data, legacy scripts and old outputs (ignored by git).
 
 ### Threshold conventions
 
@@ -57,84 +66,31 @@ All consumption-based thresholds (1-month supply, 3-month supply, total stocks) 
 
 ## Figure Generation
 
-The publication figures are generated using the scripts in the `scripts/` directory. These scripts import the `agrichter` library to process data and generate consistent, high-quality outputs.
+Every figure and table in the manuscript and SI is made by one script in `scripts/manuscript/`.
 
-### Prerequisites
-
-Ensure you have the required dependencies installed:
 ```bash
 pip install -r requirements.txt
+bash scripts/manuscript/make_all.sh
 ```
 
-### Running the Scripts
+SPAM 2020 V2r0 must be in the repository root, or set `AGRICHTER_SPAM_ROOT` to its folder. The outputs go to
+`results/`. [scripts/README.md](scripts/README.md) lists each script, its output and the Overleaf file it
+becomes. A single figure can be rebuilt on its own, for example `python3 scripts/manuscript/fig4_envelope.py`,
+once `step0_event_points.py` has written the event points.
 
-Run the following commands from the root of the repository to generate the figures. The output files (PNG and SVG) will be saved to the `results/` directory.
-
-**Figure 1: AgRichter Scale**
-Shows the relationship between AgRichter Magnitude ($M_D$) and harvest area for historical events.
-```bash
-python3 scripts/fig1_agrichter_scale.py
-```
-
-**Figure 2: H-P Envelopes (The Innovation)**
-Shows the Harvest-Production envelopes and historical events for wheat, maize, rice, and all grains.
-```bash
-python3 scripts/fig2_hp_envelopes.py
-```
-
-**Figure 3: Country H-P Envelopes**
-Shows H-P envelopes and scaled thresholds for specific countries (USA, China, India, Brazil, etc.).
-```bash
-python3 scripts/fig3_country_envelopes.py
-```
-
-**Figure 4: Risk Probability Curve**
-Calculates the annual exceedance probability of agricultural disruptions based on the historical record.
-```bash
-python3 scripts/fig4_risk_probability.py
-```
-
-**Figure S1: Global Maps (Supplementary)**
-Generates global production and harvest area maps for all crops.
-```bash
-python3 scripts/figS1_global_maps.py
-```
-
-**Figure S2: Comparative Vulnerability**
-Generates comparative plots of normalized envelopes for multiple countries.
-```bash
-python3 scripts/figS2_comparative.py
-```
-
-**Figure S3: Resilience Typologies & Risk-Model Validation**
-Compares "stiff" vs "wide" envelopes, and validates the Figure 4 detrending/tail assumptions.
-```bash
-python3 scripts/figS3_envelope_bounds.py
-python3 scripts/figS3_methodology_validation.py
-```
-
-**Figure S4: Tail-Model Sensitivity**
-Compares the conservative exponential tail against MLE-exponential, GPD (peaks-over-threshold), and Gaussian tails, with bootstrap CIs on the implied return periods.
-```bash
-python3 scripts/figS4_tail_sensitivity.py
-```
-
-**Figure S5: Fractional-Loss Sensitivity**
-Shows how historical event positions shift under 100%/50%/25% loss-intensity assumptions (run `fig1_agrichter_scale.py` first to produce the events CSV).
-```bash
-python3 scripts/figS5_fractional_loss.py
-```
-
-**Table S1: National Thresholds**
-```bash
-python3 scripts/tableS1_thresholds.py
-```
-
-See `scripts/README.md` for the complete script-to-output mapping.
+| Figure | Script |
+|---|---|
+| Fig. 1, event timeline (M_D against year of onset) | `scripts/manuscript/fig1_event_timeline.py` |
+| Fig. 2, global H-P envelopes with events and supply thresholds | `scripts/manuscript/fig2_hp_envelopes.py` |
+| Fig. 3, location leverage (envelope-width map and eight national envelopes) | `scripts/manuscript/fig3_location_leverage.py` |
+| Fig. 4, envelope and buffers as shares of world grain, with the observed record | `scripts/manuscript/fig4_envelope.py` |
+| Figs. S1–S5, Tables S1–S3 | `scripts/manuscript/figS*.py`, `tableS*.py` |
 
 ## Documentation
 
-Detailed documentation for the codebase and methodologies can be found in `archive/docs/` if needed for reference, although the current codebase in `agrichter/` is the source of truth.
+[PROVENANCE.md](PROVENANCE.md) gives the origin of every module, script and data file. The audit notes are
+in `docs/`, as linked above. The code in `agrichter/` is the source of truth. Each module and script opens
+with a docstring that says what it does and where it came from.
 
 ## License
 

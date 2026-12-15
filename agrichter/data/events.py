@@ -1,4 +1,15 @@
-"""Historical events data processing for AgRichter framework."""
+"""Historical events data processing for AgRichter framework.
+
+Parses the two event footprint workbooks (ancillary/DisruptionCountry.xls and
+DisruptionStateProvince.xls, one sheet per event) into a list of affected countries and states per event.
+Where ancillary/event_footprint_overrides_v1.csv gives a source-traced footprint for an event (Laki 1783,
+El Nino 2015-16), that footprint replaces the workbook sheets; the workbooks themselves are never edited.
+
+Provenance: Python port (Oct 2025) of the event parsing in the MATLAB AgRichter_Events.m. Changed in the Nov-Dec 2026
+audit: every workbook country is kept (the parser used to drop each sheet's first data row; fixed in the
+July 2026 fixes and again in PR 10, because the July fix had not reached main), each subdivision is bound to the country on its own row, and the footprint overrides were
+added (PR 21 for Laki, PR 22 for El Nino).
+"""
 
 import csv
 import logging

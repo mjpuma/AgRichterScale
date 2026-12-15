@@ -1,4 +1,9 @@
-"""SPAM Coordinate Mapping and Validation System."""
+"""SPAM Coordinate Mapping and Validation System.
+
+Checks that SPAM cell coordinates fall on the 5-arc-minute grid and in range before mapping (Fig. S1).
+
+Provenance: Python port (Dec 2025); unchanged since.
+"""
 
 import logging
 from typing import Dict, List, Tuple, Optional, Any

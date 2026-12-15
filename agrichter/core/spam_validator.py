@@ -1,4 +1,10 @@
-"""SPAM data validation utilities."""
+"""SPAM data validation utilities.
+
+Checks that the SPAM 2020 CSVs have the expected columns and that the production and
+harvested-area files describe the same grid cells.
+
+Provenance: Python port (Oct 2025); unchanged since.
+"""
 
 import logging
 from pathlib import Path

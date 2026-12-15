@@ -4,7 +4,7 @@
 
 The two workbooks are `ancillary/DisruptionCountry.xls` and `ancillary/DisruptionStateProvince.xls`. Each has the same 23 sheet names, in the same set as `HISTORICAL_EVENTS`. The four registry cases added later, SovietFamine1932, UkraineWar2022, SudanConflict2023, and SouthSudanConflict, have no sheet.
 
-The inventory is `ancillary/event_footprints_v1.csv`, written by `scripts/audit_event_footprints.py`. It has 225 places: 166 countries and 59 subdivisions. Every numeric code in those sheets is a GDAM code in `ancillary/CountryCode_Convert.xls`. Ten country labels use a different spelling from that table. The code still matches.
+The inventory is `ancillary/event_footprints_v1.csv`, written by `scripts/audit/audit_event_footprints.py`. It has 225 places: 166 countries and 59 subdivisions. Every numeric code in those sheets is a GDAM code in `ancillary/CountryCode_Convert.xls`. Ten country labels use a different spelling from that table. The code still matches.
 
 ## Every workbook country is kept
 

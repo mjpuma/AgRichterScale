@@ -1,4 +1,9 @@
-"""Enhanced Global Map Generator with proper coordinate handling."""
+"""Enhanced Global Map Generator with proper coordinate handling.
+
+Draws the Robinson-projection production and harvested-area maps of Fig. S1.
+
+Provenance: Python port (Dec 2025); unchanged since.
+"""
 
 import logging
 from typing import Dict, List, Tuple, Optional

@@ -14,7 +14,7 @@ PROSE = [
     "ancillary/event_attributes.csv",
     "ancillary/food_disruptions.csv",
     "README.md",
-    "Supplementary_Information.tex",
+    "docs/history/Supplementary_Information_2026-07.tex",
 ]
 
 FORBIDDEN = [

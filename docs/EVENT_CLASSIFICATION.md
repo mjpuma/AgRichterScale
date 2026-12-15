@@ -1,6 +1,6 @@
 # Event citations, footprint uncertainty, crop-evidence rule, and overlap (November 27, 2026)
 
-`scripts/audit_event_classification.py` writes four tables from files already in the repository. No web page was opened, no citation was added, no observed field was filled, and `ancillary/historical_event_registry.csv` was not edited. The figures do not change: they plot 2020 exposure for the 23 workbook events whatever class an event has.
+`scripts/audit/audit_event_classification.py` writes four tables from files already in the repository. No web page was opened, no citation was added, no observed field was filled, and `ancillary/historical_event_registry.csv` was not edited. The figures do not change: they plot 2020 exposure for the 23 workbook events whatever class an event has.
 
 ## 1. Citations (`ancillary/event_citations_v1.csv`)
 
@@ -61,7 +61,7 @@ The three subevents stay separate points, as the documentary log requires. A tot
 ## Rerun
 
 ```bash
-python scripts/audit_event_classification.py
+python scripts/audit/audit_event_classification.py
 ```
 
 The tables depend on `results/redraw_2026-11/mapping_failures_after.csv` for the failure counts. `tests/test_event_classification.py` checks the counts and rules above.

@@ -1,4 +1,12 @@
-"""Constants and parameters for AgRichter analysis."""
+"""Constants and parameters for AgRichter analysis.
+
+SPAM crop column indices for each crop, caloric content per grain (kcal/g), legacy fixed thresholds,
+the disruption-area ranges used to sample the envelope (marked "MATLAB exact": the same ranges as the
+original MATLAB code), unit conversions and the canonical publication labels for the historical events.
+
+Provenance: Python port (Oct 2025), recreating the constants of Michael J. Puma's MATLAB AgRichter code. The
+caloric-content values carry no source in the code.
+"""
 
 from typing import Dict, List, Tuple
 

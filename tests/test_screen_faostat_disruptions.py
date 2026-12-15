@@ -8,7 +8,7 @@ import unittest
 import zipfile
 
 SPEC = importlib.util.spec_from_file_location(
-    "screen", Path(__file__).resolve().parents[1] / "scripts" / "screen_faostat_disruptions.py")
+    "screen", Path(__file__).resolve().parents[1] / "scripts" / "audit" / "screen_faostat_disruptions.py")
 s = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(s)
 

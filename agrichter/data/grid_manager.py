@@ -1,4 +1,11 @@
-"""Grid Data Manager for SPAM 2020 gridded agricultural data."""
+"""Grid Data Manager for SPAM 2020 gridded agricultural data.
+
+Loads the SPAM 2020 V2r0 production (metric tons) and harvested-area (hectares) CSVs, keeps the
+two tables aligned cell by cell, and sums production (optionally in kcal) and harvested area over the
+crop columns of a Config. Also offers lookups of grid cells by FIPS/ISO3 code or by coordinates.
+
+Provenance: Python port (Oct 2025). Changed in the July 2026 fixes (ISO3/FIPS handling, float64 sums).
+"""
 
 import logging
 from pathlib import Path

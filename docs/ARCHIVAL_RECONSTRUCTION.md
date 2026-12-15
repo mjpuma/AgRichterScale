@@ -4,7 +4,7 @@
 
 The separate standard is the one in protocol section 2C. A pre-1961 case may carry archival observations when a bounded source gives a crop, a place, a year, and a unit. A missing year stays missing. A second evaluation of the same harvest stays beside the first. Procurement, trade, mortality, and famine area are not production. Potato stays off the cereal axis. A district figure stays a district figure.
 
-The observation table is `ancillary/archival_reconstruction_v1.csv`. Coverage of the nine registry cases that begin before 1961 is `ancillary/archival_reconstruction_coverage_v1.csv`. Both are written by `scripts/build_archival_reconstruction.py`.
+The observation table is `ancillary/archival_reconstruction_v1.csv`. Coverage of the nine registry cases that begin before 1961 is `ancillary/archival_reconstruction_coverage_v1.csv`. Both are written by `scripts/audit/build_archival_reconstruction.py`.
 
 ## Count
 

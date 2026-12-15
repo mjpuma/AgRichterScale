@@ -1,4 +1,11 @@
-"""MATLAB-exact H-P Envelope visualization with convergence analysis."""
+"""MATLAB-exact H-P Envelope visualization with convergence analysis.
+
+Draws an H-P envelope with the historical events and thresholds. Used by Fig. S3 (the country panels)
+and, for its event-type classes, by Figure 2.
+
+Provenance: Python port (Oct 2025). Changed in the July 2026 fixes (event labels) and in the Nov-Dec 2026 audit
+(the y axis now reads "SPAM 2020 production disrupted at loss fraction 1").
+"""
 
 import numpy as np
 import matplotlib.pyplot as plt

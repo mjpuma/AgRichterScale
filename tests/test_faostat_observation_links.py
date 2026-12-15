@@ -6,7 +6,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SPEC = importlib.util.spec_from_file_location(
-    "links", ROOT / "scripts" / "link_faostat_observations.py")
+    "links", ROOT / "scripts" / "audit" / "link_faostat_observations.py")
 links = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(links)
 
