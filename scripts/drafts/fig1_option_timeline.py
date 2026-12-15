@@ -3,7 +3,7 @@
 
 x: years of the event (bar from start to end, marker at the start year).
 y: M_D of the all-grain footprint (SPAM 2020 harvested area at loss fraction 1),
-from results/historical_events_computed.csv (Laki on its traced footprint).
+from results/historical_events_computed.csv (Laki and El Niño 2015-16 on their traced footprints).
 Dashed lines: the M_D at which the global upper envelope first reaches the
 1-month and 3-month Allgrain supply thresholds.
 """
@@ -33,8 +33,8 @@ LABEL_POS = {
     'GreatFamine': (0, -44, 'center'), 'Laki1783': (8, 36, 'left'), 'NoSummer': (-6, 14, 'left'),
     'PotatoFamine': (12, -14, 'center'), 'Drought18761878': (-6, 14, 'right'),
     'SovietFamine1921': (-4, 14, 'left'), 'DustBowl': (-4, 14, 'left'), 'ChineseFamine1960': (-4, 14, 'left'),
-    'Bangladesh': (-8, 12, 'right'), 'Ethiopia': (-8, -12, 'right'), 'MillenniumDrought': (-8, 12, 'right'),
-    'SahelDrought2010': (-10, 0, 'right'), 'ENSO2015_2016': (-8, 12, 'right'),
+    'Bangladesh': (-8, 12, 'right'), 'Ethiopia': (-8, -12, 'right'), 'MillenniumDrought': (-8, 8, 'right'),
+    'SahelDrought2010': (-10, 4, 'right'), 'ENSO2015_2016': (-12, 30, 'right'),
     'Syria': (-8, 10, 'right'), 'NorthKorea1990s': (-10, 0, 'right'), 'SierraLeone': (-8, -12, 'right'),
     'Liberia': (-8, -12, 'right'), 'Laos': (-10, 0, 'right'), 'Yemen': (-8, 0, 'right'), 'Haiti': (0, -18, 'center'),
     'EastTimor': (-8, 0, 'right'), 'Solomon': (-8, -9, 'right'), 'Vanuatu': (-8, 9, 'right'),
@@ -63,10 +63,12 @@ def main():
     ev['cls'] = ev.event_type.map(viz._consolidate_event_type)
     styles = {k: dict(v) for k, v in viz.event_type_styles.items()}
     styles['Compound/Other']['marker'] = 'h'   # the star was too small to read
-    # Alternative footprints that have been computed (only Laki so far): workbook catalogue footprint
-    sens = pd.read_csv(ROOT / 'results/laki_footprint_sensitivity.csv')
-    sens = sens[sens.crop == 'allgrain'].set_index('variant')['magnitude']
-    alt = {'Laki1783': float(sens['workbook'])}
+    # Events plotted on a source-traced footprint also show their workbook catalogue footprint (open marker)
+    alt = {}
+    for event, path in (('Laki1783', 'results/laki_footprint_sensitivity.csv'),
+                        ('ENSO2015_2016', 'results/enso2015_footprint_sensitivity.csv')):
+        sens = pd.read_csv(ROOT / path)
+        alt[event] = float(sens[(sens.crop == 'allgrain') & (sens.variant == 'workbook')].magnitude.iloc[0])
     cross = envelope_crossings()
     print(cross)
 
@@ -105,8 +107,8 @@ def main():
     handles = [mpl.lines.Line2D([0], [0], marker=v['marker'], color='w', markerfacecolor=v['color'], markeredgecolor='#222222',
                                 markeredgewidth=0.6, markersize=11, label=k)
                for k, v in styles.items() if k in set(ev.cls)]
-    handles.append(mpl.lines.Line2D([0], [0], marker='^', color='#555555', lw=1.5, markerfacecolor='white', markersize=10,
-                                    label='Catalogue footprint (Laki)'))
+    handles.append(mpl.lines.Line2D([0], [0], marker='o', color='#555555', lw=1.5, markerfacecolor='white', markersize=10,
+                                    label='Catalogue footprint (Laki, El Niño)'))
     fig.legend(handles=handles, loc='upper center', ncol=3, frameon=False, bbox_to_anchor=(0.5, 1.03), fontsize=13)
     fig.savefig(ROOT / 'results/drafts/fig1_option_timeline.png', dpi=200, bbox_inches='tight', facecolor='white')
     print('saved')

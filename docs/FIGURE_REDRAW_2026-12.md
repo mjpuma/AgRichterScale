@@ -38,3 +38,18 @@ Drought18761878 is now the only footprint above the 3-month buffer or Total Stoc
 ## Caption text (replaces the November caption's first sentence)
 
 > Event points are SPAM 2020 harvested area and production of the selected crops inside the places listed for each event in `ancillary/DisruptionCountry.xls` and `ancillary/DisruptionStateProvince.xls`, except Laki 1783, whose footprint is limited to the places where a source ties a 1783–84 shortfall to the eruption (`ancillary/event_footprint_overrides_v1.csv`).
+
+# El Niño 2015–16 redraw (December 15, 2026)
+
+ENSO2015_2016 now plots on its source-traced footprint ([ENSO2015_FOOTPRINT_CHECK.md](ENSO2015_FOOTPRINT_CHECK.md)) through `ancillary/event_footprint_overrides_v1.csv`. In `results/historical_events_computed.csv`, only the four ENSO rows changed (the others differ by less than 1e-6):
+
+| Crop | Magnitude, workbook → traced | 2020 production, workbook → traced (kcal) |
+|---|---|---|
+| All grain | 5.915 → 5.615 | 1.668e15 → 6.303e14 |
+| Wheat | 4.979 → 4.360 | 8.562e13 → 2.371e13 |
+| Maize | 5.447 → 5.152 | 8.908e14 → 2.007e14 |
+| Rice | 5.625 → 5.259 | 6.734e14 → 3.563e14 |
+
+On all grains, ENSO goes from 0.71× to 0.27× the 3-month buffer and falls below the 3-month crossing (M_D 5.81). The Great Drought and China 1959 are now the only plotted points above that crossing.
+
+Rerun: Figure 1 (both the scale figure and the draft timeline, which shows the catalogue footprint as an open marker), the draft Figure 2 (`scripts/drafts/fig2_refined.py --mode=numbers`), Figure S5, and the Figure 3 country panels (Australia loses its ENSO point, since Western Australia is not in the traced footprint). Table S2 is unchanged: 5/5 invariants, and 23/23, 16/16, 21/21 and 20/20 events lie inside the band. Figures 3 (map) and 4 do not use event points.
