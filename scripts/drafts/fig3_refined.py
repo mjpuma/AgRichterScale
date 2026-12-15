@@ -40,13 +40,15 @@ CACHE = OUT / 'fig3_example_envelopes.csv'
 # (SPAM ADM0_NAME, label, anchor lon/lat for the leader line)
 TOP = [
     ('United States of America', 'USA', (-98.0, 39.0)),
+    ('France', 'France', (2.5, 46.6)),
     ('Ukraine', 'Ukraine', (31.5, 49.0)),
     ('Russian Federation', 'Russia', (45.0, 53.0)),     # anchored in the grain belt, not the centroid
     ('China', 'China', (104.0, 34.0)),
 ]
 BOTTOM = [
     ('Brazil', 'Brazil', (-51.0, -11.0)),
-    ('Ethiopia', 'Ethiopia', (39.5, 9.0)),
+    ('Nigeria', 'Nigeria', (8.0, 9.5)),
+    ('South Africa', 'South Africa', (26.0, -28.5)),
     ('Pakistan', 'Pakistan', (69.5, 30.0)),
     ('India', 'India', (78.5, 21.0)),
 ]
@@ -119,15 +121,15 @@ def draw_example(ax, env, wv):
 
 def add_row(fig, ax_map, row, m, env, y0, top):
     n = len(row)
-    w, h = 0.15, 0.185
-    xs = np.linspace(0.07, 0.86 - w - 0.02, n)
+    w, h = 0.135, 0.165
+    xs = np.linspace(0.05, 0.86 - w - 0.01, n)
     pc = ccrs.PlateCarree()._as_mpl_transform(ax_map)
     for i, ((name, label, (lon, lat)), x) in enumerate(zip(row, xs)):
         ax = fig.add_axes([x, y0, w, h])
         wv = float(m.loc[m.country == name, 'width_10pct'].iloc[0])
         draw_example(ax, env[env.country == name], wv)
-        ax.text(0.05, 0.95, label, transform=ax.transAxes, ha='left', va='top', fontsize=15, fontweight='bold')
-        ax.text(0.95, 0.05, f'{wv:.1f}x', transform=ax.transAxes, ha='right', va='bottom', fontsize=15)
+        ax.text(0.05, 0.95, label, transform=ax.transAxes, ha='left', va='top', fontsize=14, fontweight='bold')
+        ax.text(0.95, 0.05, (f'{wv:.0f}x' if wv >= 20 else f'{wv:.1f}x'), transform=ax.transAxes, ha='right', va='bottom', fontsize=14)
         ax.tick_params(labelsize=12)
         if i == 0:
             ax.set_ylabel('Production (%)', fontsize=14)
