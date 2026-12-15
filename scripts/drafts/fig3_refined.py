@@ -4,7 +4,9 @@
 Map: envelope width (upper / lower production at 10% of national grain area), as in fig3_combined.py.
 Countries with under 0.1% of world grain production keep their colour but carry white hatching, so small
 producers do not dominate the eye (set HATCH_SMALL = False to turn this off).
-Examples (stiff to wide): Belarus, Egypt, USA, Pakistan.
+Examples: the six countries of the Feb 2026 map (USA, France, China, Brazil, Egypt, India) plus Belarus and
+Pakistan, the stiffest and widest of the earlier draft. Northern countries sit in a row above the map and
+southern ones in a row below, each ordered west to east, so leader lines do not cross.
 
 Reads results/drafts/country_envelope_metrics.csv (country_envelope_metrics.py).
 The example envelopes are cached in results/drafts/fig3_example_envelopes.csv; pass --recompute to rebuild
@@ -35,12 +37,19 @@ classic_style.apply()
 OUT = ROOT / 'results/drafts'
 CACHE = OUT / 'fig3_example_envelopes.csv'
 # (SPAM ADM0_NAME, label, anchor lon/lat for the leader line)
-EXAMPLES = [
+TOP = [
     ('United States of America', 'USA', (-98.0, 39.0)),
+    ('France', 'France', (2.5, 46.6)),
     ('Belarus', 'Belarus', (28.0, 53.5)),
+    ('China', 'China', (104.0, 34.0)),
+]
+BOTTOM = [
+    ('Brazil', 'Brazil', (-51.0, -11.0)),
     ('Egypt', 'Egypt', (30.5, 26.5)),
     ('Pakistan', 'Pakistan', (69.5, 30.0)),
+    ('India', 'India', (78.5, 21.0)),
 ]
+EXAMPLES = TOP + BOTTOM
 BOUNDS = [1, 1.5, 2, 3, 5, 8, 13, 20, 40]
 CMAP = mpl.colors.ListedColormap(plt.get_cmap('Blues')(np.linspace(0.18, 1.0, len(BOUNDS))))
 NORM = BoundaryNorm(BOUNDS, CMAP.N, extend='max')
@@ -107,16 +116,43 @@ def draw_example(ax, env, wv):
     ax.set_aspect('equal')
 
 
+def add_row(fig, ax_map, row, m, env, y0, top):
+    n = len(row)
+    w, h = 0.15, 0.185
+    xs = np.linspace(0.07, 0.86 - w - 0.02, n)
+    pc = ccrs.PlateCarree()._as_mpl_transform(ax_map)
+    for i, ((name, label, (lon, lat)), x) in enumerate(zip(row, xs)):
+        ax = fig.add_axes([x, y0, w, h])
+        wv = float(m.loc[m.country == name, 'width_10pct'].iloc[0])
+        draw_example(ax, env[env.country == name], wv)
+        ax.text(0.05, 0.95, label, transform=ax.transAxes, ha='left', va='top', fontsize=15, fontweight='bold')
+        ax.text(0.95, 0.05, f'{wv:.1f}x', transform=ax.transAxes, ha='right', va='bottom', fontsize=15)
+        ax.tick_params(labelsize=12)
+        if i == 0:
+            ax.set_ylabel('Production (%)', fontsize=14)
+        else:
+            ax.set_yticklabels([])
+        if top:
+            ax.set_xticklabels([])   # same axes as the row below; leader lines leave from the bottom edge
+        else:
+            ax.set_xlabel('Grain area (%)', fontsize=14)
+        ax_map.plot(lon, lat, 'o', ms=4.5, color='black', transform=ccrs.PlateCarree(), zorder=6)
+        con = ConnectionPatch(xyA=(lon, lat), coordsA=pc, xyB=(0.5, 0.0 if top else 1.0), coordsB=ax.transAxes,
+                              color='#333333', lw=0.9, zorder=6)
+        fig.add_artist(con)
+
+
 def main():
     m = pd.read_csv(OUT / 'country_envelope_metrics.csv')
-    env = compute_envelopes() if ('--recompute' in sys.argv or not CACHE.exists()) else pd.read_csv(CACHE)
+    env = pd.read_csv(CACHE) if CACHE.exists() else None
+    if '--recompute' in sys.argv or env is None or not set(e[0] for e in EXAMPLES) <= set(env.country):
+        env = compute_envelopes()
 
-    fig = plt.figure(figsize=(13.0, 8.0))
+    fig = plt.figure(figsize=(13.0, 11.0))
     mpl.rcParams['hatch.linewidth'] = 0.6
-    ax_map = draw_map(fig, [0.0, 0.25, 0.86, 0.74], m)
+    ax_map = draw_map(fig, [0.0, 0.25, 0.86, 0.52], m)
 
-    # Colour bar to the right of the map
-    cax = fig.add_axes([0.875, 0.40, 0.018, 0.50])
+    cax = fig.add_axes([0.875, 0.31, 0.018, 0.40])
     cb = fig.colorbar(mpl.cm.ScalarMappable(norm=NORM, cmap=CMAP), cax=cax, orientation='vertical', extend='max')
     cb.set_ticks(BOUNDS)
     cb.set_ticklabels([f'{b:g}' for b in BOUNDS])
@@ -124,30 +160,11 @@ def main():
     cb.ax.tick_params(labelsize=13, direction='out', right=True, left=False)
     cb.outline.set_linewidth(0.8)
 
-    # Example envelopes in a row below the map, ordered west to east so leader lines do not cross
-    n = len(EXAMPLES)
-    w, h, y0 = 0.165, 0.26, 0.04
-    xs = np.linspace(0.075, 0.86 - w - 0.02, n)
-    pc = ccrs.PlateCarree()._as_mpl_transform(ax_map)
-    for i, ((name, label, (lon, lat)), x) in enumerate(zip(EXAMPLES, xs)):
-        ax = fig.add_axes([x, y0, w, h])
-        wv = float(m.loc[m.country == name, 'width_10pct'].iloc[0])
-        draw_example(ax, env[env.country == name], wv)
-        ax.text(0.05, 0.95, label, transform=ax.transAxes, ha='left', va='top', fontsize=15, fontweight='bold')
-        ax.text(0.95, 0.05, f'{wv:.1f}x', transform=ax.transAxes, ha='right', va='bottom', fontsize=15)
-        ax.tick_params(labelsize=13)
-        if i == 0:
-            ax.set_ylabel('Production (%)')
-        else:
-            ax.set_yticklabels([])
-        ax.set_xlabel('Grain area (%)')
-        ax_map.plot(lon, lat, 'o', ms=4.5, color='black', transform=ccrs.PlateCarree(), zorder=6)
-        con = ConnectionPatch(xyA=(lon, lat), coordsA=pc, xyB=(0.5, 1.0), coordsB=ax.transAxes,
-                              color='#333333', lw=0.9, zorder=6)
-        fig.add_artist(con)
+    add_row(fig, ax_map, TOP, m, env, 0.785, top=True)
+    add_row(fig, ax_map, BOTTOM, m, env, 0.115, top=False)
 
-    fig.text(-0.03, 0.985, 'A', fontsize=22, fontweight='bold', va='top')
-    fig.text(-0.03, 0.335, 'B', fontsize=22, fontweight='bold', va='top')
+    fig.text(-0.03, 0.75, 'A', fontsize=22, fontweight='bold', va='top')
+    fig.text(-0.03, 0.995, 'B', fontsize=22, fontweight='bold', va='top')
 
     for ext in ('png', 'svg', 'pdf'):
         fig.savefig(OUT / f'fig3_refined.{ext}', dpi=300 if ext == 'png' else None, bbox_inches='tight', facecolor='white')
