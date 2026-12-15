@@ -4,8 +4,8 @@
 Map: envelope width (upper / lower production at 10% of national grain area), as in fig3_combined.py.
 Countries with under 0.1% of world grain production keep their colour but carry white hatching, so small
 producers do not dominate the eye (set HATCH_SMALL = False to turn this off).
-Examples: the six countries of the Feb 2026 map (USA, France, China, Brazil, Egypt, India) plus Belarus and
-Pakistan, the stiffest and widest of the earlier draft. Northern countries sit in a row above the map and
+Examples: the seven largest grain producers in SPAM 2020 (China, USA, India, Brazil, Russia, Argentina,
+Ukraine; together about 60% of world grain) plus Pakistan, the widest envelope among producers above 1%. Northern countries sit in a row above the map and
 southern ones in a row below, each ordered west to east, so leader lines do not cross.
 
 Reads results/drafts/country_envelope_metrics.csv (country_envelope_metrics.py).
@@ -39,13 +39,13 @@ CACHE = OUT / 'fig3_example_envelopes.csv'
 # (SPAM ADM0_NAME, label, anchor lon/lat for the leader line)
 TOP = [
     ('United States of America', 'USA', (-98.0, 39.0)),
-    ('France', 'France', (2.5, 46.6)),
-    ('Belarus', 'Belarus', (28.0, 53.5)),
+    ('Ukraine', 'Ukraine', (31.5, 49.0)),
+    ('Russian Federation', 'Russia', (45.0, 53.0)),     # anchored in the grain belt, not the centroid
     ('China', 'China', (104.0, 34.0)),
 ]
 BOTTOM = [
+    ('Argentina', 'Argentina', (-63.5, -34.0)),
     ('Brazil', 'Brazil', (-51.0, -11.0)),
-    ('Egypt', 'Egypt', (30.5, 26.5)),
     ('Pakistan', 'Pakistan', (69.5, 30.0)),
     ('India', 'India', (78.5, 21.0)),
 ]
@@ -163,8 +163,6 @@ def main():
     add_row(fig, ax_map, TOP, m, env, 0.785, top=True)
     add_row(fig, ax_map, BOTTOM, m, env, 0.115, top=False)
 
-    fig.text(-0.03, 0.75, 'A', fontsize=22, fontweight='bold', va='top')
-    fig.text(-0.03, 0.995, 'B', fontsize=22, fontweight='bold', va='top')
 
     for ext in ('png', 'svg', 'pdf'):
         fig.savefig(OUT / f'fig3_refined.{ext}', dpi=300 if ext == 'png' else None, bbox_inches='tight', facecolor='white')
