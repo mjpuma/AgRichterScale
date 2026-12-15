@@ -41,14 +41,15 @@ STYLES = {
 }
 SHORT = {'ChineseFamine1960': 'China 1959', 'ENSO2015_2016': 'El Niño 2015', 'Drought18761878': 'Great Drought 1876',
          'SovietFamine1921': 'Soviet 1921', 'PotatoFamine': 'Ireland 1845', 'GreatFamine': 'Great Famine 1315',
-         'NoSummer': '1816', 'Laki1783': 'Laki 1783', 'MillenniumDrought': 'Australia 2000'}
-# Only a few anchor events are named, in the all-grains panel, right beside their markers; Fig. 1 names every
-# event, so the crop panels carry none. Offsets are in points from the marker.
-LABELS = {
-    'allgrain': {'Drought18761878': (-10, 8, 'right'), 'ChineseFamine1960': (-12, 4, 'right'),
-                 'DustBowl': (-12, 2, 'right'), 'Ethiopia': (-12, 0, 'right')},
-    'wheat': {}, 'maize': {}, 'rice': {},
-}
+         'NoSummer': 'No Summer 1816', 'Laki1783': 'Laki 1783', 'MillenniumDrought': 'Australia 2000'}
+# All grains: every event is named. Small events (M_D < 4.6) are labelled beside their markers (offsets in
+# points); mid-size events go in a column at upper left, ordered by production; the largest (M_D >= 5.75) in a
+# column at lower right, ordered by M_D, so the leaders do not cross. The crop panels carry no names.
+DIRECT = {'Solomon': (10, 5, 'left'), 'Vanuatu': (10, -6, 'left'), 'EastTimor': (8, -12, 'left'),
+          'Liberia': (2, -16, 'center'), 'Haiti': (-8, 12, 'right'), 'Yemen': (8, -14, 'left'),
+          'SierraLeone': (10, -2, 'left'), 'Laos': (-8, 12, 'right'), 'NorthKorea1990s': (4, 12, 'left'),
+          'Syria': (10, -4, 'left')}
+SPLIT_LOW, SPLIT_HIGH = 4.6, 5.75
 
 
 def consolidate(event_type):
@@ -92,14 +93,24 @@ def panel(ax, crop, title, d):
         e = ev[ev.cls == cls]
         ax.scatter(e.M, e.production_loss_kcal, s=70 if mk != 'h' else 85, marker=mk, color=col,
                    edgecolor='#222222', linewidth=0.6, zorder=3)
-    for name, (dx, dy, ha) in LABELS[crop].items():
-        r = ev[ev.event_name == name]
-        if r.empty:
-            continue
-        r = r.iloc[0]
-        ax.annotate(SHORT.get(name, r.display_name), (r.M, r.production_loss_kcal), xytext=(dx, dy),
-                    textcoords='offset points', fontsize=13, color='#222222', ha=ha, va='center', zorder=4,
-                    bbox=dict(boxstyle='square,pad=0.1', fc='white', ec='none', alpha=0.85))
+    if crop == 'allgrain':
+        box = dict(boxstyle='square,pad=0.1', fc='white', ec='none', alpha=0.85)
+        lead = dict(arrowstyle='-', color='#777777', lw=0.7, shrinkA=2, shrinkB=4)
+        for _, r in ev.iterrows():
+            if r.event_name in DIRECT:
+                dx, dy, ha = DIRECT[r.event_name]
+                ax.annotate(SHORT.get(r.event_name, r.display_name), (r.M, r.production_loss_kcal), xytext=(dx, dy),
+                            textcoords='offset points', fontsize=12, color='#222222', ha=ha, va='center', bbox=box, zorder=4)
+        mid = ev[(ev.M >= SPLIT_LOW) & (ev.M < SPLIT_HIGH)].sort_values('production_loss_kcal', ascending=False)
+        for k, (_, r) in enumerate(mid.iterrows()):
+            ax.annotate(SHORT.get(r.event_name, r.display_name), (r.M, r.production_loss_kcal),
+                        xytext=(1.12, 10 ** (16.15 - 0.36 * k)), textcoords='data', fontsize=12, color='#222222',
+                        ha='left', va='center', bbox=box, zorder=4, arrowprops=dict(lead, relpos=(1, 0.5)))
+        big = ev[ev.M >= SPLIT_HIGH].sort_values('M', ascending=False)
+        for k, (_, r) in enumerate(big.iterrows()):
+            ax.annotate(SHORT.get(r.event_name, r.display_name), (r.M, r.production_loss_kcal),
+                        xytext=(6.0, 10 ** (13.7 - 0.5 * k)), textcoords='data', fontsize=12, color='#222222',
+                        ha='left', va='center', bbox=box, zorder=4, arrowprops=dict(lead, relpos=(0, 0.5)))
     ax.set_yscale('log')
     ax.set_xlim(1, 7)
     ax.set_ylim(1e8, 3e16)
@@ -113,16 +124,22 @@ def main():
     d = compute() if ('--recompute' in sys.argv or not CACHE.exists()) else pickle.load(open(CACHE, 'rb'))
     mpl.rcParams.update(mpl.rcParamsDefault)
     classic_style.apply()
-    fig, axes = plt.subplots(2, 2, figsize=(12, 10.6), sharex=True, sharey=True)
-    fig.subplots_adjust(left=0.1, right=0.98, top=0.98, bottom=0.17, wspace=0.08, hspace=0.08)
-    for ax, (crop, title) in zip(axes.flat, CROPS):
+    fig = plt.figure(figsize=(12, 13.2))
+    top = fig.add_axes([0.09, 0.47, 0.89, 0.51])
+    bottom = [fig.add_axes([0.09 + i * 0.305, 0.135, 0.28, 0.27]) for i in range(3)]
+    axes = [top] + bottom
+    for ax, (crop, title) in zip(axes, CROPS):
         panel(ax, crop, title, d[crop])
-    for ax in axes[:, 0]:
-        ax.set_zorder(2)   # right-column labels may run past the panel edge; keep them above the next panel
-    for ax in axes[1]:
+    top.set_xlabel('Magnitude ($M_D$)')
+    top.set_ylabel('Production disrupted (kcal)')
+    for i, ax in enumerate(bottom):
         ax.set_xlabel('Magnitude ($M_D$)')
-    for ax in axes[:, 0]:
-        ax.set_ylabel('Production disrupted (kcal)')
+        ax.set_xticks([1, 3, 5, 7])
+        if i == 0:
+            ax.set_ylabel('Production disrupted (kcal)')
+        else:
+            ax.set_yticklabels([])
+        ax.texts[-1].set_fontsize(14)
 
     # The envelope and its bounds are described in the caption, not the legend
     h = [mpl.lines.Line2D([0], [0], color=c, ls=ls, lw=2.0, label=lab) for lab, c, ls in THRESH.values()]
