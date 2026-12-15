@@ -16,3 +16,22 @@ Laki1783,subdivision,48,Shandong,CN.SD,traced_laki_contested,ancillary/laki_foot
 Laki1783,subdivision,48,Henan,CN.HA,traced_laki_contested,ancillary/laki_footprint_evidence_v1.csv
 Laki1783,subdivision,48,Beijing,CN.BJ,traced_laki_contested,ancillary/laki_footprint_evidence_v1.csv
 Laki1783,subdivision,48,Tianjin,CN.TJ,traced_laki_contested,ancillary/laki_footprint_evidence_v1.csv
+ENSO2015_2016,country,209,South Africa,,traced_enso,ancillary/enso2015_footprint_evidence_v1.csv
+ENSO2015_2016,country,219,Swaziland,,traced_enso,ancillary/enso2015_footprint_evidence_v1.csv
+ENSO2015_2016,country,253,Zimbabwe,,traced_enso,ancillary/enso2015_footprint_evidence_v1.csv
+ENSO2015_2016,country,135,Malawi,,traced_enso,ancillary/enso2015_footprint_evidence_v1.csv
+ENSO2015_2016,country,94,Guatemala,,traced_enso,ancillary/enso2015_footprint_evidence_v1.csv
+ENSO2015_2016,country,101,Honduras,,traced_enso,ancillary/enso2015_footprint_evidence_v1.csv
+ENSO2015_2016,country,70,El Salvador,,traced_enso,ancillary/enso2015_footprint_evidence_v1.csv
+ENSO2015_2016,country,161,Nicaragua,,traced_enso,ancillary/enso2015_footprint_evidence_v1.csv
+ENSO2015_2016,country,99,Haiti,,traced_enso,ancillary/enso2015_footprint_evidence_v1.csv
+ENSO2015_2016,country,247,Viet Nam,,traced_enso,ancillary/enso2015_footprint_evidence_v1.csv
+ENSO2015_2016,country,106,Indonesia,,traced_enso,ancillary/enso2015_footprint_evidence_v1.csv
+ENSO2015_2016,country_by_subdivision,74,Ethiopia,,traced_enso,ancillary/enso2015_footprint_evidence_v1.csv
+ENSO2015_2016,subdivision,74,Tigray,ET.TI,traced_enso,ancillary/enso2015_footprint_evidence_v1.csv
+ENSO2015_2016,subdivision,74,Afar,ET.AF,traced_enso,ancillary/enso2015_footprint_evidence_v1.csv
+ENSO2015_2016,subdivision,74,Amhara,ET.AM,traced_enso,ancillary/enso2015_footprint_evidence_v1.csv
+ENSO2015_2016,subdivision,74,Oromia,ET.OR,traced_enso,ancillary/enso2015_footprint_evidence_v1.csv
+ENSO2015_2016,subdivision,74,Somali,ET.SO,traced_enso,ancillary/enso2015_footprint_evidence_v1.csv
+ENSO2015_2016,subdivision,74,Dire Dawa,ET.DD,traced_enso,ancillary/enso2015_footprint_evidence_v1.csv
+ENSO2015_2016,subdivision,74,Hareri,ET.HA,traced_enso,ancillary/enso2015_footprint_evidence_v1.csv
