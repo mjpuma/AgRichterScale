@@ -3,8 +3,8 @@
 
 Same data as scripts/fig2_hp_envelopes.py (imported from it): SPAM 2020 envelopes and the registry events
 with the traced Laki footprint. Restyled to match the draft Figures 1, 3 and 4: journal type, navy bounds
-on a light fill as in Fig 3, threshold names and colours as in Fig 4, driver markers as in Fig 1, and fewer,
-shorter event labels. Axis definitions go in the caption.
+on a light fill as in Fig 3, threshold names and colours as in Fig 4, driver markers as in Fig 1, and only four
+anchor events named (Fig 1 names them all). Axis definitions go in the caption.
 
 The envelopes and events are cached in results/drafts/fig2_cache.pkl; pass --recompute to rebuild them
 (set AGRICHTER_SPAM_ROOT if SPAM is not under the repo root).
@@ -42,17 +42,13 @@ STYLES = {
 SHORT = {'ChineseFamine1960': 'China 1959', 'ENSO2015_2016': 'El Niño 2015', 'Drought18761878': 'Great Drought 1876',
          'SovietFamine1921': 'Soviet 1921', 'PotatoFamine': 'Ireland 1845', 'GreatFamine': 'Great Famine 1315',
          'NoSummer': '1816', 'Laki1783': 'Laki 1783', 'MillenniumDrought': 'Australia 2000'}
-# Events labelled per panel. Labels sit in two columns in the empty corners: events at M_D >= SPLIT to the
-# lower right (ordered by M_D), the rest to the upper left (ordered by production), so leaders do not cross.
+# Only a few anchor events are named, in the all-grains panel, right beside their markers; Fig. 1 names every
+# event, so the crop panels carry none. Offsets are in points from the marker.
 LABELS = {
-    'allgrain': ['Drought18761878', 'ChineseFamine1960', 'ENSO2015_2016', 'Laki1783', 'NoSummer', 'SovietFamine1921',
-                 'SahelDrought2010', 'GreatFamine', 'PotatoFamine', 'DustBowl', 'MillenniumDrought', 'Bangladesh',
-                 'Ethiopia'],
-    'wheat': ['Drought18761878', 'GreatFamine', 'SovietFamine1921', 'DustBowl', 'MillenniumDrought', 'Ethiopia'],
-    'maize': ['ChineseFamine1960', 'ENSO2015_2016', 'GreatFamine', 'DustBowl', 'SahelDrought2010', 'Ethiopia'],
-    'rice': ['Drought18761878', 'ChineseFamine1960', 'ENSO2015_2016', 'Bangladesh'],
+    'allgrain': {'Drought18761878': (-10, 8, 'right'), 'ChineseFamine1960': (-12, 4, 'right'),
+                 'DustBowl': (-12, 2, 'right'), 'Ethiopia': (-12, 0, 'right')},
+    'wheat': {}, 'maize': {}, 'rice': {},
 }
-SPLIT = 5.75
 
 
 def consolidate(event_type):
@@ -96,22 +92,14 @@ def panel(ax, crop, title, d):
         e = ev[ev.cls == cls]
         ax.scatter(e.M, e.production_loss_kcal, s=70 if mk != 'h' else 85, marker=mk, color=col,
                    edgecolor='#222222', linewidth=0.6, zorder=3)
-    lab = ev[ev.event_name.isin(LABELS[crop])].copy()
-    lab['logP'] = np.log10(lab.production_loss_kcal)
-    right = lab[lab.M >= SPLIT].sort_values('M', ascending=False)
-    left = lab[lab.M < SPLIT].sort_values('logP', ascending=False)
-    for group, x_txt, y0, ha in ((right, 5.6, 13.2, 'left'), (left, 1.15, 15.75, 'left')):
-        for k, (_, r) in enumerate(group.iterrows()):
-            y_txt = 10 ** (y0 - (0.62 if group is right else 0.44) * k)
-            text = SHORT.get(r.event_name, r.display_name)
-            if group is right and len(text) > 13:          # keep the right column inside the panel
-                text = '\n'.join(text.rsplit(' ', 1))
-            ax.annotate(text, (r.M, r.production_loss_kcal), xytext=(x_txt, y_txt),
-                        textcoords='data', fontsize=12, color='#222222', ha=ha, va='center', zorder=4, linespacing=1.0,
-                        bbox=dict(boxstyle='square,pad=0.1', fc='white', ec='none'), annotation_clip=False,
-                        arrowprops=dict(arrowstyle='-', color='#777777', lw=0.7, shrinkA=2, shrinkB=4,
-                                        relpos=(0, 0.5) if group is right else (1, 0.5)))
-
+    for name, (dx, dy, ha) in LABELS[crop].items():
+        r = ev[ev.event_name == name]
+        if r.empty:
+            continue
+        r = r.iloc[0]
+        ax.annotate(SHORT.get(name, r.display_name), (r.M, r.production_loss_kcal), xytext=(dx, dy),
+                    textcoords='offset points', fontsize=13, color='#222222', ha=ha, va='center', zorder=4,
+                    bbox=dict(boxstyle='square,pad=0.1', fc='white', ec='none', alpha=0.85))
     ax.set_yscale('log')
     ax.set_xlim(1, 7)
     ax.set_ylim(1e8, 3e16)
