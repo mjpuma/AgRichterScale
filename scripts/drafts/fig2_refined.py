@@ -51,6 +51,8 @@ DIRECT = {'Solomon': (10, 5, 'left'), 'Vanuatu': (10, -6, 'left'), 'EastTimor': 
           'Syria': (10, -4, 'left')}
 SPLIT_LOW, SPLIT_HIGH = 4.6, 5.75
 YLIM = (1e8, 3e16)
+# log10 heights of the right-column labels (largest M_D first)
+RIGHT_Y = [14.3, 13.6, 12.85, 12.25]
 # Zoom inset for the crowded mid-size cluster (4.6 <= M_D < 5.75): data window and label offsets (points)
 ZOOM_X, ZOOM_Y = (4.95, 5.85), (10 ** 13.8, 10 ** 15.25)
 INSET_RECT = [0.555, 0.045, 0.425, 0.355]
@@ -128,7 +130,7 @@ def panel(ax, crop, title, d):
             if k == 0:
                 name = name.replace(' ', '\n', 1) if len(name) > 14 else name
             ax.annotate(name, (r.M, r.production_loss_kcal),
-                        xytext=(6.05, 10 ** (13.9 - 0.55 * k)), textcoords='data', fontsize=12, color='#222222',
+                        xytext=(6.13 if k == 0 else 6.05, 10 ** RIGHT_Y[k]), textcoords='data', fontsize=12, color='#222222',
                         ha='left', va='center', bbox=box, zorder=4,
                         arrowprops=dict(lead, relpos=(0.5, 1) if k == 0 else (0, 0.5)))
     ax.set_yscale('log')
