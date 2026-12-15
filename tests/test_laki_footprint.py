@@ -12,7 +12,7 @@ from agrichter.data.events import EventsProcessor
 
 ROOT = Path(__file__).resolve().parents[1]
 SPEC = importlib.util.spec_from_file_location(
-    "laki_footprint_sensitivity", ROOT / "scripts" / "laki_footprint_sensitivity.py")
+    "laki_footprint_sensitivity", ROOT / "scripts" / "audit" / "laki_footprint_sensitivity.py")
 laki = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(laki)
 

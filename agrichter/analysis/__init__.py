@@ -1,4 +1,7 @@
-"""Analysis engine for AgRichter calculations."""
+"""Analysis engine for AgRichter calculations.
+
+Provenance: Python port (Oct 2025); HPEnvelopeCalculatorV2 export added Dec 2025.
+"""
 
 from .envelope_v2 import HPEnvelopeCalculatorV2, EnvelopeData
 from .envelope_builder import build_envelope

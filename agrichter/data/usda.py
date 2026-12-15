@@ -1,4 +1,13 @@
-"""USDA PSD data loader and threshold calculator for AgRichter analysis."""
+"""USDA PSD data loader and threshold calculator for AgRichter analysis.
+
+Reads the USDA PSD per-crop CSVs in USDAdata/, computes mean consumption and ending stocks
+over a year window (default 2019-2021, the SPAM 2020 window) and converts them into kcal thresholds:
+1-month supply = consumption / 12, 3-month supply = consumption / 4, total stocks = ending stocks.
+The stocks-to-use ratio (SUR) and IPC-style phase thresholds are an older option kept for reference.
+
+Provenance: Python port (Jan 2026, with the USDA refresh). Changed in the July 2026 fixes (USDA units: values are in
+1000 metric tons; World totals).
+"""
 
 import pandas as pd
 import numpy as np

@@ -10,7 +10,7 @@ Figures 1–4 were redrawn from main after PR 10 (parser fix), PR 12 (quantity l
 
 ## What changed in the point set
 
-`scripts/compare_event_points.py` computed the 23 points for each crop twice against the same SPAM files: once with the `agrichter` package from main before PR 10 (commit 4438249) and once with current main. Both tables are in `results/redraw_2026-11/`. 16 events have identical points. Seven multi-country events gain a country, and six of them move, because the parser no longer drops the first data country on the sheet:
+`scripts/audit/compare_event_points.py` computed the 23 points for each crop twice against the same SPAM files: once with the `agrichter` package from main before PR 10 (commit 4438249) and once with current main. Both tables are in `results/redraw_2026-11/`. 16 events have identical points. Seven multi-country events gain a country, and six of them move, because the parser no longer drops the first data country on the sheet:
 
 | Event | Country restored | All grain ΔM_D | All grain production ratio | Largest crop change |
 |---|---|---|---|---|

@@ -1,4 +1,12 @@
-"""Spatial Mapper for mapping geographic regions to SPAM grid cells."""
+"""Spatial Mapper for mapping geographic regions to SPAM grid cells.
+
+Turns the event workbooks' country and state codes (GDAM numeric codes, via
+ancillary/CountryCode_Convert.xls) into SPAM grid cells: countries by FIPS 10-4 code (SPAM's FIPS0 column),
+states and provinces by their SPAM ADM1 name within that country.
+
+Provenance: Python port (Oct 2025) of the MATLAB mapping. Changed in the July 2026 fixes (ISO3 to FIPS conversion and
+several swapped FIPS codes).
+"""
 
 import logging
 from pathlib import Path

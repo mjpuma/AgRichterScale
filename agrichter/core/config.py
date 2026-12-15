@@ -1,4 +1,15 @@
-"""Configuration management for AgRichter analysis."""
+"""Configuration management for AgRichter analysis.
+
+One Config object per crop ('allgrain', 'wheat', 'maize', 'rice') carries everything the
+calculations need: the SPAM 2020 file paths (moved with AGRICHTER_SPAM_ROOT), the SPAM crop columns that
+make up the crop, its caloric content (kcal/g), the disruption-area range of the envelope, unit conversions,
+publication event labels, and the consumption-based thresholds (1-month and 3-month supply, total stocks).
+With use_dynamic_thresholds=True the thresholds come from USDA PSD (2019-2021 means, the SPAM 2020 window)
+and are converted from 1000 metric tons to kcal.
+
+Provenance: Python port (Oct 2025). Changed in the July 2026 fixes (2019-2021 threshold window, USDA units, all-grain
+basket) and in the Nov-Dec 2026 audit (the AGRICHTER_SPAM_ROOT option).
+"""
 
 import os
 import logging

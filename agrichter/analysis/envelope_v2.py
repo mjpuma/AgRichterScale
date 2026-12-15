@@ -1,4 +1,14 @@
-"""H-P Envelope calculation V2 using robust envelope builder."""
+"""H-P Envelope calculation V2 using robust envelope builder.
+
+HPEnvelopeCalculatorV2 is the envelope every manuscript figure uses. It converts the SPAM production
+of the crop's columns to kcal crop by crop, sums harvested area, drops empty cells, and calls
+envelope_builder.build_envelope (1,000 interpolated points). The result is returned in the original
+calculator's dictionary format (disruption_areas, upper/lower_bound_harvest, upper/lower_bound_production)
+after the ConvergenceValidator checks.
+
+Provenance: Python port (Dec 2025), replacing the first port of the MATLAB envelope. Changed in the July 2026 fixes
+(per-crop kcal).
+"""
 
 import logging
 from typing import Dict, List, Tuple, Optional, Any

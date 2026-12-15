@@ -1,4 +1,10 @@
-"""Diagnostic tools for H-P envelope convergence analysis."""
+"""Diagnostic tools for H-P envelope convergence analysis.
+
+Reports and plots on how the two envelope bounds approach each other and the total point.
+Not used by the manuscript scripts.
+
+Provenance: Python port (Dec 2025); unchanged since.
+"""
 
 import logging
 from typing import Dict, List, Tuple, Optional, Any

@@ -1,4 +1,12 @@
-"""Mathematical validation framework for H-P envelope convergence."""
+"""Mathematical validation framework for H-P envelope convergence.
+
+Checks the invariants every H-P envelope must satisfy: it starts at the origin, both bounds end at
+the total (area, production) point, the upper bound dominates the lower, production is conserved, and
+both bounds are monotone. If an endpoint misses the total, enforce_convergence() corrects it and the
+envelope is checked again. Table S2 reports these checks.
+
+Provenance: Python port (Dec 2025); unchanged since.
+"""
 
 import logging
 from typing import Dict, List, Tuple, Optional, Any

@@ -1,4 +1,9 @@
-"""Utility functions for AgRichter framework."""
+"""Utility functions for AgRichter framework.
+
+Small helpers: logging set-up, file and directory checks, JSON config I/O, progress reporting.
+
+Provenance: Python port (Oct 2025); unchanged since.
+"""
 
 import os
 import logging

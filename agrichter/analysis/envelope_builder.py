@@ -57,8 +57,8 @@ Usage Example
     >>> summary = result['summary']
     >>> 
     >>> # Verify properties
-    >>> assert summary['qa_results']['dominance_holds']
-    >>> assert summary['qa_results']['lower_P_monotonic']
+    >>> assert summary['discrete_qa_results']['dominance_holds']
+    >>> assert summary['discrete_qa_results']['lower_P_monotonic']
     >>> print(f"Total production: {summary['total_P_mt']:.2f} mt")
 
 For More Information
@@ -74,6 +74,10 @@ See examples/demo_envelope_mathematical_properties.py for:
     - Interactive demonstrations of mathematical properties
     - Synthetic data examples with known properties
     - Visualization of discrete vs continuous representations
+
+Provenance: Python port (Dec 2025), a rewrite of the MATLAB envelope (cells sorted by yield and cumulated from
+the top and from the bottom). Changed in the July 2026 fixes (float64 conservation). The guide and
+example files named above were not kept in this repository.
 """
 
 import numpy as np

@@ -6,7 +6,7 @@ A link names the FAOSTAT reporting area that existed during the registry years, 
 
 A production value on a linked row is national or territorial production. It is not an event loss, and it was not chosen because it crossed a threshold. Cereals primary is a separate item. It is not added to wheat, rice, or maize.
 
-The case table is `ancillary/faostat_event_links_v1.csv`. The crop-year rows are `ancillary/faostat_event_link_rows_v1.csv`. Both are written by `scripts/link_faostat_observations.py`.
+The case table is `ancillary/faostat_event_links_v1.csv`. The crop-year rows are `ancillary/faostat_event_link_rows_v1.csv`. Both are written by `scripts/audit/link_faostat_observations.py`.
 
 ## Count
 

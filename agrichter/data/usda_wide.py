@@ -2,6 +2,8 @@
 
 Used by the Figure 4 risk scripts and the methodology/sensitivity supplements.
 Values are in the native USDA PSD unit (1000 MT).
+
+Provenance: July 2026 fixes (written to give all scripts one loader for the refreshed USDA files).
 """
 
 import logging

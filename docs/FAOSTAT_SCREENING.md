@@ -9,7 +9,7 @@ The sibling repository's `main/fetch_faostat_bulk.py` documents the cached archi
 ```bash
 git pull --ff-only
 python3 -m unittest discover -s tests -p 'test_screen_faostat_disruptions.py'
-python3 scripts/inspect_faostat_snapshot.py
+python3 scripts/audit/inspect_faostat_snapshot.py
 ```
 
 The inspector prefers the sibling ZIP, falls back to the extracted CSV, and records the input checksum, observed year range, per-year commodity coverage, source labels, units and flags in `results/faostat_snapshot_audit.json`. If directories are not siblings, pass the exact input file path as the first argument. If strict UTF-8 decoding fails, confirm the source encoding and retry with `--encoding latin-1` (the FSC downloader uses Latin-1 for reading its CSV). The inspector never changes the snapshot or replaces an existing report; choose a different `--out` for another snapshot.
@@ -17,7 +17,7 @@ The inspector prefers the sibling ZIP, falls back to the extracted CSV, and reco
 Review the audit and determine the cutoff before screening. The `--archive` option in the screening script accepts either original ZIP or extracted CSV, records the checksum of the supplied input, and never modifies it. For example, **only if the audit confirms 2024 coverage and that cutoff is appropriate**:
 
 ```bash
-python3 scripts/screen_faostat_disruptions.py \
+python3 scripts/audit/screen_faostat_disruptions.py \
   --archive ../FoodShockCascadeModel/inputs/faostat_bulk_cache/production.zip \
   --end-year 2024 --release-note "Existing FSC snapshot; release date and completeness to be documented" \
   --out results/historical_screen_v1
@@ -31,7 +31,7 @@ From repository root, Python 3.9+ (standard library only). First inspect the [FA
 
 ```bash
 python -m unittest discover -s tests -p 'test_screen_faostat_disruptions.py'
-python scripts/screen_faostat_disruptions.py \
+python scripts/audit/screen_faostat_disruptions.py \
   --archive data_raw/faostat/qcl_snapshot.zip --download \
   --end-year 2024 --release-note "Replace with verified QCL edition and cutoff rationale" \
   --out results/historical_screen_v1

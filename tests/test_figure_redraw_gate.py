@@ -1,4 +1,4 @@
-"""The figure redraw gate is recorded, and Figures 1 and 2 carry no machine path."""
+"""The figure redraw gate is recorded, and the figure code carries no machine path."""
 import csv
 import re
 import unittest
@@ -11,13 +11,20 @@ ABSOLUTE = re.compile(r"""['"](/Users/|/home/|[A-Za-z]:\\)""")
 
 class TestFigureRedrawGate(unittest.TestCase):
     def test_figure_scripts_have_no_absolute_user_path(self):
-        for name in ("fig1_agrichter_scale.py", "fig2_hp_envelopes.py"):
-            text = (ROOT / "scripts" / name).read_text(encoding="utf-8")
-            self.assertIsNone(ABSOLUTE.search(text), name)
-            self.assertIn("REPO_ROOT = Path(__file__).resolve().parent.parent", text)
-            self.assertIn("root_dir=REPO_ROOT", text)
-            self.assertIn("REPO_ROOT / 'ancillary' / 'DisruptionCountry.xls'", text)
-            self.assertIn("results_dir = REPO_ROOT / 'results'", text)
+        # Figures 1 and 2 were drawn by scripts/fig1_agrichter_scale.py and fig2_hp_envelopes.py when the gate
+        # was recorded; since the 2026-12-15 cleanup the event loading lives in agrichter/workflow.py and the
+        # manuscript figures are drawn by scripts/manuscript/. None of them may carry a machine path.
+        files = [ROOT / "agrichter" / "workflow.py"] + sorted((ROOT / "scripts" / "manuscript").glob("*.py"))
+        self.assertGreater(len(files), 10)
+        for path in files:
+            text = path.read_text(encoding="utf-8")
+            self.assertIsNone(ABSOLUTE.search(text), path.name)
+        text = (ROOT / "agrichter" / "workflow.py").read_text(encoding="utf-8")
+        self.assertIn("REPO_ROOT = Path(__file__).resolve().parent.parent", text)
+        self.assertIn("root_dir=REPO_ROOT", text)
+        self.assertIn("REPO_ROOT / 'ancillary' / 'DisruptionCountry.xls'", text)
+        step0 = (ROOT / "scripts" / "manuscript" / "step0_event_points.py").read_text(encoding="utf-8")
+        self.assertIn("results_dir = ROOT / 'results'", step0)
 
     def test_gate_lists_six_conditions_and_stays_closed(self):
         text = GATE.read_text(encoding="utf-8")

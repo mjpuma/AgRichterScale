@@ -1,4 +1,7 @@
-"""Data loading and processing module."""
+"""Data loading and processing module.
+
+Provenance: Python port (Oct 2025).
+"""
 
 from .grid_manager import GridDataManager
 from .spatial_mapper import SpatialMapper

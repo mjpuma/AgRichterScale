@@ -7,6 +7,10 @@ the Richter scale presents earthquake magnitude:
 
 This orientation matches the familiar Richter scale convention where magnitude
 increases horizontally and physical impact increases vertically.
+
+Provenance: Python port (Oct 2025). Draws the original Figure 1, which the event timeline replaced in December
+2026; its driver-class colours and markers (event_type_styles) are still used by Figures 1 and 4.
+Changed in the Nov-Dec 2026 audit (the y axis now reads "SPAM 2020 harvested area disrupted at loss fraction 1").
 """
 
 import numpy as np

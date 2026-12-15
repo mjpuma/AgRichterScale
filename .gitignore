@@ -103,3 +103,8 @@ USDAdata/psd_alldata.csv
 
 # Script run logs
 logs/
+
+# Matplotlib font cache and the figure scripts' recomputable caches (fig2 envelopes, fig3 example envelopes)
+.matplotlib_cache/
+results/cache/
+__pycache__/

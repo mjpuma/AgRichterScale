@@ -60,7 +60,7 @@ Main.tex line 88, replace "the 2020 exposure of the Great Drought (1876--78) and
 
 > the 2020 exposure of the Great Drought (1876--78) footprint sits above that crossing (2.1 times the 3-month buffer); China 1959--61 reaches 0.93 of it, and Laki (1783), mapped only to places where sources tie a 1783--84 shortfall to the eruption, reaches 0.46 (1.7 on the catalogue's 26-country footprint; SI)
 
-Supplementary_Information.tex line 431, replace "Laki (1783) is above it only at full intensity, and" with:
+Supplementary_Information.tex (the July 2026 copy is now docs/history/Supplementary_Information_2026-07.tex) line 431, replace "Laki (1783) is above it only at full intensity, and" with:
 
 > Laki (1783), mapped to its source-traced footprint, reaches 0.46 of the buffer at full intensity, and
 
