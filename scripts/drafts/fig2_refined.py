@@ -150,12 +150,12 @@ def number_cluster(ax, mid):
     for k, (_, r) in enumerate(mid.iterrows(), 1):
         dx, dy = NUM_OFF[r.event_name]
         ax.annotate(str(k), (r.M, r.production_loss_kcal), xytext=(dx, dy), textcoords='offset points',
-                    fontsize=11, fontweight='bold', color='#222222', ha='center', va='center', zorder=4)
+                    fontsize=12, fontweight='bold', color='#222222', ha='center', va='center', zorder=4)
         names.append(f'{k}  {SHORT.get(r.event_name, r.display_name)}')
     half = (len(names) + 1) // 2
     for c, col in enumerate((names[:half], names[half:])):
-        ax.text(0.56 + c * 0.21, 0.245, '\n'.join(col), transform=ax.transAxes, ha='left', va='top',
-                fontsize=11, color='#222222', linespacing=1.45)
+        ax.text(0.535 + c * 0.225, 0.26, '\n'.join(col), transform=ax.transAxes, ha='left', va='top',
+                fontsize=13, color='#222222', linespacing=1.45)
 
 
 def zoom_inset(ax, d, mid, box, lead, slim=False):
