@@ -4,8 +4,9 @@
 Map: envelope width (upper / lower production at 10% of national grain area), as in fig3_combined.py.
 Countries with under 0.1% of world grain production keep their colour but carry white hatching, so small
 producers do not dominate the eye (set HATCH_SMALL = False to turn this off).
-Examples: the seven largest grain producers in SPAM 2020 (China, USA, India, Brazil, Russia, Argentina,
-Ukraine; together about 60% of world grain) plus Pakistan, the widest envelope among producers above 1%. Northern countries sit in a row above the map and
+Examples: six of the seven largest grain producers in SPAM 2020 (China, USA, India, Brazil, Russia, Ukraine),
+Ethiopia (Africa's largest producer, and an event in the registry), and Pakistan (the widest envelope among
+producers above 1% of world grain). Northern countries sit in a row above the map and
 southern ones in a row below, each ordered west to east, so leader lines do not cross.
 
 Reads results/drafts/country_envelope_metrics.csv (country_envelope_metrics.py).
@@ -44,8 +45,8 @@ TOP = [
     ('China', 'China', (104.0, 34.0)),
 ]
 BOTTOM = [
-    ('Argentina', 'Argentina', (-63.5, -34.0)),
     ('Brazil', 'Brazil', (-51.0, -11.0)),
+    ('Ethiopia', 'Ethiopia', (39.5, 9.0)),
     ('Pakistan', 'Pakistan', (69.5, 30.0)),
     ('India', 'India', (78.5, 21.0)),
 ]
