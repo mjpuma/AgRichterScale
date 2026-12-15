@@ -4,9 +4,7 @@
 Map: envelope width (upper / lower production at 10% of national grain area), as in fig3_combined.py.
 Countries with under 0.1% of world grain production keep their colour but carry white hatching, so small
 producers do not dominate the eye (set HATCH_SMALL = False to turn this off).
-Examples: six of the seven largest grain producers in SPAM 2020 (China, USA, India, Brazil, Russia, Ukraine),
-Ethiopia (Africa's largest producer, and an event in the registry), and Pakistan (the widest envelope among
-producers above 1% of world grain). Northern countries sit in a row above the map and
+Examples (chosen with Michael, 2026-12-15): USA, France, Russia, China, Brazil, Nigeria, South Africa, India. Northern countries sit in a row above the map and
 southern ones in a row below, each ordered west to east, so leader lines do not cross.
 
 Reads results/drafts/country_envelope_metrics.csv (country_envelope_metrics.py).
@@ -41,7 +39,6 @@ CACHE = OUT / 'fig3_example_envelopes.csv'
 TOP = [
     ('United States of America', 'USA', (-98.0, 39.0)),
     ('France', 'France', (2.5, 46.6)),
-    ('Ukraine', 'Ukraine', (31.5, 49.0)),
     ('Russian Federation', 'Russia', (45.0, 53.0)),     # anchored in the grain belt, not the centroid
     ('China', 'China', (104.0, 34.0)),
 ]
@@ -49,7 +46,6 @@ BOTTOM = [
     ('Brazil', 'Brazil', (-51.0, -11.0)),
     ('Nigeria', 'Nigeria', (8.0, 9.5)),
     ('South Africa', 'South Africa', (26.0, -28.5)),
-    ('Pakistan', 'Pakistan', (69.5, 30.0)),
     ('India', 'India', (78.5, 21.0)),
 ]
 EXAMPLES = TOP + BOTTOM
@@ -121,15 +117,17 @@ def draw_example(ax, env, wv):
 
 def add_row(fig, ax_map, row, m, env, y0, top):
     n = len(row)
-    w, h = 0.135, 0.165
-    xs = np.linspace(0.05, 0.86 - w - 0.01, n)
+    w, h = 0.15, 0.185
+    xs = np.linspace(0.07, 0.86 - w - 0.02, n)
     pc = ccrs.PlateCarree()._as_mpl_transform(ax_map)
     for i, ((name, label, (lon, lat)), x) in enumerate(zip(row, xs)):
         ax = fig.add_axes([x, y0, w, h])
         wv = float(m.loc[m.country == name, 'width_10pct'].iloc[0])
         draw_example(ax, env[env.country == name], wv)
-        ax.text(0.05, 0.95, label, transform=ax.transAxes, ha='left', va='top', fontsize=14, fontweight='bold')
-        ax.text(0.95, 0.05, (f'{wv:.0f}x' if wv >= 20 else f'{wv:.1f}x'), transform=ax.transAxes, ha='right', va='bottom', fontsize=14)
+        ax.text(0.05, 0.95, label, transform=ax.transAxes, ha='left', va='top', fontsize=15, fontweight='bold',
+                bbox=dict(boxstyle='square,pad=0.15', fc='white', ec='none', alpha=0.85))
+        ax.text(0.95, 0.05, (f'{wv:.0f}x' if wv >= 20 else f'{wv:.1f}x'), transform=ax.transAxes, ha='right', va='bottom', fontsize=15,
+                bbox=dict(boxstyle='square,pad=0.15', fc='white', ec='none', alpha=0.85))
         ax.tick_params(labelsize=12)
         if i == 0:
             ax.set_ylabel('Production (%)', fontsize=14)
