@@ -124,12 +124,11 @@ def main():
     for ax in axes[:, 0]:
         ax.set_ylabel('Production disrupted (kcal)')
 
-    h = [mpl.lines.Line2D([0], [0], color=NAVY, lw=1.8, label='Envelope bounds'),
-         mpl.patches.Patch(color=FILL, label='Envelope')]
-    h += [mpl.lines.Line2D([0], [0], color=c, ls=ls, lw=2.0, label=lab) for lab, c, ls in THRESH.values()]
+    # The envelope and its bounds are described in the caption, not the legend
+    h = [mpl.lines.Line2D([0], [0], color=c, ls=ls, lw=2.0, label=lab) for lab, c, ls in THRESH.values()]
     h += [mpl.lines.Line2D([0], [0], marker=mk, color='w', markerfacecolor=c, markeredgecolor='#222222',
                            markeredgewidth=0.6, markersize=10, label=k) for k, (c, mk) in STYLES.items()]
-    fig.legend(handles=h, loc='lower center', ncol=3, fontsize=13, frameon=False, bbox_to_anchor=(0.54, 0.0),
+    fig.legend(handles=h, loc='lower center', ncol=4, fontsize=13, frameon=False, bbox_to_anchor=(0.54, 0.02),
                columnspacing=1.8, handlelength=2.4)
     for ext in ('png', 'pdf'):
         fig.savefig(OUT / f'fig2_refined.{ext}', dpi=300 if ext == 'png' else None, bbox_inches='tight', facecolor='white')
