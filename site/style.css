@@ -78,6 +78,13 @@ input[type=range] { width: 100%; accent-color: var(--navy); height: 26px; }
 .m-dot { position: absolute; top: 4px; width: 22px; height: 22px; margin-left: -11px; border-radius: 50%;
   background: #fff; border: 3px solid var(--navy2); }
 .m-axis { position: relative; height: 18px; font-size: 0.78rem; color: var(--muted); }
+.m-lost { font-size: 0.95rem; font-weight: 600; margin-bottom: 4px; }
+.m-onelab { position: absolute; top: -20px; margin-left: 6px; font-size: 0.78rem; font-weight: 600; color: #333; white-space: nowrap; }
+.m-ends { position: relative; height: 18px; font-size: 0.78rem; color: #333; margin-top: 2px; }
+.m-ends span { position: absolute; white-space: nowrap; }
+.m-ends .e-hi { transform: translateX(-100%); }
+.m-ends .e-mid { transform: translateX(-50%); }
+.m-track { margin-top: 20px; }
 .m-axis span { position: absolute; transform: translateX(-50%); }
 .m-verdict { font-weight: 700; font-size: 0.98rem; }
 .m-verdict small { display: block; font-weight: 400; color: var(--muted); font-size: 0.85rem; }

@@ -27,9 +27,13 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 CROPS = ["allgrain", "wheat", "maize", "rice"]
 
-# All-grain thresholds, 10^14 kcal (docs/FIGURE_REDRAW_2026-11.md).
-THREE_MONTH_KCAL = 23.50e14
-TOTAL_STOCKS_KCAL = 27.95e14
+# All-grain thresholds in kcal, from the same Config as the figures (USDA PSD 2019-2021; read here rather
+# than typed in, since the Dec 2026 kcal-factor change moved them)
+sys.path.insert(0, str(ROOT))
+from agrichter.core.config import Config as _Config  # noqa: E402
+_TH = _Config(crop_type="allgrain", root_dir=ROOT, use_dynamic_thresholds=True).thresholds
+THREE_MONTH_KCAL = _TH["3 Months"]
+TOTAL_STOCKS_KCAL = _TH["Total Stocks"]
 
 GDAM = {"China": 48, "Russian Federation": 186, "Egypt": 69, "Iceland": 104,
         "India": 105, "Japan": 114, "Denmark": 63, "Sweden": 220}

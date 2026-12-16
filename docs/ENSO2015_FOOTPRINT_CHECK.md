@@ -1,5 +1,8 @@
 # El Niño 2015–16 footprint check (December 2026)
 
+> **Update, 16 December 2026.** The tables below were computed with the earlier kcal factors (paddy rice at a milled-rice energy, no pearl millet). With the corrected factors (SI Section 5, `PROVENANCE.md`), the current values are in `results/laki_footprint_sensitivity.csv` and `results/enso2015_footprint_sensitivity.csv`: Laki traced 0.43× the 3-month buffer (catalogue 1.58×, 52% of it China); El Niño traced 0.22× at M 5.62 (catalogue 0.61× at M 5.92, the US states 54% of it). The footprints and the conclusions are unchanged.
+
+
 The plotted ENSO2015_2016 point used the workbook footprint in `ancillary/DisruptionCountry.xls` and `ancillary/DisruptionStateProvince.xls`. That footprint has 25 countries: Southeast Asia, the Guianas and Central America's south, with the United States, Brazil, India and Australia listed by state. Its all-grain exposure was M 5.92, 0.71× the 3-month buffer. The workbook names no source for these places. Michael questioned the point (December 15, 2026) because 2015–16 had no large global grain impact. The workbook and the registry are not edited.
 
 Place-by-place evidence is in [`ancillary/enso2015_footprint_evidence_v1.csv`](../ancillary/enso2015_footprint_evidence_v1.csv).

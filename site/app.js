@@ -1,6 +1,6 @@
 /* AgRichter Scale explorer.
  * Reads data/agrichter.json (written by scripts/web/export_web_data.py) and draws the H-P envelope,
- * the buffer lines and the historical footprints, with a readout for a chosen disrupted area.
+ * the buffer lines and the historical footprints, with a readout for a chosen affected area (M_D) and severity (share lost).
  * No science is computed here beyond interpolating the exported curves and scaling them by the loss share.
  */
 (function () {
@@ -64,11 +64,11 @@
     return (p >= 10 ? p.toFixed(0) : p >= 1 ? p.toFixed(1) : p.toFixed(2)) + '%';
   }
   function refProduction(crop) {
-    // share denominator: USDA trend world production for all grains (as Fig. 4); SPAM 2020 total for one crop
-    return crop === 'allgrain' ? DATA.world.trend_production_kcal : DATA.crops[crop].total_kcal;
+    // share denominator: SPAM 2020 world production of the crop (kcal), as in Fig. 4
+    return DATA.crops[crop].total_kcal;
   }
   function refLabel(crop) {
-    return crop === 'allgrain' ? 'world grain production (USDA trend)' : `world ${DATA.crops[crop].label.toLowerCase()} production (SPAM 2020)`;
+    return `world ${crop === 'allgrain' ? 'grain' : DATA.crops[crop].label.toLowerCase()} production (SPAM 2020)`;
   }
 
   // ---------- svg helpers ----------
@@ -147,7 +147,7 @@
     el('rect', { x: ML, y: MT, width: W - ML - MR, height: H - MT - MB, fill: 'none', stroke: '#333' }, svg);
     text(svg, (ML + W - MR) / 2, H - 18, 'Magnitude (MD)', { 'text-anchor': 'middle', 'font-size': 19 })
       .innerHTML = 'Magnitude (<tspan font-style="italic">M</tspan><tspan font-size="13" dy="4">D</tspan><tspan dy="-4">)</tspan>';
-    text(svg, 22, (MT + H - MB) / 2, 'Production disrupted (kcal)', {
+    text(svg, 22, (MT + H - MB) / 2, 'Production lost (kcal)', {
       'text-anchor': 'middle', 'font-size': 19, transform: `rotate(-90 22 ${(MT + H - MB) / 2})` });
 
     // envelope band and bounds
@@ -155,10 +155,23 @@
     let d = '';
     up.M.forEach((m, i) => { d += (i ? 'L' : 'M') + sx(m).toFixed(1) + ',' + sy(up.kcal[i]).toFixed(1); });
     for (let i = lo.M.length - 1; i >= 0; i--) d += 'L' + sx(lo.M[i]).toFixed(1) + ',' + sy(lo.kcal[i]).toFixed(1);
-    el('path', { d: d + 'Z', fill: FILL, stroke: 'none' }, plot);
-    const line = (curve, f) => curve.M.map((m, i) => (i ? 'L' : 'M') + sx(m).toFixed(1) + ',' + sy(curve.kcal[i] * f).toFixed(1)).join('');
-    el('path', { d: line(up, 1), fill: 'none', stroke: NAVY, 'stroke-width': 2.4 }, plot);
-    el('path', { d: line(lo, 1), fill: 'none', stroke: NAVY, 'stroke-width': 1.6 }, plot);
+    // at severity f below 1 the band moves straight down by f (M_D, the area, is unchanged); full loss stays faint
+    const f = state.frac;
+    const band = (k) => {
+      let p = '';
+      up.M.forEach((m, i) => { p += (i ? 'L' : 'M') + sx(m).toFixed(1) + ',' + sy(up.kcal[i] * k).toFixed(1); });
+      for (let i = lo.M.length - 1; i >= 0; i--) p += 'L' + sx(lo.M[i]).toFixed(1) + ',' + sy(lo.kcal[i] * k).toFixed(1);
+      return p + 'Z';
+    };
+    if (f < 1) el('path', { d: band(1), fill: FILL, opacity: 0.35, stroke: 'none' }, plot);
+    el('path', { d: band(f), fill: FILL, stroke: 'none' }, plot);
+    const line = (curve, k) => curve.M.map((m, i) => (i ? 'L' : 'M') + sx(m).toFixed(1) + ',' + sy(curve.kcal[i] * k).toFixed(1)).join('');
+    if (f < 1) {
+      el('path', { d: line(up, 1), fill: 'none', stroke: '#9aa', 'stroke-width': 1.2, 'stroke-dasharray': '4 3' }, plot);
+      el('path', { d: line(lo, 1), fill: 'none', stroke: '#9aa', 'stroke-width': 1.2, 'stroke-dasharray': '4 3' }, plot);
+    }
+    el('path', { d: line(up, f), fill: 'none', stroke: NAVY, 'stroke-width': 2.4 }, plot);
+    el('path', { d: line(lo, f), fill: 'none', stroke: NAVY, 'stroke-width': 1.6 }, plot);
 
     // buffer lines, labelled in the right margin
     const labelYs = [];
@@ -171,14 +184,13 @@
       text(svg, W - MR + 8, y, b.key, { fill: b.color, 'font-size': 16, 'font-weight': 600 });
     });
 
-    // events: at a loss share f below 1, each footprint slides down-left along a unit slope (as in Fig. S5):
-    // disrupted area f x footprint area (M_D + log10 f), production f x exposure
+    // events: at severity f below 1 each footprint keeps its M_D and moves straight down to f x its exposure
+    // (as in Fig. S5); the full-loss position stays as a faint outline
     const evG = el('g', {}, plot);
-    const f = state.frac, lf = Math.log10(f);
     c.events.forEach((e) => {
       const [col, shape] = DRIVERS[e.driver] || DRIVERS['Compound/Other'];
       const sel = e.id === state.eventId;
-      const eM = e.M + lf, eK = e.kcal * f;
+      const eM = e.M, eK = e.kcal * f;
       if (f < 1) {
         el('line', { x1: sx(e.M), y1: sy(e.kcal), x2: sx(eM), y2: sy(eK), stroke: '#9aa', 'stroke-width': 1 }, evG);
         el('path', { d: markerPath(shape, sx(e.M), sy(e.kcal), 5), fill: 'none', stroke: '#9aa', 'stroke-width': 1 }, evG);
@@ -189,8 +201,8 @@
         'aria-label': e.name,
       }, evG);
       p.addEventListener('mousemove', (evt) => showTip(evt,
-        `<b>${e.name}</b><br>${e.region}, ${e.years}<br>${e.driver}<br>Footprint: ${fmtArea(e.area_km2)} km² (M<sub>D</sub> ${e.M.toFixed(2)} at full loss)` +
-        (f < 1 ? `<br>At ${Math.round(f * 100)}% loss: M<sub>D</sub> ${eM.toFixed(2)}, ${fmtKcal(eK)}` : `<br>Exposure at full loss: ${fmtKcal(e.kcal)}`)));
+        `<b>${e.name}</b><br>${e.region}, ${e.years}<br>${e.driver}<br>Footprint: ${fmtArea(e.area_km2)} km² (M<sub>D</sub> ${e.M.toFixed(2)})` +
+        (f < 1 ? `<br>At ${Math.round(f * 100)}% loss: ${fmtKcal(eK)} (full loss ${fmtKcal(e.kcal)})` : `<br>Exposure at full loss: ${fmtKcal(e.kcal)}`)));
       p.addEventListener('mouseleave', hideTip);
       p.addEventListener('click', (evt) => { evt.stopPropagation(); selectEvent(e.id); });
       // selected event name: to the left, below the marker if it sits near the top of the plot
@@ -238,9 +250,9 @@
 
     $('envCaption').innerHTML = `${c.label}: global H-P envelope from SPAM 2020. The shaded band spans the production a
       disruption of each size could remove, from the least productive land (lower line) to the most productive
-      (upper line).
+      (upper line)${state.frac < 1 ? `, scaled to ${Math.round(state.frac * 100)}% loss (dashed grey: full loss)` : ''}.
       Horizontal lines are the buffers. Markers are historical event footprints at full loss (2020 exposure, not
-      observed losses)${state.frac < 1 ? `, moved along a unit slope to ${Math.round(state.frac * 100)}% loss (grey: full loss), as in Fig. S5` : ''}; hover for details, click to select. Click or drag in the plot to set the magnitude.`;
+      observed losses)${state.frac < 1 ? `, moved straight down to ${Math.round(state.frac * 100)}% loss at the same magnitude (grey: full loss), as in Fig. S5` : ''}; hover for details, click to select. Click or drag in the plot to set the magnitude.`;
   }
 
   // ---------- observed record ----------
@@ -248,7 +260,7 @@
     const fig = $('obsFigure');
     if (state.crop !== 'allgrain') { fig.hidden = true; return; }
     fig.hidden = false;
-    const w = DATA.world, ref = w.trend_production_kcal;
+    const w = DATA.world, ref = DATA.crops.allgrain.total_kcal;
     const OW = 360, OH = 600, oml = 70, omr = 16, omt = 18, omb = 70;
     const yr0 = 1957, yr1 = 2028, s0 = Math.log10(0.005), s1 = 0;
     const ox = (y) => oml + (y - yr0) / (yr1 - yr0) * (OW - oml - omr);
@@ -272,7 +284,7 @@
     const c = DATA.crops.allgrain;
     const u = interpLog(c.upper.M, c.upper.kcal, state.M), l = interpLog(c.lower.M, c.lower.kcal, state.M);
     if (u != null && l != null) {
-      const a = Math.max(u / ref, 0.005), b = Math.max(l / ref, 0.005);
+      const a = Math.max(state.frac * u / ref, 0.005), b = Math.max(state.frac * l / ref, 0.005);
       if (a > 0.005) el('rect', { x: oml, width: OW - oml - omr, y: oy(Math.min(a, 1)), height: Math.max(oy(b) - oy(Math.min(a, 1)), 2),
         fill: FILL, opacity: 0.7 }, svg);
     }
@@ -297,55 +309,61 @@
     const c = DATA.crops[state.crop];
     const M = state.M, area = Math.pow(10, M), f = state.frac;
     const u = interpLog(c.upper.M, c.upper.kcal, M), l = interpLog(c.lower.M, c.lower.kcal, M);
-    const U = u, L = l;
-    const affected = area / f;
+    // severity f scales the production lost; the area, and so M_D, does not change
+    const U = u == null ? null : f * u, L = l == null ? null : f * l;
     const ref = refProduction(state.crop);
     const pctArea = 100 * area / c.total_area_km2;
     $('kM').innerHTML = `M<sub>D</sub> ${M.toFixed(2)}`;
     $('kMsub').textContent = M >= 6 ? 'continental scale' : M >= 5 ? 'large national to multi-country' : M >= 4 ? 'national to regional' : 'local to national';
     $('kA').textContent = fmtArea(area) + ' km²';
-    $('kAsub').textContent = f < 1 ? `${Math.round(f * 100)}% of ${fmtArea(affected)} km² affected` :
-      `${pctArea < 0.1 ? pctArea.toFixed(3) : pctArea.toFixed(1)}% of world ${c.label.toLowerCase()} area`;
-    $('formula').innerHTML = `Disrupted area = ${Math.round(f * 100)}% lost × ${fmtArea(affected)} km² affected = <b>${fmtArea(area)} km²</b>, so ` +
-      `<b>M<sub>D</sub> = log<sub>10</sub>(${fmtArea(area)}) = ${M.toFixed(2)}</b>.`;
+    $('kAsub').textContent = `${pctArea < 0.1 ? pctArea.toFixed(3) : pctArea.toFixed(1)}% of world ${c.label.toLowerCase()} area`;
+    $('formula').innerHTML = `<b>M<sub>D</sub> = log<sub>10</sub>(${fmtArea(area)} km²) = ${M.toFixed(2)}</b>. ` +
+      `Production lost = ${Math.round(f * 100)}% of what that area produces.`;
     if (U != null) {
       const ex = Math.floor(Math.log10(U)), d = (v) => { const x = v / Math.pow(10, ex); return x >= 1 ? x.toFixed(1) : x.toPrecision(2); };
       $('kP').innerHTML = `${d(L)}–${d(U)}<span style="font-size:0.7em;font-weight:600"> ×10<sup>${ex}</sup></span>`;
-      $('kPsub').textContent = 'kcal, least to most productive land';
+      $('kPsub').textContent = `kcal at ${Math.round(f * 100)}% loss, least to most productive land`;
       $('kS').textContent = `${fmtPct(L / ref)}–${fmtPct(U / ref)}`;
     } else {
       $('kP').textContent = '–'; $('kPsub').textContent = 'larger than the world harvested area'; $('kS').textContent = '–';
     }
-    $('kSsub').textContent = state.crop === 'allgrain' ? 'of world grain production (USDA trend)' : `of world ${c.label.toLowerCase()} production (SPAM 2020)`;
+    $('kSsub').textContent = `of ${refLabel(state.crop)}`;
 
     const box = $('meters');
     box.innerHTML = '';
     const ticks = [0.01, 0.1, 1, 10, 100];
     BUFFERS.forEach((b) => {
       const v = c.thresholds[b.key];
-      const mu = crossing(c.upper.M, c.upper.kcal, v);
-      const ml = crossing(c.lower.M, c.lower.kcal, v);
+      // at severity f the buffer is reached where f x the bound equals it
+      const mu = crossing(c.upper.M, c.upper.kcal, v / f);
+      const ml = crossing(c.lower.M, c.lower.kcal, v / f);
       const span = mu == null ? 'not reached by any area' : ml == null ? `reached from M<sub>D</sub> ${mu.toFixed(2)}, most productive land only` :
         `reached from M<sub>D</sub> ${mu.toFixed(2)} to ${ml.toFixed(2)}`;
       let verdict = '';
       if (U != null) {
         const ru = U / v, rl = L / v;
-        verdict = rl >= 1 ? `<span class="over">Exhausted on any land</span>` : ru >= 1 ? `<span class="part">Exhausted if the land is productive</span>` :
-          `<span class="under">Within the buffer</span>`;
-        verdict += `<small>${fmtRatio(rl)} to ${fmtRatio(ru)} the buffer</small>`;
+        verdict = rl >= 1 ? `<span class="over">Used up wherever it falls</span>` : ru >= 1 ? `<span class="part">Used up only if it falls on productive land</span>` :
+          `<span class="under">Not used up</span>`;
       }
       const row = document.createElement('div');
       row.className = 'meter';
-      let track = '';
+      let track = '', ends = '';
       if (U != null) {
         const a = rpos(L / v), z = rpos(U / v), one = rpos(1);
         const cut = z > a ? Math.min(Math.max((one - a) / (z - a) * 100, 0), 100) : (U / v >= 1 ? 0 : 100);
         track = `<div class="m-bar" style="left:${a}%;width:${Math.max(z - a, 0.8)}%;background:linear-gradient(90deg,#8fb7dc ${cut}%,#d6604d ${cut}%)"></div>
           <div class="m-dot" style="left:${z}%"></div>`;
+        // end labels under the bar; one label when the two ends nearly meet
+        ends = z - a > 30 ? `<span class="e-lo" style="left:${a}%">◂ least productive land</span><span class="e-hi" style="left:${z}%">most productive land ▸</span>` :
+          `<span class="e-mid" style="left:${(a + z) / 2}%">least to most productive land</span>`;
       }
+      const lost = U != null ? `Lost: ${fmtRatio(L / v)} to ${fmtRatio(U / v)} the ${b.key}` : 'Larger than the world harvested area';
       row.innerHTML = `<div class="m-name"><span class="swatch ${b.cls}" style="border-color:${b.color}"></span><b style="color:${b.color}">${b.key}</b>
-          <small>${fmtKcal(v)} · ${fmtPct(v / ref)} · ${span}</small></div>
-        <div><div class="m-track"><div class="m-over" style="left:${rpos(1)}%;right:0"></div>${track}<div class="m-one" style="left:${rpos(1)}%"></div></div>
+          <small>${fmtKcal(v)}, ${fmtPct(v / ref)} of production. ${span[0].toUpperCase() + span.slice(1)}</small></div>
+        <div><div class="m-lost">${lost}</div>
+          <div class="m-track"><div class="m-over" style="left:${rpos(1)}%;right:0"></div>${track}<div class="m-one" style="left:${rpos(1)}%"></div>
+            <span class="m-onelab" style="left:${rpos(1)}%">buffer used up ▸</span></div>
+          <div class="m-ends">${ends}</div>
           <div class="m-axis">${ticks.map((t) => `<span style="left:${rpos(t)}%">${t}×</span>`).join('')}</div></div>
         <div class="m-verdict">${verdict}</div>`;
       box.appendChild(row);
@@ -354,7 +372,8 @@
     const e = c.events.find((x) => x.id === state.eventId);
     $('eventNote').innerHTML = e ?
       `<b>${e.name}</b> (${e.region}, ${e.years}). Its footprint covers ${fmtArea(e.area_km2)} km² of 2020 ${c.label.toLowerCase()} land holding ${fmtKcal(e.kcal)}. ` +
-      (f < 1 ? `At ${Math.round(f * 100)}% loss the disrupted area is ${fmtArea(e.area_km2 * f)} km² (M<sub>D</sub> ${(e.M + Math.log10(f)).toFixed(2)}) and the production lost ${fmtKcal(e.kcal * f)}: ` : 'Fully lost, that is ') +
+      `Its magnitude is M<sub>D</sub> ${e.M.toFixed(2)}. ` +
+      (f < 1 ? `At ${Math.round(f * 100)}% loss the production lost is ${fmtKcal(e.kcal * f)}: ` : 'Fully lost, that is ') +
       `${BUFFERS.map((b) => `${fmtRatio(e.kcal * f / c.thresholds[b.key])} the ${b.key}`).join(', ')}. ` +
       `This is exposure in today's farmland, not the loss observed at the time.${e.note ? ' ' + e.note : ''}` : '';
   }
@@ -454,7 +473,7 @@
   function setM(m, fromInput) {
     state.M = m;
     if (fromInput !== 'mag') $('mag').value = state.M.toFixed(2);
-    if (fromInput !== 'area') $('area').value = fmtArea(Math.pow(10, state.M) / state.frac);   // affected area
+    if (fromInput !== 'area') $('area').value = fmtArea(Math.pow(10, state.M));
     $('magSlider').value = state.M.toFixed(3);
     if (!state.eventId) { $('event').value = ''; if (MAP.mode === 'event') MAP.mode = 'upper'; }
     render();
@@ -464,7 +483,7 @@
     MAP.mode = id ? 'event' : (MAP.mode === 'event' ? 'upper' : MAP.mode);
     $('event').value = id;
     const e = DATA.crops[state.crop].events.find((x) => x.id === id);
-    if (e) setM(Math.log10(e.area_km2 * state.frac)); else render();
+    if (e) setM(Math.log10(e.area_km2)); else render();
   }
   function fillEvents() {
     const sel = $('event');
@@ -528,15 +547,14 @@
     });
     $('area').addEventListener('change', () => {
       const a = parseArea($('area').value);
-      if (a) { state.eventId = ''; setM(Math.min(Math.log10(a * state.frac), maxM()), 'area'); }
+      if (a) { state.eventId = ''; setM(Math.min(Math.log10(a), maxM()), 'area'); }
     });
     $('magSlider').addEventListener('input', () => { state.eventId = ''; setM(Math.min(+$('magSlider').value, maxM())); });
-    // the affected area stays fixed; the disrupted area, and so M_D, scales with the share lost
+    // severity changes the production lost, not the area or M_D
     $('frac').addEventListener('input', () => {
-      const old = state.frac;
       state.frac = +$('frac').value / 100;
       $('fracOut').textContent = $('frac').value + '%';
-      setM(Math.min(state.M + Math.log10(state.frac / old), maxM()));
+      render();
     });
     $('event').addEventListener('change', () => selectEvent($('event').value));
 

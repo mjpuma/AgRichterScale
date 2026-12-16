@@ -249,7 +249,7 @@ class HPEnvelopeCalculatorV2:
             crop_columns = [col for col in crop_columns if 'MAIZ' in col.upper()]
         elif self.config.crop_type == 'allgrain':
             # Include grain crops (updated for SPAM 2020)
-            grain_crops = ['WHEA_A', 'RICE_A', 'MAIZ_A', 'BARL_A', 'MILL_A', 'SORG_A', 'OCER_A']
+            grain_crops = ['WHEA_A', 'RICE_A', 'MAIZ_A', 'BARL_A', 'MILL_A', 'PMIL_A', 'SORG_A', 'OCER_A']
             crop_columns = [col for col in crop_columns if col in grain_crops]
         
         if not crop_columns:
@@ -257,24 +257,14 @@ class HPEnvelopeCalculatorV2:
         
         self.logger.info(f"Using crop columns: {crop_columns}")
         
-        # Map crop columns to caloric content
-        crop_caloric_map = {
-            'BARL_A': CALORIC_CONTENT['Barley'],
-            'MAIZ_A': CALORIC_CONTENT['Corn'],
-            'MILL_A': CALORIC_CONTENT['Millet'],
-            'OCER_A': CALORIC_CONTENT['MixedGrain'],
-            'PMIL_A': CALORIC_CONTENT['Millet'],
-            'RICE_A': CALORIC_CONTENT['Rice'],
-            'SMIL_A': CALORIC_CONTENT['Millet'],
-            'SORG_A': CALORIC_CONTENT['Sorghum'],
-            'WHEA_A': CALORIC_CONTENT['Wheat'],
-        }
-        
+        # kcal per gram of SPAM harvested mass for each column (rice: paddy -> milled first)
+        from ..core.constants import SPAM_KCAL_PER_G
+
         # Convert production from metric tons to kcal for each crop separately
         total_production = np.zeros(len(production_kcal))
         for crop_col in crop_columns:
             crop_mt = production_kcal[crop_col].values
-            caloric_content = crop_caloric_map.get(crop_col, CALORIC_CONTENT['MixedGrain'])
+            caloric_content = SPAM_KCAL_PER_G.get(crop_col, CALORIC_CONTENT['MixedGrain'])
             crop_kcal = crop_mt * GRAMS_PER_METRIC_TON * caloric_content
             total_production += crop_kcal
         

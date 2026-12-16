@@ -648,7 +648,8 @@ class GridDataManager:
             13: 'BARL_A',   # Barley
             25: 'MAIZ_A',   # Maize
             27: 'OCER_A',   # Other cereals
-            26: 'MILL_A',   # Millet (pearl millet)
+            26: 'MILL_A',   # Small millet (SPAM 2020 MILL)
+            36: 'PMIL_A',   # Pearl millet (SPAM 2020 PMIL; added Dec 2026, it had been left out of the basket)
             41: 'RICE_A',   # Rice
             44: 'SORG_A',   # Sorghum
             56: 'WHEA_A',   # Wheat
@@ -702,20 +703,11 @@ class GridDataManager:
         if convert_to_kcal:
             # CRITICAL FIX: Apply per-crop caloric content BEFORE summing
             # This matches the MATLAB algorithm and envelope calculation
-            from ..core.constants import CALORIC_CONTENT
-            
-            crop_caloric_map = {
-                'BARL_A': CALORIC_CONTENT['Barley'],
-                'MAIZ_A': CALORIC_CONTENT['Corn'],
-                'OCER_A': CALORIC_CONTENT['MixedGrain'],
-                'MILL_A': CALORIC_CONTENT['Millet'],
-                'PMIL_A': CALORIC_CONTENT['Millet'],
-                'RICE_A': CALORIC_CONTENT['Rice'],
-                'SORG_A': CALORIC_CONTENT['Sorghum'],
-                'WHEA_A': CALORIC_CONTENT['Wheat'],
-                'SMIL_A': CALORIC_CONTENT['Millet']
-            }
-            
+            # kcal per gram of SPAM harvested mass (rice: paddy -> milled first), the same factors as
+            # the envelope (envelope_v2._prepare_cell_data)
+            from ..core.constants import CALORIC_CONTENT, SPAM_KCAL_PER_G
+            crop_caloric_map = SPAM_KCAL_PER_G
+
             grams_per_mt = self.config.get_unit_conversions()['grams_per_metric_ton']
             
             # Convert each crop separately, then sum

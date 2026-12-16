@@ -52,7 +52,8 @@ Run all of them with `bash scripts/manuscript/make_all.sh`. Outputs go to `resul
 | Fig. S2, national fingerprints | `figures/figureS2_comparative_envelopes_semilogx.png` | `figS2_comparative.py` | `figureS2_comparative_envelopes_semilogx.png` |
 | Fig. S3, Egypt and Australia envelopes | `individual_plots/figure3_egypt_individual_2026-11.png`, `…australia_individual_2026-12.png` | `figS3_country_panels.py` | `individual_plots/figure3_<country>_individual.png` |
 | Fig. S4, tail sensitivity | `figures/figureS4_tail_sensitivity.png` | `figS4_tail_sensitivity.py` | `figureS4_tail_sensitivity.png` |
-| Fig. S5, loss-fraction sensitivity | `figures/figureS5_fractional_loss_sensitivity_2026-12.png` | `figS5_fractional_loss.py` | `figureS5_fractional_loss_sensitivity.png` |
+| Fig. S5, loss-fraction sensitivity (fixed $M_D$ since Dec 2026) | `figures/figureS5_fractional_loss_sensitivity_2026-12.png` | `figS5_fractional_loss.py` | `figureS5_fractional_loss_sensitivity.png` |
+| Fig. S6, land behind the bounds | `figures/figureS6_productive_land_2026-12.png` | `figS6_productive_land.py` | `figureS6_productive_land.png` |
 | Table S1, national thresholds | typed into the SI | `tableS1_thresholds.py` (also `figS3_country_panels.py` writes `country_stocks_verification_table.csv`) | `tableS1_supplementary.tex` |
 | Table S2, verification | typed into the SI | `tableS2_verification.py` (exits non-zero if an invariant fails) | `tableS2_verification.tex` / `.csv` |
 | Table S3, location leverage | `tableS3_country_leverage.tex` | `tableS3_country_leverage.py` | `tableS3_country_leverage.tex` / `.csv` |
@@ -102,6 +103,7 @@ later. Each Python file's opening docstring gives the same information in more d
 | `figS3_country_panels.py` | Python port | audit, cleanup | `scripts/fig3_country_envelopes.py` (the old six-country Figure 3; its per-country panels are now Fig. S3) |
 | `figS4_tail_sensitivity.py` | July fixes | cleanup | `scripts/figS4_tail_sensitivity.py` |
 | `figS5_fractional_loss.py` | July fixes | audit, cleanup | `scripts/figS5_fractional_loss.py` |
+| `figS6_productive_land.py` | Dec 2026 math recheck | – | – |
 | `tableS1_thresholds.py` | Python port | July fixes, cleanup | `scripts/tableS1_thresholds.py` |
 | `tableS2_verification.py` | July fixes | cleanup | `scripts/tableS2_verification.py` |
 | `tableS3_country_leverage.py` | audit | cleanup | `scripts/drafts/tableS3_country_leverage.py` |
@@ -132,3 +134,11 @@ evidence tables, the softened claims and the footprint corrections, and they kee
   July 2026 copies. The manuscript now lives in Overleaf, and these copies are out of date.
 - `docs/RETIRED_SCRIPTS.md`: every script removed in the cleanup and the commit that restores it.
 - `archive/` (not tracked by git): Michael's local archive of older outputs and modules.
+
+## Dec 2026 math recheck
+
+- $M_D$ is fixed by the footprint's harvested area; the loss fraction is a separate severity (Fig. S5, explorer). Before, partial loss lowered $M_D$ by log10 f.
+- kcal factors: USDA FoodData Central SR Legacy values as pinned in FoodNutritionDB (https://github.com/mjpuma/FoodNutritionDB); SPAM rice is paddy and is milled at 0.67 before its milled-rice energy is applied; the all-grain factor for USDA PSD masses is 3.53 kcal/g (SPAM energy over SPAM milled-basis mass). `scripts/audit/check_kcal_factors.py` checks them.
+- Pearl millet (SPAM `PMIL_A`) is now in the all-grain basket; the port had mapped SPAM 2010's PMIL/SMIL to `MILL_A` (small millet) only.
+- Fig. 4 and the explorer divide by SPAM 2020 world production (one denominator).
+- The Laki and El Niño audit scripts read the thresholds from `Config` instead of typed-in values.

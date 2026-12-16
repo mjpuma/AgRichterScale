@@ -37,6 +37,7 @@ Every script finds the repository root by itself, so it can be run from any fold
 | 8 | `figS3_country_panels.py` | `individual_plots/figure3_<country>_individual.png` (Egypt and Australia are Fig. S3) and `country_stocks_verification_table.csv` | `individual_plots/figure3_egypt_individual_2026-11.png`, `…australia_individual_2026-12.png` |
 | 9 | `figS4_tail_sensitivity.py` | `figureS4_tail_sensitivity.png` | `figures/figureS4_tail_sensitivity.png` |
 | 10 | `figS5_fractional_loss.py` | `figureS5_fractional_loss_sensitivity.png` | `figures/figureS5_fractional_loss_sensitivity_2026-12.png` |
+| 11 | `figS6_productive_land.py` | `figureS6_productive_land.png` | `figures/figureS6_productive_land_2026-12.png` |
 | 11 | `tableS1_thresholds.py` | `tableS1_supplementary.tex` | values typed into SI Table S1 |
 | 12 | `tableS2_verification.py` | `tableS2_verification.tex` / `.csv` (exits non-zero if an envelope invariant fails) | values typed into SI Table S2 |
 | 13 | `tableS3_country_leverage.py` | `tableS3_country_leverage.tex` / `.csv` | `tableS3_country_leverage.tex` |

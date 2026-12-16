@@ -9,8 +9,8 @@ lowest yield up. Horizontal lines are the 1-month and 3-month USDA PSD supply th
 by driver class; they are 2020 exposure at loss fraction 1, not observed losses.
 
 The large All grains panel names every event: small events (M_D < 4.6) beside their markers, the crowded
-mid-size cluster (4.6 <= M_D < 5.75) by number with a key at lower right, and the largest events
-(M_D >= 5.75) in a column with leader lines. The three crop panels below carry no names.
+mid-size cluster (4.6 <= M_D < 5.8) by number with a key at lower right, and the largest events
+(M_D >= 5.8) in a column with leader lines. The three crop panels below carry no names.
 
 Output: results/figure2_hp_envelopes.png and .pdf (Overleaf: figures/figure2_hp_envelopes_2026-12.png).
 The envelopes and events are cached in results/cache/fig2_envelopes.pkl; pass --recompute to rebuild them
@@ -56,20 +56,20 @@ SHORT = {'ChineseFamine1960': 'China 1959', 'ENSO2015_2016': 'El Niño 2015', 'D
          'SovietFamine1921': 'Soviet 1921', 'PotatoFamine': 'Ireland 1845', 'GreatFamine': 'Great Famine 1315',
          'NoSummer': 'No Summer 1816', 'Laki1783': 'Laki 1783', 'MillenniumDrought': 'Australia 2000'}
 # All grains: every event is named. Small events (M_D < 4.6) are labelled beside their markers (offsets in
-# points); mid-size events are numbered; the largest (M_D >= 5.75) go in a column at lower right, ordered by
+# points); mid-size events are numbered; the largest (M_D >= 5.8) go in a column at lower right, ordered by
 # M_D, so the leaders do not cross. The crop panels carry no names.
 DIRECT = {'Solomon': (10, 5, 'left'), 'Vanuatu': (10, -6, 'left'), 'EastTimor': (8, -12, 'left'),
           'Liberia': (-8, 0, 'right'), 'Haiti': (-8, 12, 'right'), 'Yemen': (8, -14, 'left'),
           'SierraLeone': (10, -2, 'left'), 'Laos': (-8, 12, 'right'), 'NorthKorea1990s': (4, 12, 'left'),
           'Syria': (10, -4, 'left')}
-SPLIT_LOW, SPLIT_HIGH = 4.6, 5.75
+SPLIT_LOW, SPLIT_HIGH = 4.6, 5.8
 YLIM = (1e8, 3e16)
 # log10 heights of the right-column labels (largest M_D first)
 RIGHT_Y = [14.3, 13.6, 12.9]
 # Number offsets (points) for the mid-size cluster, numbered in order of M_D
 NUM_OFF = {'Ethiopia': (0, -11), 'Bangladesh': (-9, 0), 'MillenniumDrought': (0, -11), 'DustBowl': (-9, 2),
            'PotatoFamine': (2, -12), 'GreatFamine': (-4, 11), 'SahelDrought2010': (0, -11),
-           'SovietFamine1921': (9, -2), 'NoSummer': (2, 14), 'ENSO2015_2016': (3, 11)}
+           'SovietFamine1921': (9, -2), 'NoSummer': (0, 12), 'ENSO2015_2016': (-1, 12)}
 
 
 def consolidate(event_type):

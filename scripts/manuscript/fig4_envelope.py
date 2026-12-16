@@ -3,7 +3,9 @@
 
 Left panel: share of world grain production (log scale) against magnitude M_D, with
   - the global all-grain H-P envelope (upper bound thick, lower bound thin, band between them),
-    each expressed as a share of current trend world production (USDA PSD Allgrain);
+    each expressed as a share of SPAM 2020 world all-grain production (kcal), so the envelope ends at 100%
+    when all grain area is disrupted (since Dec 2026; earlier versions divided by the USDA trend value for
+    the last year);
   - the 1-month supply, 3-month supply and total ending stocks lines (2019-2021 USDA means) and a faint red
     band above total stocks;
   - a grey band between the M_D at which the upper and the lower envelope reach total stocks: inside it,
@@ -63,17 +65,18 @@ SHORT = {'ChineseFamine1960': 'China 1959', 'ENSO2015_2016': 'El Niño 2015', 'D
 def data():
     """Collect everything the figure plots, with every quantity as a share of world grain production.
 
-    World production is the USDA trend value for the last year, converted to kcal with the all-grain
-    caloric content (1000 MT -> kcal: 1e9 g x kcal/g). Returns a dict with the envelope (M_env, up, lo_M, lo),
+    World production is the SPAM 2020 all-grain total in kcal (the envelope's end point), the same
+    denominator as the web explorer. The USDA buffers are converted to kcal with the all-grain caloric
+    content (1000 MT -> kcal: 1e9 g x kcal/g), which is defined so that SPAM and USDA share one calorie basis. Returns a dict with the envelope (M_env, up, lo_M, lo),
     the buffers (th), the observed shortfalls and their years (obs, yrs; positive = below trend), the events
     with their share, driver class and short name (ev), and the driver-class marker styles (styles).
     """
     stats = calculate_shocks()
     config = Config(crop_type='allgrain', root_dir='.')
     kpt = 1e9 * config.get_caloric_content()   # kcal per 1000 metric tons
-    world = stats['current_trend_prod'] * kpt
     prod_df, harv_df = GridDataManager(config).load_spam_data()
     env = HPEnvelopeCalculatorV2(config).calculate_hp_envelope(prod_df, harv_df)
+    world = float(np.max(env['upper_bound_production']))   # SPAM 2020 world all-grain production, kcal
     # upper and lower bounds have their own area sequences
     M_env = np.log10(env['upper_bound_harvest'])
     up = env['upper_bound_production'] / world
