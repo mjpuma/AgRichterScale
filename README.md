@@ -11,6 +11,10 @@ The core analysis relies on:
 -   **Historical Event Data** (e.g., Dust Bowl, Great Famine) mapped to grid cells.
 -   **H-P Envelope Framework** to define upper and lower bounds of production loss for a given disrupted area.
 
+## Interactive explorer
+
+**[AgRichter Scale explorer](https://mjpuma.github.io/AgRichterScale/)**: enter a disrupted area or pick a historical event to see its magnitude, the envelope of production it could remove, and which global grain buffers that exceeds. The page lives in [`site/`](site/README.md); its data come from [`scripts/web/export_web_data.py`](scripts/web/export_web_data.py).
+
 ## Interpreting Potential and Historical Losses
 
 The H–P envelopes are **end-member potential-loss scenarios**, not estimates that all production was actually destroyed during historical events. The historical-event overlays use SPAM 2020 agricultural exposure in designated affected regions and should not be interpreted as observed historical losses without event-specific evidence. We are assembling a separate, source-traceable record of historical harvest and production outcomes—including incomplete and noncomparable records—to assess the plausibility of these scenarios without conflating exposure with realized losses.
