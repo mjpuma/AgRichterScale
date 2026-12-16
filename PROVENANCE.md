@@ -138,7 +138,7 @@ evidence tables, the softened claims and the footprint corrections, and they kee
 ## Dec 2026 math recheck
 
 - $M_D$ is fixed by the footprint's harvested area; the loss fraction is a separate severity (Fig. S5, explorer). Before, partial loss lowered $M_D$ by log10 f.
-- kcal factors: USDA FoodData Central SR Legacy values as pinned in FoodNutritionDB (https://github.com/mjpuma/FoodNutritionDB); SPAM rice is paddy and is milled at 0.67 before its milled-rice energy is applied; the all-grain factor for USDA PSD masses is 3.53 kcal/g (SPAM energy over SPAM milled-basis mass). `scripts/audit/check_kcal_factors.py` checks them.
+- Energy now comes from the [pinned FAO model in FoodNutritionDB](docs/guide/DATA.md#grain-energy). This supersedes the USDA FoodData Central factors from PR #28. The USDA PSD consumption and stock series are unchanged.
 - Pearl millet (SPAM `PMIL_A`) is now in the all-grain basket; the port had mapped SPAM 2010's PMIL/SMIL to `MILL_A` (small millet) only.
 - Fig. 4 and the explorer divide by SPAM 2020 world production (one denominator).
 - The Laki and El Niño audit scripts read the thresholds from `Config` instead of typed-in values.

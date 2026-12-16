@@ -62,8 +62,6 @@ def main():
         for crop in crops:
             logger.info(f"Loading {crop} data...")
             config = Config(crop_type=crop, root_dir='.')
-            config.data_files['production'] = Path('spam2020V2r0_global_production/spam2020V2r0_global_production/spam2020V2r0_global_P_TA.csv')
-            config.data_files['harvest_area'] = Path('spam2020V2r0_global_harvested_area/spam2020V2r0_global_harvested_area/spam2020V2r0_global_H_TA.csv')
             
             grid_manager = GridDataManager(config)
             prod_df, harv_df = grid_manager.load_spam_data()

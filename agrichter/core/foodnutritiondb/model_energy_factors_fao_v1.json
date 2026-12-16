@@ -1,0 +1,157 @@
+{
+ "schema_version": 1,
+ "version": "1.0.0",
+ "status": "model_input_approved_by_maintainer",
+ "approved": {
+  "by": "Michael J. Puma",
+  "on": "2026-12-16",
+  "use": "AgRichter Scale (mjpuma/AgRichterScale) calorie conversion of MapSPAM production and USDA PSD masses"
+ },
+ "unit": "kcal_per_100g",
+ "source_file": "reference_metadata/fao_fbs_handbook_2001_annex1_cereals.json",
+ "source_url": "https://www.fao.org/3/X9892E/X9892E05.htm",
+ "legacy_table": {
+  "file": "ancillary/Nutrition_SPAMcrops.xls (AgRichter MATLAB original, column 'FAO Calorie Content (kcal/100 gram)')",
+  "note": "Every SPAM cereal value below equals the legacy MATLAB table; tests/test_fao_energy_factors.py checks this."
+ },
+ "spam_crops": {
+  "WHEA": {
+   "kcal_per_100g": 334,
+   "method": "annex1_item",
+   "faostat_item_codes": [
+    15
+   ]
+  },
+  "RICE": {
+   "kcal_per_100g": 280,
+   "method": "annex1_item",
+   "faostat_item_codes": [
+    27
+   ],
+   "mass_basis": "paddy",
+   "note": "MapSPAM rice is paddy (FAOSTAT item 27); apply the paddy factor directly, never a milling rate on top."
+  },
+  "MAIZ": {
+   "kcal_per_100g": 356,
+   "method": "annex1_item",
+   "faostat_item_codes": [
+    56
+   ]
+  },
+  "BARL": {
+   "kcal_per_100g": 332,
+   "method": "annex1_item",
+   "faostat_item_codes": [
+    44
+   ]
+  },
+  "PMIL": {
+   "kcal_per_100g": 340,
+   "method": "annex1_item",
+   "faostat_item_codes": [
+    79
+   ],
+   "note": "FAOSTAT reports one millet item; pearl and small millet share it."
+  },
+  "SMIL": {
+   "kcal_per_100g": 340,
+   "method": "annex1_item",
+   "faostat_item_codes": [
+    79
+   ],
+   "note": "FAOSTAT reports one millet item; pearl and small millet share it."
+  },
+  "SORG": {
+   "kcal_per_100g": 343,
+   "method": "annex1_item",
+   "faostat_item_codes": [
+    83
+   ]
+  },
+  "OCER": {
+   "kcal_per_100g": 347,
+   "method": "derived_unweighted_mean",
+   "faostat_item_codes": [
+    68,
+    71,
+    75,
+    89,
+    92,
+    94,
+    97,
+    101,
+    103,
+    108
+   ],
+   "unrounded_mean": 346.5,
+   "derivation": "Unweighted mean of the Annex I values of the ten FAOSTAT items that make up the MapSPAM 'other cereals' group (popcorn 68, rye 71, oats 75, buckwheat 89, quinoa 92, fonio 94, triticale 97, canary seed 101, mixed grain 103, cereals nes 108; MapSPAM-to-FAOSTAT crosswalk, ancillary/Foodcodes_SPAMtoFAOSTAT.xls in AgRichter), 346.5, rounded to 347 as in the legacy MATLAB table (M. J. Puma). Annex I's own 'cereals nes' row (340) covers only item 108."
+  }
+ },
+ "usda_psd_commodities": {
+  "Wheat": {
+   "kcal_per_100g": 334,
+   "method": "annex1_item",
+   "faostat_item_codes": [
+    15
+   ]
+  },
+  "Corn": {
+   "kcal_per_100g": 356,
+   "method": "annex1_item",
+   "faostat_item_codes": [
+    56
+   ]
+  },
+  "Rice": {
+   "kcal_per_100g": 360,
+   "method": "annex1_item",
+   "faostat_item_codes": [
+    31
+   ],
+   "mass_basis": "milled",
+   "note": "USDA PSD rice is milled."
+  },
+  "Barley": {
+   "kcal_per_100g": 332,
+   "method": "annex1_item",
+   "faostat_item_codes": [
+    44
+   ]
+  },
+  "Sorghum": {
+   "kcal_per_100g": 343,
+   "method": "annex1_item",
+   "faostat_item_codes": [
+    83
+   ]
+  },
+  "Millet": {
+   "kcal_per_100g": 340,
+   "method": "annex1_item",
+   "faostat_item_codes": [
+    79
+   ]
+  },
+  "Oats": {
+   "kcal_per_100g": 385,
+   "method": "annex1_item",
+   "faostat_item_codes": [
+    75
+   ]
+  },
+  "Rye": {
+   "kcal_per_100g": 319,
+   "method": "annex1_item",
+   "faostat_item_codes": [
+    71
+   ]
+  },
+  "MixedGrain": {
+   "kcal_per_100g": 340,
+   "method": "annex1_item",
+   "faostat_item_codes": [
+    103
+   ]
+  }
+ }
+}

@@ -9,7 +9,7 @@ Left panel: share of world grain production (log scale) against magnitude M_D, w
   - the 1-month supply, 3-month supply and total ending stocks lines (2019-2021 USDA means) and a faint red
     band above total stocks;
   - a grey band between the M_D at which the upper and the lower envelope reach total stocks: inside it,
-    location alone decides whether a disruption of that size exceeds world stocks (M_D about 5.9-6.6);
+    location alone decides whether a disruption of that size exceeds world stocks (M_D about 5.95-6.62);
   - the historical footprints with M_D >= 4.8 at full loss (2020 exposure, not observed losses).
 Right panel: the observed record on the same share axis, each year's shortfall of world Allgrain production
 below its linear trend, 1960-2025 (only shortfalls of at least 0.5% are drawn; the worst year is labelled).

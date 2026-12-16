@@ -703,9 +703,9 @@ class GridDataManager:
         if convert_to_kcal:
             # CRITICAL FIX: Apply per-crop caloric content BEFORE summing
             # This matches the MATLAB algorithm and envelope calculation
-            # kcal per gram of SPAM harvested mass (rice: paddy -> milled first), the same factors as
+            # kcal per gram of SPAM harvested mass (rice: paddy directly), the same factors as
             # the envelope (envelope_v2._prepare_cell_data)
-            from ..core.constants import CALORIC_CONTENT, SPAM_KCAL_PER_G
+            from ..core.constants import SPAM_KCAL_PER_G
             crop_caloric_map = SPAM_KCAL_PER_G
 
             grams_per_mt = self.config.get_unit_conversions()['grams_per_metric_ton']
@@ -715,7 +715,7 @@ class GridDataManager:
             crop_details = []
             for crop_col in available_columns:
                 crop_mt = np.nansum(grid_cells[crop_col].values)
-                caloric_content = crop_caloric_map.get(crop_col, CALORIC_CONTENT['MixedGrain'])
+                caloric_content = crop_caloric_map[crop_col]
                 crop_kcal = crop_mt * grams_per_mt * caloric_content
                 total_production_kcal += crop_kcal
                 if crop_mt > 0:

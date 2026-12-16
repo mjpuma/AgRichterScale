@@ -1,85 +1,77 @@
 #!/usr/bin/env python3
-"""Check the kcal factors in agrichter/core/constants.py against FoodNutritionDB and SPAM 2020.
+"""Reconcile the pinned FoodNutritionDB model, MATLAB files and SPAM 2020.
 
-1. Each per-crop factor is compared with the USDA FoodData Central SR Legacy energy value (nutrient 1008)
-   that FoodNutritionDB pins (https://github.com/mjpuma/FoodNutritionDB). Pass --fndb <checkout> to read
-   them from a local clone; without it the FDC values written below are used.
-2. The all-grain factor (CALORIC_CONTENT['Allgrain'], used to convert USDA PSD Allgrain mass to kcal) is
-   recomputed as SPAM 2020 all-grain kcal / SPAM all-grain mass on a milled-rice basis.
-3. SPAM all-grain mass (milled-rice basis) is compared with USDA PSD 2019-2021 world production.
-
-Usage: python3 scripts/audit/check_kcal_factors.py [--fndb ../FoodNutritionDB]
-Needs the SPAM 2020 P_TA CSV (repository root or AGRICHTER_SPAM_ROOT). Writes results/kcal_factor_check.csv.
-
-Provenance: Dec 2026 math recheck (paddy-rice calories, fixed M_D).
+With --fndb, also check both upstream JSON blobs and reconstruct all factors
+from the Annex I transcription. Without it the packaged model is used offline.
 """
 import argparse
+import csv
+from decimal import Decimal, ROUND_HALF_UP
+import hashlib
 import json
-import os
-import sys
+import math
 from pathlib import Path
+import sys
 
 import pandas as pd
+import xlrd
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
-os.chdir(ROOT)
+from agrichter.core.config import Config
+from agrichter.core.energy import (MODEL, MODEL_FILE, SOURCE_COMMIT, SPAM_MASS_MT,
+                                   SPAM_KCAL_PER_G, allgrain_kcal_per_g, read_model)
 
-from agrichter.core.constants import CALORIC_CONTENT, RICE_MILLING_RATE, SPAM_KCAL_PER_G  # noqa: E402
-from agrichter.core.config import Config  # noqa: E402
-
-# SPAM column -> (constants key, FDC food id, FDC energy observation id, kcal/100 g as published)
-FDC = {
-    'WHEA_A': ('Wheat', '168890', '1396767', 327.0),
-    'MAIZ_A': ('Corn', '170288', '1509840', 365.0),
-    'RICE_A': ('Rice', '169756', '1467262', 365.0),
-    'BARL_A': ('Barley', '170283', '1509484', 354.0),
-    'MILL_A': ('Millet', '169702', '1462643', 378.0),
-    'PMIL_A': ('Millet', '169702', '1462643', 378.0),
-    'SORG_A': ('Sorghum', '169716', '1463916', 329.0),
-    'OCER_A': ('MixedGrain', '168884', '1396245', 338.0),
-}
+ANNEX_BLOB = 'f1302bdb2835f778f10c248836d105d0ac10e3a7'
 
 
-def fndb_values(path):
-    """kcal/100 g by FDC observation id, read from a FoodNutritionDB checkout."""
-    obs = json.load(open(Path(path) / 'docs' / 'reference' / 'observations.json'))
-    return {o[4]: float(o[2]) for o in obs if o[1] == '1008'}
+def verify_source(checkout):
+    read_model(checkout / 'reference_metadata' / MODEL_FILE.name)
+    raw = (checkout / MODEL['source_file']).read_bytes()
+    if hashlib.sha1(b'blob %d\0' % len(raw) + raw).hexdigest() != ANNEX_BLOB:
+        raise ValueError('Annex I transcription differs from pin')
+    items = {r['faostat_item_code']: r['kcal_per_100g'] for r in json.loads(raw)['items']}
+    for group in ('spam_crops', 'usda_psd_commodities'):
+        for name, row in MODEL[group].items():
+            values = [items[i] for i in row['faostat_item_codes']]
+            mean = Decimal(sum(values)) / len(values)
+            if mean.quantize(Decimal('1'), rounding=ROUND_HALF_UP) != row['kcal_per_100g']:
+                raise ValueError(f'{name} does not reproduce from Annex I')
+            if name == 'OCER':
+                print(f'OCER: {sum(values)} / {len(values)} = {mean} -> {row["kcal_per_100g"]}')
+
+
+def verify_legacy():
+    cross = xlrd.open_workbook(str(ROOT / 'ancillary/Foodcodes_SPAMtoFAOSTAT.xls')).sheet_by_index(0)
+    table = xlrd.open_workbook(str(ROOT / 'ancillary/Nutrition_SPAMcrops.xls')).sheet_by_index(0)
+    for key, row in MODEL['spam_crops'].items():
+        col = cross.row_values(1).index(key.lower())
+        codes = [int(x) for x in cross.col_values(col)[5:] if isinstance(x, float)]
+        if codes != row['faostat_item_codes'] or table.cell_value(col, 1) != row['kcal_per_100g']:
+            raise ValueError(f'MATLAB source mismatch for {key}')
 
 
 def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument('--fndb', help='path to a FoodNutritionDB checkout')
-    args = ap.parse_args()
-    fndb = fndb_values(args.fndb) if args.fndb else {}
-
-    cfg = Config(crop_type='allgrain', root_dir='.', use_dynamic_thresholds=False)
-    prod = pd.read_csv(cfg.get_file_paths()['production'], usecols=list(FDC))
-    mt = prod.sum()
-
-    rows, kcal, mass_milled = [], 0.0, 0.0
-    for col, (key, fdc, obs_id, published) in FDC.items():
-        source = fndb.get(obs_id, published)
-        used = CALORIC_CONTENT[key] * 100
-        milled = mt[col] * (RICE_MILLING_RATE if col == 'RICE_A' else 1.0)
-        kcal += mt[col] * 1e6 * SPAM_KCAL_PER_G[col]
-        mass_milled += milled
-        rows.append(dict(spam_column=col, fdc_food=fdc, fdc_observation=obs_id, fdc_kcal_per_100g=source,
-                         used_kcal_per_100g=used, match=abs(source - used) < 0.5,
-                         spam_2020_Mt=mt[col] / 1e6, milled_basis_Mt=milled / 1e6))
-    allgrain = kcal / (mass_milled * 1e6)
-    df = pd.DataFrame(rows)
-    print(df.to_string(index=False))
-    print(f"\nSPAM all-grain: {mass_milled / 1e6:.1f} Mt on a milled-rice basis, {kcal:.4e} kcal")
-    print(f"All-grain kcal/g = {allgrain:.4f}  (constants: {CALORIC_CONTENT['Allgrain']})")
-    df.loc[len(df)] = dict(spam_column='ALLGRAIN', used_kcal_per_100g=CALORIC_CONTENT['Allgrain'] * 100,
-                           fdc_kcal_per_100g=round(allgrain * 100, 2),
-                           match=abs(allgrain - CALORIC_CONTENT['Allgrain']) < 0.005,
-                           milled_basis_Mt=mass_milled / 1e6)
-    Path('results').mkdir(exist_ok=True)
-    df.to_csv('results/kcal_factor_check.csv', index=False)
-    if not df.match.all():
-        sys.exit('A kcal factor does not match its source.')
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--fndb', type=Path, help=f'FoodNutritionDB checkout at {SOURCE_COMMIT}')
+    args = parser.parse_args()
+    if args.fndb:
+        verify_source(args.fndb)
+    verify_legacy()
+    cfg = Config(crop_type='allgrain', root_dir=ROOT, use_dynamic_thresholds=False)
+    mass = pd.read_csv(cfg.get_file_paths()['production'], usecols=list(SPAM_MASS_MT)).sum().to_dict()
+    for col, expected in SPAM_MASS_MT.items():
+        if not math.isclose(mass[col], expected, rel_tol=0, abs_tol=0.05):
+            raise ValueError(f'SPAM 2020 production mismatch for {col}: {mass[col]} vs {expected}')
+    with (ROOT / 'results/kcal_factor_check.csv').open('w', newline='') as handle:
+        w = csv.writer(handle, lineterminator='\n')
+        w.writerow(['column', 'FAOSTAT_codes', 'basis', 'kcal_per_g', 'SPAM_2020_tonnes', 'FoodNutritionDB'])
+        for col in sorted(mass):
+            row = MODEL['spam_crops']['SMIL' if col == 'MILL_A' else col[:-2]]
+            w.writerow([col, ' '.join(map(str, row['faostat_item_codes'])), row.get('mass_basis', 'primary'),
+                        SPAM_KCAL_PER_G[col], round(mass[col], 1), SOURCE_COMMIT])
+        w.writerow(['Allgrain', '', 'PSD milled basis', allgrain_kcal_per_g(mass), '', SOURCE_COMMIT])
+    print(f"Allgrain {allgrain_kcal_per_g(mass):.9f} kcal/g, FoodNutritionDB {SOURCE_COMMIT}")
 
 
 if __name__ == '__main__':

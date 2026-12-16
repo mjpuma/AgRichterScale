@@ -232,7 +232,7 @@ class HPEnvelopeCalculatorV2:
         Returns:
             Tuple of (production_kcal_array, harvest_ha_array)
         """
-        from ..core.constants import CALORIC_CONTENT, GRAMS_PER_METRIC_TON, HECTARES_TO_KM2
+        from ..core.constants import GRAMS_PER_METRIC_TON, HECTARES_TO_KM2
         
         # Get crop columns based on config
         crop_columns = [col for col in production_kcal.columns if col.endswith('_A')]
@@ -257,14 +257,14 @@ class HPEnvelopeCalculatorV2:
         
         self.logger.info(f"Using crop columns: {crop_columns}")
         
-        # kcal per gram of SPAM harvested mass for each column (rice: paddy -> milled first)
+        # kcal per gram of SPAM harvested mass for each column (rice: paddy directly)
         from ..core.constants import SPAM_KCAL_PER_G
 
         # Convert production from metric tons to kcal for each crop separately
         total_production = np.zeros(len(production_kcal))
         for crop_col in crop_columns:
             crop_mt = production_kcal[crop_col].values
-            caloric_content = SPAM_KCAL_PER_G.get(crop_col, CALORIC_CONTENT['MixedGrain'])
+            caloric_content = SPAM_KCAL_PER_G[crop_col]
             crop_kcal = crop_mt * GRAMS_PER_METRIC_TON * caloric_content
             total_production += crop_kcal
         

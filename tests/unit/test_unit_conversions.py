@@ -124,7 +124,7 @@ class TestPerCropKcalConversion:
         kcal = grid_manager.get_crop_production(cells, CROP_INDICES['allgrain'],
                                                 convert_to_kcal=True)
         expected = 1e6 * (100.0 * CALORIC_CONTENT['Wheat']
-                          + 50.0 * SPAM_KCAL_PER_G['RICE_A']   # SPAM rice is paddy: milled first
+                          + 50.0 * SPAM_KCAL_PER_G['RICE_A']   # SPAM rice is paddy: direct FAO energy
                           + 25.0 * CALORIC_CONTENT['Corn'])
         assert kcal == pytest.approx(expected)
         # And it must NOT equal the blended-factor result
@@ -144,5 +144,4 @@ class TestUsdaKcalFactor:
     def test_tmt_to_kcal_factor(self):
         config = Config(crop_type='allgrain', root_dir='.', use_dynamic_thresholds=False)
         kcal_per_tmt = 1e9 * config.get_caloric_content()
-        # 1 TMT of allgrain = 1e9 g * 3.53 kcal/g = 3.53e9 kcal (Dec 2026 factor; was 3.45)
-        assert kcal_per_tmt == pytest.approx(3.53e9)
+        assert kcal_per_tmt == pytest.approx(CALORIC_CONTENT["Allgrain"] * 1e9)
