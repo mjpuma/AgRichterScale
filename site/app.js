@@ -284,13 +284,10 @@
     if (worst) text(svg, ox(worst.year), oy(worst.share) - 12, String(worst.year), { 'text-anchor': 'middle', 'font-size': 16 });
   }
 
-  // ---------- readout ----------
-  function verdict(v, buf) {
-    if (v == null) return '<span class="verdict">–</span>';
-    const ratio = v / buf;
-    const over = ratio >= 1;
-    return `<span class="verdict ${over ? 'over' : 'under'}">${over ? 'Exceeds' : 'Within'}<small>${ratio.toFixed(2)}× the buffer</small></span>`;
-  }
+  // ---------- readout: KPI tiles and buffer meters ----------
+  const RMIN = -2, RMAX = 2;   // meter axis: 0.01x to 100x the buffer, log scale
+  const rpos = (r) => 100 * (Math.min(Math.max(Math.log10(r), RMIN), RMAX) - RMIN) / (RMAX - RMIN);
+  function fmtRatio(r) { return r >= 10 ? r.toFixed(0) + '×' : r >= 1 ? r.toFixed(1) + '×' : r.toFixed(2) + '×'; }
 
   function readout() {
     const c = DATA.crops[state.crop];
@@ -298,35 +295,149 @@
     const u = interpLog(c.upper.M, c.upper.kcal, M), l = interpLog(c.lower.M, c.lower.kcal, M);
     const U = u == null ? null : u * f, L = l == null ? null : l * f;
     const ref = refProduction(state.crop);
-    const sharePart = (U != null && L != null) ? `${fmtPct(L / ref)} to ${fmtPct(U / ref)} of ${refLabel(state.crop)}` : '';
     const pctArea = 100 * area / c.total_area_km2;
-    $('summary').innerHTML =
-      `<span class="big">M<sub>D</sub> ${M.toFixed(2)}</span> &nbsp; ${fmtArea(area)} km² disrupted
-       (${pctArea < 0.1 ? pctArea.toFixed(3) : pctArea.toFixed(1)}% of the world's ${c.label.toLowerCase()} harvested area)` +
-      (U != null ? `<br>Production removed${f < 1 ? ` at ${Math.round(f * 100)}% loss` : ''}: between <b>${fmtKcal(L)}</b> and <b>${fmtKcal(U)}</b>, i.e. ${sharePart}.` :
-        `<br>This area is larger than the world's ${c.label.toLowerCase()} harvested area.`);
+    $('kM').innerHTML = `M<sub>D</sub> ${M.toFixed(2)}`;
+    $('kMsub').textContent = M >= 6 ? 'continental scale' : M >= 5 ? 'large national to multi-country' : M >= 4 ? 'national to regional' : 'local to national';
+    $('kA').textContent = fmtArea(area) + ' km²';
+    $('kAsub').textContent = `${pctArea < 0.1 ? pctArea.toFixed(3) : pctArea.toFixed(1)}% of world ${c.label.toLowerCase()} area`;
+    if (U != null) {
+      const ex = Math.floor(Math.log10(U)), d = (v) => { const x = v / Math.pow(10, ex); return x >= 1 ? x.toFixed(1) : x.toPrecision(2); };
+      $('kP').innerHTML = `${d(L)}–${d(U)}<span style="font-size:0.7em;font-weight:600"> ×10<sup>${ex}</sup></span>`;
+      $('kPsub').textContent = `kcal${f < 1 ? `, at ${Math.round(f * 100)}% loss` : ''}, least to most productive land`;
+      $('kS').textContent = `${fmtPct(L / ref)}–${fmtPct(U / ref)}`;
+    } else {
+      $('kP').textContent = '–'; $('kPsub').textContent = 'larger than the world harvested area'; $('kS').textContent = '–';
+    }
+    $('kSsub').textContent = state.crop === 'allgrain' ? 'of world grain production (USDA trend)' : `of world ${c.label.toLowerCase()} production (SPAM 2020)`;
 
-    const tb = $('buffers').querySelector('tbody');
-    tb.innerHTML = '';
+    const box = $('meters');
+    box.innerHTML = '';
+    const ticks = [0.01, 0.1, 1, 10, 100];
     BUFFERS.forEach((b) => {
       const v = c.thresholds[b.key];
       const mu = crossing(c.upper.M, c.upper.kcal.map((k) => k * f), v);
       const ml = crossing(c.lower.M, c.lower.kcal.map((k) => k * f), v);
-      const span = mu == null ? 'not reached by any area' :
-        ml == null ? `reached from M<sub>D</sub> ${mu.toFixed(2)} on the most productive land only` :
-          `reached from M<sub>D</sub> ${mu.toFixed(2)} (most productive) to ${ml.toFixed(2)} (least productive)`;
-      const tr = document.createElement('tr');
-      tr.innerHTML = `<td><span class="swatch ${b.cls}" style="border-color:${b.color}"></span><b>${b.key}</b><br><small style="color:#555">${span}</small></td>
-        <td>${fmtKcal(v)}<br><small style="color:#555">${fmtPct(v / ref)}</small></td>
-        <td>${verdict(U, v)}</td><td>${verdict(L, v)}</td>`;
-      tb.appendChild(tr);
+      const span = mu == null ? 'not reached by any area' : ml == null ? `reached from M<sub>D</sub> ${mu.toFixed(2)}, most productive land only` :
+        `reached from M<sub>D</sub> ${mu.toFixed(2)} to ${ml.toFixed(2)}`;
+      let verdict = '';
+      if (U != null) {
+        const ru = U / v, rl = L / v;
+        verdict = rl >= 1 ? `<span class="over">Exhausted on any land</span>` : ru >= 1 ? `<span class="part">Exhausted if the land is productive</span>` :
+          `<span class="under">Within the buffer</span>`;
+        verdict += `<small>${fmtRatio(rl)} to ${fmtRatio(ru)} the buffer</small>`;
+      }
+      const row = document.createElement('div');
+      row.className = 'meter';
+      let track = '';
+      if (U != null) {
+        const a = rpos(L / v), z = rpos(U / v), one = rpos(1);
+        const cut = z > a ? Math.min(Math.max((one - a) / (z - a) * 100, 0), 100) : (U / v >= 1 ? 0 : 100);
+        track = `<div class="m-bar" style="left:${a}%;width:${Math.max(z - a, 0.8)}%;background:linear-gradient(90deg,#8fb7dc ${cut}%,#d6604d ${cut}%)"></div>
+          <div class="m-dot" style="left:${z}%"></div>`;
+      }
+      row.innerHTML = `<div class="m-name"><span class="swatch ${b.cls}" style="border-color:${b.color}"></span><b style="color:${b.color}">${b.key}</b>
+          <small>${fmtKcal(v)} · ${fmtPct(v / ref)} · ${span}</small></div>
+        <div><div class="m-track"><div class="m-over" style="left:${rpos(1)}%;right:0"></div>${track}<div class="m-one" style="left:${rpos(1)}%"></div></div>
+          <div class="m-axis">${ticks.map((t) => `<span style="left:${rpos(t)}%">${t}×</span>`).join('')}</div></div>
+        <div class="m-verdict">${verdict}</div>`;
+      box.appendChild(row);
     });
 
     const e = c.events.find((x) => x.id === state.eventId);
     $('eventNote').innerHTML = e ?
-      `<b>${e.name}</b> (${e.region}, ${e.years}). Its footprint holds ${fmtKcal(e.kcal * f)} of 2020 ${c.label.toLowerCase()} production${f < 1 ? ` at ${Math.round(f * 100)}% loss` : ' if fully lost'}, ` +
-      `${BUFFERS.map((b) => `${(e.kcal * f / c.thresholds[b.key]).toFixed(2)}× the ${b.key}`).join(', ')}. ` +
+      `<b>${e.name}</b> (${e.region}, ${e.years}). Its footprint holds ${fmtKcal(e.kcal * f)} of 2020 ${c.label.toLowerCase()} production${f < 1 ? ` at ${Math.round(f * 100)}% loss` : ' if fully lost'}: ` +
+      `${BUFFERS.map((b) => `${fmtRatio(e.kcal * f / c.thresholds[b.key])} the ${b.key}`).join(', ')}. ` +
       `This is exposure in today's farmland, not the loss observed at the time.${e.note ? ' ' + e.note : ''}` : '';
+  }
+
+  // ---------- map ----------
+  const MAP = { W: 1440, LATMAX: 84, LATMIN: -58, world: null, foot: null, layers: {}, mode: 'upper' };
+  MAP.K = MAP.W / 360;
+  MAP.H = Math.round((MAP.LATMAX - MAP.LATMIN) * MAP.K);
+  const RAMP = ['#f3efcf', '#d4e49a', '#93c96b', '#4c9a4f', '#1d6537', '#0b3d22'];
+  function rampColor(t) {
+    t = Math.min(Math.max(t, 0), 1) * (RAMP.length - 1);
+    const i = Math.min(Math.floor(t), RAMP.length - 2), f = t - i;
+    const h = (s) => [1, 3, 5].map((k) => parseInt(s.substr(k, 2), 16));
+    const a = h(RAMP[i]), b = h(RAMP[i + 1]);
+    return `rgb(${a.map((x, k) => Math.round(x + f * (b[k] - x))).join(',')})`;
+  }
+  const getJSON = (u) => fetch(u).then((r) => r.json());
+  function loadLayer(crop) {
+    if (MAP.layers[crop]) return Promise.resolve(MAP.layers[crop]);
+    return getJSON(`data/map_${crop}.json`).then((d) => {
+      const n = d.cells.length / 4, L = { nx: d.nx, res: d.res, cell: new Int32Array(n), p: new Int16Array(n), up: new Int16Array(n), lo: new Int16Array(n) };
+      for (let k = 0; k < n; k++) { L.cell[k] = d.cells[4 * k]; L.p[k] = d.cells[4 * k + 1]; L.up[k] = d.cells[4 * k + 2]; L.lo[k] = d.cells[4 * k + 3]; }
+      const ps = Array.from(L.p).sort((a, b) => a - b);
+      L.pmin = ps[Math.floor(ps.length * 0.05)]; L.pmax = ps[Math.floor(ps.length * 0.995)];
+      MAP.layers[crop] = L;
+      return L;
+    });
+  }
+  function drawMap() {
+    const cv = $('map');
+    const L = MAP.layers[state.crop];
+    if (!cv || !MAP.world || !L) return;
+    cv.width = MAP.W; cv.height = MAP.H;
+    const ctx = cv.getContext('2d');
+    ctx.fillStyle = '#eaf1f7'; ctx.fillRect(0, 0, MAP.W, MAP.H);
+    const land = new Path2D(MAP.world.path);
+    ctx.save();
+    ctx.setTransform(MAP.K, 0, 0, MAP.K, 180 * MAP.K, MAP.LATMAX * MAP.K);
+    ctx.fillStyle = '#e6e4dc'; ctx.fill(land);
+    ctx.restore();
+    const mode = MAP.mode, Mx = Math.round(state.M * 100), s = L.res * MAP.K;
+    const fp = mode === 'event' && state.eventId ? new Set(MAP.foot.events[state.eventId] || []) : null;
+    const dim = mode !== 'prod';
+    const hi = mode === 'upper' ? '#08306b' : mode === 'lower' ? '#d94801' : '#c0392b';
+    let nHi = 0;
+    for (let k = 0; k < L.cell.length; k++) {
+      const c = L.cell[k], i = c % L.nx, j = (c - i) / L.nx;
+      const x = (i * L.res) * MAP.K, y = (j * L.res - (90 - MAP.LATMAX)) * MAP.K;
+      if (y < -s || y > MAP.H) continue;
+      const on = mode === 'upper' ? L.up[k] <= Mx : mode === 'lower' ? L.lo[k] <= Mx : false;
+      if (on) { nHi++; continue; }
+      ctx.globalAlpha = dim ? 0.45 : 1;
+      ctx.fillStyle = rampColor((L.p[k] - L.pmin) / (L.pmax - L.pmin));
+      ctx.fillRect(x, y, s + 0.4, s + 0.4);
+    }
+    ctx.globalAlpha = 1;
+    if (mode === 'upper' || mode === 'lower') {
+      ctx.fillStyle = hi;
+      for (let k = 0; k < L.cell.length; k++) {
+        if ((mode === 'upper' ? L.up[k] : L.lo[k]) > Mx) continue;
+        const c = L.cell[k], i = c % L.nx, j = (c - i) / L.nx;
+        ctx.fillRect(i * L.res * MAP.K, (j * L.res - (90 - MAP.LATMAX)) * MAP.K, s + 0.4, s + 0.4);
+      }
+    }
+    if (fp) {
+      ctx.fillStyle = hi;
+      fp.forEach((c) => {
+        const i = c % MAP.foot.nx, j = (c - i) / MAP.foot.nx;
+        ctx.fillRect(i * MAP.foot.res * MAP.K, (j * MAP.foot.res - (90 - MAP.LATMAX)) * MAP.K, s + 0.4, s + 0.4);
+      });
+    }
+    ctx.save();
+    ctx.setTransform(MAP.K, 0, 0, MAP.K, 180 * MAP.K, MAP.LATMAX * MAP.K);
+    ctx.strokeStyle = 'rgba(90,100,110,0.55)'; ctx.lineWidth = 0.18; ctx.stroke(land);
+    ctx.restore();
+    // legend and caption
+    const crop = DATA.crops[state.crop].label.toLowerCase();
+    const ramp = `<div><b>${DATA.crops[state.crop].label} production</b></div><div class="ramp" style="background:linear-gradient(90deg,${RAMP.join(',')})"></div><div class="lr"><span>low</span><span>high</span></div>`;
+    const e = DATA.crops[state.crop].events.find((x) => x.id === state.eventId);
+    const sw = (col, txt) => `<div style="margin-top:6px"><span class="sw" style="background:${col}"></span>${txt}</div>`;
+    $('mapLegend').innerHTML = ramp + (mode === 'upper' ? sw(hi, `Most productive land, ${fmtArea(Math.pow(10, state.M))} km²`) :
+      mode === 'lower' ? sw(hi, `Least productive land, ${fmtArea(Math.pow(10, state.M))} km²`) :
+        mode === 'event' && e ? sw(hi, `${e.name} footprint`) : '');
+    $('mapCaption').innerHTML = mode === 'upper' ?
+      `The upper bound at M<sub>D</sub> ${state.M.toFixed(2)}: the most productive ${crop} land, taken highest yield first until it adds up to the area. A 0.5° cell is shaded once any of its land is taken, so the shading overstates the area a little.` :
+      mode === 'lower' ? `The lower bound at M<sub>D</sub> ${state.M.toFixed(2)}: the least productive ${crop} land, taken lowest yield first until it adds up to the area. A 0.5° cell is shaded once any of its land is taken.` :
+        mode === 'event' && e ? `${e.name}: the countries and states of its footprint (0.5° cells with grain land). ${e.note || ''}` :
+          `SPAM 2020 ${crop} production per 0.5° cell (kcal, log scale).`;
+    document.querySelectorAll('#mapModes button').forEach((btn) => {
+      btn.setAttribute('aria-pressed', String(btn.dataset.mode === mode));
+      if (btn.dataset.mode === 'event') btn.disabled = !state.eventId;
+    });
   }
 
   // ---------- state ----------
@@ -336,11 +447,12 @@
     if (fromInput !== 'mag') $('mag').value = state.M.toFixed(2);
     if (fromInput !== 'area') $('area').value = fmtArea(Math.pow(10, state.M));
     $('magSlider').value = state.M;
-    if (!state.eventId) $('event').value = '';
+    if (!state.eventId) { $('event').value = ''; if (MAP.mode === 'event') MAP.mode = 'upper'; }
     render();
   }
   function selectEvent(id) {
     state.eventId = id;
+    MAP.mode = id ? 'event' : (MAP.mode === 'event' ? 'upper' : MAP.mode);
     $('event').value = id;
     const e = DATA.crops[state.crop].events.find((x) => x.id === id);
     if (e) setM(e.M); else render();
@@ -361,6 +473,7 @@
     drawEnvelope();
     drawObserved();
     readout();
+    drawMap();
     const q = new URLSearchParams({ crop: state.crop, M: state.M.toFixed(2) });
     if (state.frac < 1) q.set('loss', Math.round(state.frac * 100));
     if (state.eventId) q.set('event', state.eventId);
@@ -389,7 +502,17 @@
     fillEvents();
     $('generated').textContent = `Data exported ${DATA.generated}.`;
 
-    cropSel.addEventListener('change', () => { state.crop = cropSel.value; fillEvents(); setM(Math.min(state.M, maxM())); });
+    cropSel.addEventListener('change', () => {
+      state.crop = cropSel.value; fillEvents();
+      loadLayer(state.crop).then(drawMap);
+      setM(Math.min(state.M, maxM()));
+    });
+    document.querySelectorAll('#mapModes button').forEach((btn) => btn.addEventListener('click', () => {
+      MAP.mode = btn.dataset.mode; drawMap();
+    }));
+    Promise.all([getJSON('data/world.json'), getJSON('data/footprints.json'), loadLayer(state.crop)]).then(([w, f]) => {
+      MAP.world = w; MAP.foot = f; drawMap();
+    });
     $('mag').addEventListener('input', () => {
       const m = parseFloat($('mag').value);
       if (isFinite(m) && m > 0) { state.eventId = ''; setM(Math.min(m, maxM()), 'mag'); }
@@ -412,6 +535,6 @@
   }
 
   fetch('data/agrichter.json').then((r) => r.json()).then(init).catch((err) => {
-    $('summary').textContent = 'Could not load the data file (data/agrichter.json): ' + err;
+    $('kM').textContent = 'Could not load the data file (data/agrichter.json): ' + err;
   });
 })();
