@@ -49,10 +49,9 @@ dev = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/agrichter/agrichter-python"
-Documentation = "https://agrichter-python.readthedocs.io/"
-Repository = "https://github.com/agrichter/agrichter-python.git"
-Issues = "https://github.com/agrichter/agrichter-python/issues"
+Homepage = "https://mjpuma.github.io/AgRichterScale/"
+Repository = "https://github.com/mjpuma/AgRichterScale"
+Issues = "https://github.com/mjpuma/AgRichterScale/issues"
 
 [tool.setuptools.packages.find]
 include = ["agrichter*"]

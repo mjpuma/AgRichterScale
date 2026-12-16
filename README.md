@@ -1,114 +1,63 @@
 <p align="center"><img src="assets/AgRichter_scale_banner.webp" width="720" alt="AgRichter Scale logo with magnitude arc, seismograph waveform and agricultural symbols"></p>
 
-# AgRichter Project (2025)
+# AgRichter Scale
 
-## Overview
+The AgRichter Scale measures disruptions to agricultural production the way the Richter scale measures
+earthquakes. An event's magnitude is
 
-The AgRichter project introduces a new scale for quantifying global agricultural production disruptions, analogous to the Richter scale for earthquakes. This repository contains the Python codebase for calculating AgRichter magnitudes, generating H-P (Harvest-Production) envelopes, and producing the figures for the associated publication.
+$$M_D = \log_{10}(\text{disrupted harvested area in km}^2)$$
 
-The core analysis relies on:
--   **SPAM 2020 (V2r0)** global agricultural data (Production and Harvest Area).
--   **Historical Event Data** (e.g., Dust Bowl, Great Famine) mapped to grid cells.
--   **H-P Envelope Framework** to define upper and lower bounds of production loss for a given disrupted area.
+For any magnitude, the **harvest–production (H-P) envelope** bounds how much production a disruption of that
+size could remove: the upper bound when the most productive grid cells are hit first, the lower bound when the
+least productive are. The bounds are compared with the world's grain buffers (one month of consumption, three
+months, and total ending stocks).
 
-## Interactive explorer
+This repository holds the `agrichter` Python package, the scripts that rebuild every figure and table in the
+manuscript and SI, and a source-traced audit of the 23 historical events.
 
-**[AgRichter Scale explorer](https://mjpuma.github.io/AgRichterScale/)**: enter a disrupted area or pick a historical event to see its magnitude, the envelope of production it could remove, and which global grain buffers that exceeds. The page lives in [`site/`](site/README.md); its data come from [`scripts/web/export_web_data.py`](scripts/web/export_web_data.py).
+**Try it:** the [AgRichter Scale explorer](https://mjpuma.github.io/AgRichterScale/) shows the production range
+at risk, and the buffers exceeded, for any disrupted area, magnitude or historical event.
 
-## Interpreting Potential and Historical Losses
+## Main figures
 
-The H–P envelopes are **end-member potential-loss scenarios**, not estimates that all production was actually destroyed during historical events. The historical-event overlays use SPAM 2020 agricultural exposure in designated affected regions and should not be interpreted as observed historical losses without event-specific evidence. We are assembling a separate, source-traceable record of historical harvest and production outcomes—including incomplete and noncomparable records—to assess the plausibility of these scenarios without conflating exposure with realized losses.
+| | |
+|---|---|
+| **Fig. 1.** Historical events on the magnitude scale, by year of onset. | <img src="results/figure1_event_timeline.png" width="380" alt="Figure 1: event timeline"> |
+| **Fig. 2.** Global H-P envelopes for all grains, wheat, maize and rice. | <img src="results/figure2_hp_envelopes.png" width="380" alt="Figure 2: global H-P envelopes"> |
+| **Fig. 3.** Location leverage: how much where a disruption falls matters in each country. | <img src="results/figure3_location_leverage.png" width="380" alt="Figure 3: location leverage map"> |
+| **Fig. 4.** The envelope against the buffers, as shares of world grain, beside observed shortfalls. | <img src="results/figure4_envelope.png" width="380" alt="Figure 4: envelope against the buffers"> |
 
-See [historical-event audit](docs/HISTORICAL_EVENT_AUDIT.md), [historical-loss comparison protocol](docs/HISTORICAL_LOSSES_METHOD.md), and [initial evidence inventory](ancillary/historical_loss_evidence_seed.csv).
+Event points are each footprint's **2020 exposure** at loss fraction 1, not observed losses.
 
-## Systematic historical loss inventory
-
-The event registry now preserves **all 23 legacy cases** and separately identifies **four additional screening candidates**: the Soviet famine of 1932–33, the war in Ukraine (from 2022), the Sudan conflict (from 2023), and conflict-related disruptions in South Sudan. The first evidence records for the modern cases come from FAO and FAO/WFP crop assessments. A registered event is **not** evidence of an observed crop-production shortfall, and none of the new records is yet a harmonized quantitative comparison with an H–P envelope.
-
-To avoid cherry-picking, selection does not depend on whether the reported crop change is large, negative, or even quantifiable; the protocol requires documenting positive changes, missing data, causal ambiguity, and overlapping events. The current additions are illustrative candidates, **not a completed global conflict census**. See the [selection protocol](docs/HISTORICAL_EVENT_SELECTION_PROTOCOL.md), [27-case registry](ancillary/historical_event_registry.csv), [historical evidence inventory](ancillary/historical_loss_evidence_seed.csv), and [registry validation script](scripts/audit/validate_historical_registry.py).
-
-### Systematic production screening (in development)
-
-The [v1.0 selection protocol](docs/HISTORICAL_EVENT_SELECTION_PROTOCOL.md) separates the complete 1961-onward production observation frame, documentary event screening and archival reconstructions. The [FAOSTAT screening pipeline](docs/FAOSTAT_SCREENING.md) implements prospective trend-based anomaly flags and preserves missing, zero and positive outcomes. A local QCL snapshot has been audited and screened through 2024 ([findings](docs/FAOSTAT_SNAPSHOT_FINDINGS.md)). Territorial code successions are recorded in the [boundary audit](docs/FAOSTAT_BOUNDARY_AUDIT.md). An [official-only rerun](docs/FAOSTAT_OFFICIAL_ONLY.md) keeps flag A and sets aside estimated, imputed, and external values. The [screen review](docs/FAOSTAT_SCREEN_REVIEW.md) compares trend and median baselines and separates small denominators. A [documentary search log](docs/DOCUMENTARY_SEARCH_LOG.md) records a disposition for all 27 registry cases. [Observation links](docs/FAOSTAT_OBSERVATION_LINKS.md) name the reporting area in force, or an explicit no-row. The [archival reconstruction](docs/ARCHIVAL_RECONSTRUCTION.md) records pre-1961 figures separately from that panel. A [FamineWatch crosswalk](docs/FAMINEWATCH_CROSSWALK.md) checks the famine chronology against the same 27 cases. The [footprint inventory](docs/EVENT_FOOTPRINT_AUDIT.md) lists the workbook places behind the current event points. The parser now keeps every workbook country and binds each subdivision to the GDAM code on its state-sheet row. Figures 1–4 were not redrawn. A [source check](docs/SOURCE_CHECK.md) re-reads the unverified crop sentences and does not treat them as event losses. The [figure redraw gate](docs/FIGURE_REDRAW_GATE.md) lists the six conditions that had to hold before Figures 1–4 were redrawn. The [redraw note](docs/FIGURE_REDRAW_2026-11.md) gives the caption and the points that moved; the old images are kept with a `_pre_fix` suffix. [Event classification](docs/EVENT_CLASSIFICATION.md) records citation status, footprint uncertainty flags, the rule that separates crop-disruption evidence from famine and conflict, and the ENSO 2015–16 overlap. A [primary source pass](docs/PRIMARY_SOURCE_PASS.md) opened FAO, USDA, and journal pages for 11 of the 12 events that had no opened source; none is adopted as an event loss. [Softened claims](docs/SOFTENED_CLAIMS.md) lists the compilation percents and crop-failure statements that are not stated as fact, with wording for the paper. The [quantity label](docs/EVENT_QUANTITY_LABEL.md) names the plotted event numbers as 2020 exposure under a complete-disruption counterfactual. The 27-event registry is not a representative sample, and the production panel must not be treated as a catalog of independent events.
-
-## Repository Architecture
-
-Where each piece of code and data came from is recorded in [PROVENANCE.md](PROVENANCE.md). In short, the
-method and the event catalogue come from Michael J. Puma's original MATLAB AgRichter code. The `agrichter/`
-package is its Python port with SPAM 2020 (Oct 2025 – Feb 2026), corrected in July 2026. The December 2026
-figures and the historical-event audit were added in Nov–Dec 2026.
-
-1.  **`agrichter/` (core library)**: the reusable scientific logic. Change it only when a calculation must
-    change, never to adjust one figure.
-    -   `core/`: configuration (crop selection, paths, thresholds), constants (crop columns, kcal/g, disruption ranges), unit conversions.
-    -   `data/`: loaders for SPAM 2020 grids, USDA PSD, and the historical-event footprint workbooks, and the mapping from event places to grid cells.
-    -   `analysis/`: the H-P envelope (`HPEnvelopeCalculatorV2`, built on `envelope_builder` and checked by `ConvergenceValidator`) and the event calculation (`EventCalculator`).
-    -   `visualization/`: plotting helpers and the journal style shared by the December figures.
-    -   `workflow.py`: steps shared by several manuscript scripts (event loading, global envelope, USDA shocks).
-
-2.  **`scripts/`**: standalone scripts that call the library.
-    -   `scripts/manuscript/`: one script per manuscript figure or table, and `make_all.sh` to rebuild them all.
-    -   `scripts/audit/`: the Nov–Dec 2026 historical-event audit tools.
-    -   `scripts/data/`: the USDA data refresh.
-
-## Repository Structure
-
--   **`agrichter/`**: the Python package (see above).
--   **`scripts/`**: figure, table, audit and data scripts. See [scripts/README.md](scripts/README.md) for the map from each script to its output and its Overleaf file.
--   **`results/`**: generated figures and tables, the event points (`historical_events_computed.csv`), and the audit outputs. `results/cache/` is not tracked.
-    -   `results/individual_plots/`: per-country envelope panels (Fig. S3).
-    -   `*_pre_fix.*` files and `results/redraw_2026-11/`: the figures and points before the November 2026 parser fix, kept as a record.
--   **`USDAdata/`**: USDA PSD world grain data (refreshed 2026-07-14).
--   **`ancillary/`**: event footprint workbooks, footprint overrides, event metadata, code tables, and the audit's evidence tables.
--   **`docs/`**: audit notes and protocols. `docs/history/` holds the port's design specs and July 2026 copies of the SI and outline. `docs/RETIRED_SCRIPTS.md` lists every removed script.
--   **`tests/`**: unit, integration and audit tests. They cover unit conversions, ISO3→FIPS mappings, event-sheet parsing, envelope invariants, and the rule that observed losses stay empty.
--   **`archive/`**: obsolete data, legacy scripts and old outputs (ignored by git).
-
-### Threshold conventions
-
-All consumption-based thresholds (1-month supply, 3-month supply, total stocks) are derived from the USDA PSD **Allgrain** aggregate (wheat, corn, rice, barley, oats, rye, millet, sorghum, mixed grain), averaged over 2019–2021 to align with SPAM 2020, and converted from 1000 MT to kcal via crop caloric content. The same basket is used consistently in Figures 2–4, S2, S4–S5, and Table S1. National thresholds scale the global values by each country's share of global SPAM 2020 grain production.
-
-## Figure Generation
-
-Every figure and table in the manuscript and SI is made by one script in `scripts/manuscript/`.
+## Quick start
 
 ```bash
 pip install -r requirements.txt
-bash scripts/manuscript/make_all.sh
+export AGRICHTER_SPAM_ROOT=/path/to/spam    # SPAM 2020 V2r0 CSVs, not in git
+bash scripts/manuscript/make_all.sh         # all figures and tables into results/
 ```
-
-SPAM 2020 V2r0 must be in the repository root, or set `AGRICHTER_SPAM_ROOT` to its folder. The outputs go to
-`results/`. [scripts/README.md](scripts/README.md) lists each script, its output and the Overleaf file it
-becomes. A single figure can be rebuilt on its own, for example `python3 scripts/manuscript/fig4_envelope.py`,
-once `step0_event_points.py` has written the event points.
-
-| Figure | Script |
-|---|---|
-| Fig. 1, event timeline (M_D against year of onset) | `scripts/manuscript/fig1_event_timeline.py` |
-| Fig. 2, global H-P envelopes with events and supply thresholds | `scripts/manuscript/fig2_hp_envelopes.py` |
-| Fig. 3, location leverage (envelope-width map and eight national envelopes) | `scripts/manuscript/fig3_location_leverage.py` |
-| Fig. 4, envelope and buffers as shares of world grain, with the observed record | `scripts/manuscript/fig4_envelope.py` |
-| Figs. S1–S5, Tables S1–S3 | `scripts/manuscript/figS*.py`, `tableS*.py` |
 
 ## Documentation
 
-[PROVENANCE.md](PROVENANCE.md) gives the origin of every module, script and data file. The audit notes are
-in `docs/`, as linked above. The code in `agrichter/` is the source of truth. Each module and script opens
-with a docstring that says what it does and where it came from.
+| Page | What it covers |
+|---|---|
+| [Installation](docs/guide/INSTALL.md) | Requirements, SPAM 2020 placement, running the tests |
+| [Reproducing the manuscript](docs/guide/REPRODUCING.md) | `make_all.sh`, which script makes which figure or table |
+| [Data](docs/guide/DATA.md) | Data sources, buffer thresholds, FoodNutritionDB energy reporting |
+| [Historical-event audit](docs/guide/AUDIT.md) | The audit rules and an index of every audit record |
+| [Provenance](PROVENANCE.md) | Origin of every module, script and data file; figure-to-script map |
+| [Scripts](scripts/README.md) | Script folders and the Overleaf file each output becomes |
+| [Explorer](site/README.md) | How the web explorer is built and published |
+| [Retired scripts](docs/RETIRED_SCRIPTS.md) | Removed scripts and the commits that restore them |
+| [All docs](docs/README.md) | Index of the `docs/` folder |
 
-## License
+## Origins
 
-[Insert License Information Here]
+The method, the magnitude definition and the event catalogue come from **Michael J. Puma's original MATLAB
+implementation**. It was ported to Python with SPAM 2020 (Oct 2025 – Feb 2026), fixed before submission
+(July 2026), audited with new figures (Nov–Dec 2026) and reorganised (Dec 2026). See
+[PROVENANCE.md](PROVENANCE.md).
 
-## FoodNutritionDB energy reporting
+## Citation and license
 
-The [FoodNutritionDB reporter](https://github.com/mjpuma/FoodNutritionDB/blob/fe397b5b00f0402e2688efc5798130115d51447d/docs/model-energy-reporting.md#agrichterscale) can annotate the raw FAOSTAT wheat and maize production context. From this repository, with FoodNutritionDB checked out alongside it:
-
-```sh
-python ../FoodNutritionDB/scripts/report_model_energy.py agrichter \
-  ancillary/faostat_event_link_rows_v1.csv agrichter_energy.csv
-```
-
-These are national production equivalents, not event losses. Existing historical tables already expressed in kcal are unchanged.
-
-See [Research Model Connections](https://mjpuma.github.io/model-connections.html) for the cross-project map.
+Cite with [CITATION.cff](CITATION.cff). MIT License, © 2025 Dr. Michael J. Puma; see [LICENSE](LICENSE).

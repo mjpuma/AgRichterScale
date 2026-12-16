@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "AgRichter Scale"
+type: software
+authors:
+  - family-names: Puma
+    given-names: Michael J.
+license: MIT
+repository-code: "https://github.com/mjpuma/AgRichterScale"
+url: "https://mjpuma.github.io/AgRichterScale/"
+abstract: >-
+  Python code, data and audit records for the AgRichter Scale, which measures
+  agricultural production disruptions by disrupted harvested area and bounds
+  the production at risk with harvest-production envelopes.
