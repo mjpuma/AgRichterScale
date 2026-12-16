@@ -28,3 +28,14 @@ def test_coverage_report():
     counts = gaps[gaps.crop == 'allgrain'].groupby('event').size()
     assert cases.gaps.to_dict() == counts.to_dict()
     assert cases.scenario_ratio_3m.isna().equals(cases.locations_tested == 0)
+
+
+def test_extended_coverage_scenarios():
+    stress = pd.read_csv(RESULTS / 'event_coverage_stress.csv').set_index('event')
+    old = pd.read_csv(RESULTS / 'event_coverage_sensitivity.csv').set_index('event')
+    assert stress.locations.to_dict() == old.gaps.to_dict()
+    assert stress.loc['NoSummer', 'extra_reported_kcal'] == pytest.approx(3946626000)
+    assert stress.loc['Laki1783', 'seven_only_pct'] == 0
+    assert (stress.combined_pct - old.exposure_change_pct.fillna(0)).to_numpy() == pytest.approx(
+        stress.seven_only_pct.to_numpy())
+    assert stress.ratio_3m.round(2).equals(stress.combined_ratio_3m.round(2))

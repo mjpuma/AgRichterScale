@@ -1,0 +1,8 @@
+place,basis,hectares,wheat_t,barley_t,source
+Andorra,stress_all_utilised_land,1955.7809,,,https://www.govern.ad/documents/d/guest/superficie_conreu_2020?download=true
+Isle of Man,stress_cereal_area,2787.87938939136,,,https://tynwald.org.im/index.php/spfile?file=%2Flinks%2Ftls%2FGD%2F2017%2F2020-GD-0012.pdf#page=64
+Liechtenstein,stress_cereal_area,246,,,https://www.statistikportal.li/statistikportal/publications/101-statistisches-jahrbuch/2025/01/2/101.2025.01.1_02_statistisches-jahrbuch-2025.pdf#page=212
+Malta,reported_zero_available_grains,,,,https://www.fao.org/faostat/en/#data/QCL
+Monaco,assumed_zero_no_agriculture,,,,https://unfccc.int/sites/default/files/resource/4295138_Monaco-NC7-1-NC7_MC%20V1.pdf#page=56
+San Marino,reported_wheat_barley,,654.5,530.3,https://www.statistica.sm/pub2/StatisticaSM/dam/jcr%3Af5625218-65b4-4d99-87ac-bbb82d501625/Relazione%20economico%20statistica%20al%20bilancio%20di%20previsione%20dello%20stato%202025.pdf#page=143
+Singapore,stress_food_farm_land,728,,,https://www.sfa.gov.sg/docs/default-source/publication/sg-food-statistics/singapore-food-statistics-2021.pdf#page=17

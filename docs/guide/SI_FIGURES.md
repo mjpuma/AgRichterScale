@@ -58,8 +58,36 @@ the maize-equivalent tonnes required for a 1% increase in each event.
 - [USDA Census of Agriculture](https://data.nass.usda.gov/Publications/AgCensus/2022/Full_Report/Volume_1%2C_Chapter_2_US_State_Level/st99_2_025_025.pdf), Table 25, 2022, corn for grain only. Convert with 56 lb/bushel and 0.40468564224 ha/acre.
 - Australian Capital Territory, SPAM 2010 v2r0 wheat and other cereals, irrigated plus rainfed.
 
-No positive proxy was applied to Malta, Singapore, Andorra, Isle of Man,
-Liechtenstein, Monaco or San Marino. Added production may already be
-allocated elsewhere in SPAM. These mixed-year scenarios are neither
-a complete estimate nor an upper bound. They do not revise historical
-attribution or observed losses.
+## Additional seven places
+
+The earlier parser and FIPS corrections (883561b and 746af03) addressed
+dropped rows and wrong-country matches. The current warnings were checked
+against the raw layers after those fixes. None of these seven had recoverable
+2020 grain production under a corrected identifier. Six lack standalone rows.
+Malta is present. The active traced footprints supersede the original workbook
+for Laki and ENSO, so their obsolete country lists are excluded.
+
+See ancillary/event_coverage_extra.csv for source URLs. The script preserves
+the first eight-place sensitivity and writes a separate event_coverage_stress.csv.
+Its seven_only_pct measures the additional contribution of these seven and
+combined_pct includes the earlier eight. Both are percentages of baseline
+event kcal, with world buffers fixed.
+
+- San Marino, 2020 Table 85. Divide 6,545 quintals of soft wheat and 5,303
+  quintals of barley by ten to obtain tonnes. No inference for unreported crops.
+- Malta, FAOSTAT QCL 2020. The available grain production entries report zero,
+  consistent with SPAM. Monaco's national communication section 2.13 reports
+  no agriculture. Treat zero as an assumption for Monaco.
+- For a deliberately high single-harvest scenario use 10 tonnes of grain maize
+  per hectare and the pinned maize factor. This is a sensitivity parameter.
+  Do not interpret these hypothetical tonnes as measured production.
+- Isle of Man, 6,889 acres of cereals at end-2019 times 0.40468564224 ha/acre.
+- Liechtenstein, 24,600 ares of cereals in 2020 divided by 100.
+- Andorra, 19,557,809 square metres of utilised agricultural land in 2020
+  divided by 10,000. Includes pasture.
+- Singapore, 1% food-farm allocation times [728 square kilometres in 2020](https://data.gov.sg/datasets/d_d5472d7368d6547892138f779872bbff/view)
+  times 100 ha per square kilometre. Includes non-grain uses.
+
+The combined exercise is a stress test, not an upper bound. Mixed years,
+partial baskets and possible allocation to nearby cells preclude a definitive
+correction. No land scenario enters the primary grid, magnitude or figures.
