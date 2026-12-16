@@ -42,7 +42,7 @@ OUT = ROOT / 'site' / 'data'
 RES = 0.5
 NX, NY = int(360 / RES), int(180 / RES)
 CROPS = ['allgrain', 'wheat', 'maize', 'rice']
-GRAINS = ['WHEA_A', 'RICE_A', 'MAIZ_A', 'BARL_A', 'MILL_A', 'SORG_A', 'OCER_A']
+GRAINS = ['WHEA_A', 'RICE_A', 'MAIZ_A', 'BARL_A', 'MILL_A', 'PMIL_A', 'SORG_A', 'OCER_A']
 COLS = {'allgrain': GRAINS, 'wheat': ['WHEA_A'], 'maize': ['MAIZ_A'], 'rice': ['RICE_A']}
 
 

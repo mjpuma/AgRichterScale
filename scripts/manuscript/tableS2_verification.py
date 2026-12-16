@@ -16,8 +16,8 @@ VERIFICATION (is the math solved correctly?)
 
 VALIDATION (do outputs match independent data?)
   - SPAM 2020 global production totals vs USDA PSD 2019-2021 mean production
-    (fully independent data sources; rice differs by the paddy-vs-milled
-    convention, factor ~0.70, which the table footnotes).
+    (fully independent data sources; SPAM rice is paddy and is put on USDA's milled basis with
+    RICE_MILLING_RATE before the comparison, since Dec 2026).
   - Historical events must lie inside the H-P envelope by construction;
     the table counts containment for all computed events per crop.
 
@@ -49,6 +49,7 @@ from agrichter.core.config import Config
 from agrichter.data.grid_manager import GridDataManager
 from agrichter.data.usda_wide import load_usda_wide
 from agrichter.analysis.envelope_v2 import HPEnvelopeCalculatorV2
+from agrichter.core.constants import RICE_MILLING_RATE
 
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
 logger = logging.getLogger('tableS2')
@@ -139,6 +140,11 @@ def main():
         # SPAM totals in mass units for the independent cross-check
         crop_indices = config.get_crop_indices()
         spam_prod_mt = gm.get_crop_production(prod_df, crop_indices, convert_to_kcal=False)
+        # SPAM rice is paddy mass; USDA PSD reports rice milled. Compare on the milled basis the kcal
+        # conversion uses (constants.RICE_MILLING_RATE), so the rice and all-grain ratios test the data
+        # rather than the convention.
+        if 'RICE_A' in prod_df and crop in ('rice', 'allgrain'):
+            spam_prod_mt -= (1 - RICE_MILLING_RATE) * float(np.nansum(prod_df['RICE_A'].values))
         spam_harv_ha = gm.get_crop_harvest_area(harv_df, crop_indices)
 
         total_production_kcal, _ = env['convergence_point'][1], env['convergence_point'][0]
@@ -229,8 +235,8 @@ def main():
     tex.append(r'    $\max(|L_{\mathrm{up/low}}(A_{\mathrm{tot}}) - P_{\mathrm{tot}}|)/P_{\mathrm{tot}}$,')
     tex.append(r'    and containment of all computed historical events within the envelope band.')
     tex.append(r'    SPAM 2020 production totals are validated against the independent USDA PSD')
-    tex.append(r'    world production (2019--2021 mean). The rice ratio reflects the paddy (SPAM)')
-    tex.append(r'    vs.\ milled (USDA) convention (milling rate $\approx$ 0.70); all-grain baskets')
+    tex.append(r'    world production (2019--2021 mean). SPAM rice (paddy) is put on the USDA milled basis')
+    tex.append(r'    with a milling rate of 0.67, as in the kcal conversion; all-grain baskets')
     tex.append(r'    differ slightly in minor-grain composition.')
     tex.append(r'    \emph{Panel B (national envelopes, all grains):} the same invariant checks for')
     tex.append(r'    every country envelope shown in Figure~3 and Figure~S2.}')

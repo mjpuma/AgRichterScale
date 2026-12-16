@@ -52,7 +52,7 @@ LABEL_POS = {
     'PotatoFamine': (12, -14, 'center'), 'Drought18761878': (-6, 14, 'right'),
     'SovietFamine1921': (-4, 14, 'left'), 'DustBowl': (-4, 14, 'left'), 'ChineseFamine1960': (-4, 14, 'left'),
     'Bangladesh': (-8, 12, 'right'), 'Ethiopia': (-8, -12, 'right'), 'MillenniumDrought': (-8, 8, 'right'),
-    'SahelDrought2010': (-10, 4, 'right'), 'ENSO2015_2016': (-12, 30, 'right'),
+    'SahelDrought2010': (-10, -6, 'right'), 'ENSO2015_2016': (-12, 30, 'right'),
     'Syria': (-8, 10, 'right'), 'NorthKorea1990s': (-10, 0, 'right'), 'SierraLeone': (-8, -12, 'right'),
     'Liberia': (-8, -12, 'right'), 'Laos': (-10, 0, 'right'), 'Yemen': (-8, 0, 'right'), 'Haiti': (0, -18, 'center'),
     'EastTimor': (-8, 0, 'right'), 'Solomon': (-8, -9, 'right'), 'Vanuatu': (-8, 9, 'right'),
