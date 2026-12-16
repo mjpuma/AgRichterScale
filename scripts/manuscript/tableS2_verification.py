@@ -183,7 +183,7 @@ def main():
     prod_df, harv_df = gm.load_spam_data()
     calc = HPEnvelopeCalculatorV2(config)
     crop_indices = config.get_crop_indices()
-    global_prod_mt = gm.get_crop_production(prod_df, crop_indices, convert_to_kcal=False)
+    global_prod_kcal = gm.get_crop_production(prod_df, crop_indices, convert_to_kcal=True)
 
     rows_b = []
     for adm0 in COUNTRIES:
@@ -198,14 +198,14 @@ def main():
         n_ok = sum(bool(props.get(k, False)) for k in INVARIANT_KEYS)
         residual = endpoint_residual(env, env['convergence_point'][1])
 
-        country_prod_mt = gm.get_crop_production(c_prod, crop_indices, convert_to_kcal=False)
+        country_prod_kcal = gm.get_crop_production(c_prod, crop_indices, convert_to_kcal=True)
         country_pass = (n_ok == 5) and (residual < 1e-3)
         all_pass &= country_pass
 
         rows_b.append({
             'Country': COUNTRY_DISPLAY.get(adm0, adm0),
             'Cells': int(mask.sum()),
-            'Share_pct': 100.0 * country_prod_mt / global_prod_mt,
+            'Share_pct': 100.0 * country_prod_kcal / global_prod_kcal,
             'Invariants': f'{n_ok}/5',
             'Endpoint_residual': residual,
             'PASS': country_pass,
@@ -239,7 +239,7 @@ def main():
     tex.append(r'    with a milling rate of 0.67 for mass comparison only. All-grain baskets')
     tex.append(r'    differ slightly in minor-grain composition.')
     tex.append(r'    \emph{Panel B (national envelopes, all grains):} the same invariant checks for')
-    tex.append(r'    the eight countries listed here. Production shares use mass.}')
+    tex.append(r'    the eight countries listed here. Production shares use grain energy (kcal).}')
     tex.append(r'    \label{tab:S2_verification}')
     tex.append(r'    \vspace{0.3cm}')
     tex.append(r'    \textbf{Panel A: Global crop envelopes}\\[0.15cm]')

@@ -63,8 +63,14 @@ python3 scripts/audit/check_kcal_factors.py
 python3 scripts/audit/check_kcal_factors.py --fndb ../FoodNutritionDB
 ```
 
-Table S1 and the shares in S2 panel B use production mass. Figure S3 and
-Table S3 use energy shares. Both are proportional scenarios.
+Figure S3 and Tables S1, S2 (panel B) and S3 use each country's share
+of world grain energy (kcal). Scaled thresholds are hypothetical allocations.
+Table S2 panel A retains the independent mass comparison with USDA.
+
+Each bound starts at zero area and zero production. Linear interpolation
+includes the fraction of the first cell disrupted, even below its full
+area. Zero is excluded from logarithmic plots. The code checks raw bounds
+with a relative roundoff tolerance of 1e-10 and rejects larger inversions.
 
 ## FoodNutritionDB energy reporting
 

@@ -271,7 +271,7 @@ def main():
                 logger.error(f"  ❌ Failed to process {country_key}: {e}")
                 import traceback
                 logger.error(traceback.format_exc())
-                continue
+                raise
         
         # Selection: USA, Egypt (Stiff), China, India, Brazil, France
         selected_countries = ['USA', 'Egypt', 'China', 'India', 'Brazil', 'France']

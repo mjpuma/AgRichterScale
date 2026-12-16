@@ -78,10 +78,9 @@ def generate_table_s1():
     # numerator (country) and denominator (global) keeps the production-share
     # ratio on a single consistent crop basket; the USDA thresholds are then
     # scaled by that dimensionless share.
-    global_spam_prod_mt = grid_manager.get_crop_production(
-        grid_manager.get_production_data(), crop_indices, convert_to_kcal=False
+    global_spam_kcal = grid_manager.get_crop_production(
+        grid_manager.get_production_data(), crop_indices, convert_to_kcal=True
     )
-    global_spam_prod_tmt = global_spam_prod_mt / 1000.0
     
     for display_name, iso3 in COUNTRY_MAP.items():
         logger.info(f"Processing {display_name} ({iso3})...")
@@ -99,13 +98,8 @@ def generate_table_s1():
             country_harv_ha = grid_manager.get_crop_harvest_area(h_cells, crop_indices)
             country_harv_km2 = country_harv_ha / 100.0
             
-            # For scaling, we need country production in same units as USDA (TMT)
-            country_prod_mt = grid_manager.get_crop_production(p_cells, crop_indices, convert_to_kcal=False)
-            country_prod_tmt = country_prod_mt / 1000.0
-            
-            # Scaling Factor: country share of global production (both SPAM)
-            scaling_factor = country_prod_tmt / global_spam_prod_tmt
-            
+            scaling_factor = country_prod_kcal / global_spam_kcal
+
             # Apply scaling to global thresholds
             t1_kcal = global_mt_thresholds['1 Month'] * kcal_per_tmt * scaling_factor
             t3_kcal = global_mt_thresholds['3 Months'] * kcal_per_tmt * scaling_factor
@@ -126,7 +120,7 @@ def generate_table_s1():
     # 4. Generate LaTeX
     latex = "\\begin{table}[H]\n    \\centering\n"
     latex += "    \\caption{\\textbf{National Food Security Thresholds.} \n"
-    latex += "    National thresholds scaled by production mass. Global thresholds (1-month supply $=$ mean 2019--2021 world grain consumption / 12; 3-month supply $=$ consumption / 4; total stocks $=$ mean ending stocks; USDA PSD Allgrain aggregate) are scaled by each country's share of global grain production by mass (SPAM 2020). The ``Total Stocks'' column represents the theoretical systemic failure point if all reserves were fully depleted. Values assume proportional consumption relative to production; actual vulnerability depends on trade balances, storage infrastructure, and emergency reserves. Countries with production exceeding domestic consumption (e.g., Australia, Argentina) are net exporters; disruptions affect global markets rather than solely domestic supply.}\n"
+    latex += "    Global thresholds (1-month supply $=$ mean 2019--2021 world grain consumption / 12; 3-month supply $=$ consumption / 4; total stocks $=$ mean ending stocks; USDA PSD Allgrain aggregate) are scaled by each country's share of global grain energy (SPAM 2020). These are proportional benchmarks, not measurements of national consumption or stocks.}\n"
     latex += "    \\label{tab:S1_country_stocks}\n    \\vspace{0.3cm}\n"
     latex += "    \\begin{tabular}{lccccc}\n        \\toprule\n"
     latex += "        \\textbf{Country} & \\textbf{Annual} & \\textbf{Harvest} & \\textbf{1-Month} & \\textbf{3-Month} & \\textbf{Total} \\\\\n"

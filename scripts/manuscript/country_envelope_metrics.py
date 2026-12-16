@@ -40,7 +40,7 @@ MIN_AREA_KM2 = 1000.0   # smaller countries give degenerate envelopes and are le
 
 def interp_at(areas, values, a):
     """Envelope value at disrupted area a (km2), by linear interpolation between envelope steps."""
-    return float(np.interp(a, areas, values))
+    return float(np.interp(a, np.r_[0., areas], np.r_[0., values]))
 
 
 def first_crossing(areas, values, threshold):
@@ -53,7 +53,7 @@ def first_crossing(areas, values, threshold):
         return np.nan
     i = idx[0]
     if i == 0:
-        return float(areas[0])
+        return float(areas[0] * threshold / values[0]) if values[0] else 0.0
     # linear interpolation between i-1 and i
     a0, a1, v0, v1 = areas[i - 1], areas[i], values[i - 1], values[i]
     return float(a0 + (threshold - v0) * (a1 - a0) / (v1 - v0)) if v1 > v0 else float(a1)
@@ -77,11 +77,7 @@ def main():
             continue
         p_nat = gm.get_crop_production(p_c, idx, convert_to_kcal=True)
         c = Config(crop_type='allgrain', root_dir=str(ROOT), use_dynamic_thresholds=True)
-        try:
-            env = HPEnvelopeCalculatorV2(c).calculate_hp_envelope(p_c, h_c)
-        except Exception as e:  # tiny or degenerate countries
-            print('skip', name, e)
-            continue
+        env = HPEnvelopeCalculatorV2(c).calculate_hp_envelope(p_c, h_c)
         A = np.asarray(env['disruption_areas'], float)
         up = np.asarray(env['upper_bound_production'], float)
         lo = np.asarray(env['lower_bound_production'], float)

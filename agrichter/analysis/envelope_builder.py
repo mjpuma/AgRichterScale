@@ -807,6 +807,13 @@ def _create_query_grid(
     return Hq_km2
 
 
+def dominance_violation_mask(lower, upper):
+    """Return crossings beyond relative roundoff from opposite summation orders."""
+    lower, upper = np.asarray(lower), np.asarray(upper)
+    tolerance = 1e-10 * np.maximum(np.abs(lower), np.abs(upper))
+    return lower - upper > tolerance
+
+
 def _interpolate_envelopes(
     lower_envelope: Dict,
     upper_envelope: Dict,
@@ -842,12 +849,14 @@ def _interpolate_envelopes(
         - 'P_up_interp': interpolated upper envelope production (mt)
         - 'clipping_applied': bool, whether clipping was needed
         - 'n_clipped': int, number of points clipped
-        - 'max_deficit': float, maximum deficit corrected (if clipped)
+        - 'max_deficit': float, maximum raw deficit, including roundoff
     
     Raises
     ------
     AssertionError
-        If monotonicity fails or dominance violations exceed 5%
+        If monotonicity fails
+    ValueError
+        If the uncorrected lower bound exceeds the upper beyond roundoff
     """
     # Extract discrete sequences
     cum_H_low = lower_envelope['cum_H_km2']
@@ -866,11 +875,11 @@ def _interpolate_envelopes(
     
     logger.info("Interpolating envelopes onto query grid...")
     
-    # Use np.interp for simple monotonic interpolation with clamping
-    # np.interp automatically handles left/right extrapolation by clamping
-    P_low_interp = np.interp(Hq_km2, cum_H_low, cum_P_low)
-    P_up_interp = np.interp(Hq_km2, cum_H_up, cum_P_up)
-    
+    # Each cumulative series begins at a different first cell. Interpolate
+    # from zero, keeping zero itself out of the logarithmic plotting grid.
+    P_low_interp = np.interp(Hq_km2, np.r_[0., cum_H_low], np.r_[0., cum_P_low])
+    P_up_interp = np.interp(Hq_km2, np.r_[0., cum_H_up], np.r_[0., cum_P_up])
+
     logger.debug(
         f"Interpolated lower envelope: "
         f"range [{P_low_interp[0]:.2f}, {P_low_interp[-1]:.2f}] mt"
@@ -908,64 +917,23 @@ def _interpolate_envelopes(
     
     logger.info("Verifying dominance constraint after interpolation...")
     
-    # Check dominance: P_up_interp[i] >= P_low_interp[i] for all i
-    dominance_violations = P_low_interp > P_up_interp
-    n_violations = np.sum(dominance_violations)
-    violation_pct = 100 * n_violations / len(Hq_km2)
-    
-    clipping_applied = False
-    max_deficit = 0.0
-    
-    if n_violations > 0:
-        # Compute deficit
-        deficit = P_low_interp - P_up_interp
-        max_deficit = np.max(deficit[dominance_violations])
-        
-        # GUARD: If many violations (>5%), WARN but proceed with correction
-        # For some countries with highly concentrated agriculture (e.g. Egypt), 
-        # discrete jumps can cause large apparent violations in interpolation.
-        if violation_pct > 5.0:
-            logger.error(
-                f"Too many dominance violations after interpolation: {violation_pct:.2f}% > 5%. "
-                f"This indicates potential issues in sorting or interpolation for this region. "
-                f"Max deficit: {max_deficit:.2e} mt. "
-                f"Proceeding with forceful clipping correction."
-            )
-        else:
-            logger.warning(
-                f"Dominance violations found: {n_violations}/{len(Hq_km2)} points "
-                f"({violation_pct:.2f}%), max deficit = {max_deficit:.2e} mt"
-            )
-        
-        # Clip upper to be >= lower
-        P_up_interp_original = P_up_interp.copy()
-        P_up_interp = np.maximum(P_up_interp, P_low_interp)
-        clipping_applied = True
-        
-        # Verify clipping worked
-        n_clipped = np.sum(P_up_interp != P_up_interp_original)
-        logger.warning(
-            f"Applied clipping: corrected {n_clipped} points, "
-            f"max correction = {max_deficit:.2e} mt"
-        )
-    else:
-        logger.info("✓ Dominance constraint satisfied (no violations)")
-    
-    # ASSERT: After clipping, dominance must hold everywhere
-    final_violations = np.sum(P_low_interp > P_up_interp)
-    assert final_violations == 0, (
-        f"Dominance violations remain after clipping: {final_violations} points. "
-        f"This should NEVER happen!"
-    )
-    logger.debug("✓ Dominance constraint verified after clipping")
-    
+    # Check the unmodified curves. An inversion beyond floating-point
+    # roundoff is an error, never a reason to raise one bound to the other.
+    deficit = P_low_interp - P_up_interp
+    invalid = dominance_violation_mask(P_low_interp, P_up_interp)
+    if np.any(invalid):
+        i = int(np.flatnonzero(invalid)[0])
+        raise ValueError(f"Envelope dominance failed at {invalid.sum()} points, "
+                         f"area={Hq_km2[i]}, lower={P_low_interp[i]}, upper={P_up_interp[i]}")
+    logger.info("Raw dominance verified at %d points without clipping", len(Hq_km2))
+
     return {
         'Hq_km2': Hq_km2,
         'P_low_interp': P_low_interp,
         'P_up_interp': P_up_interp,
-        'clipping_applied': clipping_applied,
-        'n_clipped': n_violations if clipping_applied else 0,
-        'max_deficit': max_deficit if clipping_applied else 0.0
+        'clipping_applied': False,
+        'n_clipped': 0,
+        'max_deficit': float(max(0., deficit.max()))
     }
 
 
@@ -1010,7 +978,7 @@ def _build_summary(
     Raises
     ------
     AssertionError
-        If any critical mathematical property fails after all corrections
+        If any critical mathematical property fails
     """
     # ============================================================================
     # TASK 6.1: Calculate summary statistics from discrete data
@@ -1180,30 +1148,18 @@ def _build_summary(
         if not P_up_monotonic:
             logger.error(f"✗ Upper envelope interpolation not monotonic: {np.sum(P_up_diffs < 0)} violations")
         
-        # ASSERT: Dominance after clipping
-        dominance_holds = np.all(P_up_interp >= P_low_interp)
-        dominance_violations = np.sum(P_low_interp > P_up_interp)
-        qa_validation['dominance_after_clipping'] = {
+        invalid = dominance_violation_mask(P_low_interp, P_up_interp)
+        dominance_holds = not np.any(invalid)
+        dominance_violations = np.sum(invalid)
+        qa_validation['raw_dominance'] = qa_validation['dominance_after_clipping'] = {
             'passed': dominance_holds,
             'n_violations': int(dominance_violations),
             'max_deficit': float(np.max(P_low_interp - P_up_interp)) if dominance_violations > 0 else 0.0
         }
         
         if not dominance_holds:
-            logger.error(f"✗ Dominance constraint violated after clipping: {dominance_violations} violations")
+            logger.error(f"✗ Dominance constraint violated before correction: {dominance_violations} violations")
         
-        # Record clipping information
-        if interpolated.get('clipping_applied', False):
-            warnings.append({
-                'type': 'CLIPPING_APPLIED',
-                'message': f"Clipped {interpolated['n_clipped']} points, max deficit = {interpolated['max_deficit']:.2e} mt",
-                'severity': 'warning',
-                'n_clipped': int(interpolated['n_clipped']),
-                'max_deficit': float(interpolated['max_deficit'])
-            })
-            logger.info(f"Clipping applied: {interpolated['n_clipped']} points, max deficit = {interpolated['max_deficit']:.2e} mt")
-        
-        # FAIL HARD if any assertion fails after all corrections
         critical_failures = []
         
         if not Hq_strictly_increasing:
@@ -1213,10 +1169,10 @@ def _build_summary(
         if not P_up_monotonic:
             critical_failures.append("Upper envelope interpolation not monotonic")
         if not dominance_holds:
-            critical_failures.append("Dominance constraint violated after clipping")
+            critical_failures.append("Dominance constraint violated before correction")
         
         if critical_failures:
-            error_msg = "CRITICAL QA FAILURES after all corrections:\n" + "\n".join(f"  - {f}" for f in critical_failures)
+            error_msg = "CRITICAL QA FAILURES:\n" + "\n".join(f"  - {f}" for f in critical_failures)
             logger.error(error_msg)
             raise AssertionError(error_msg)
         

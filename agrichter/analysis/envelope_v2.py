@@ -18,7 +18,7 @@ import numpy as np
 
 from ..core.config import Config
 from ..core.utils import ProgressReporter
-from .envelope_builder import build_envelope
+from .envelope_builder import build_envelope, dominance_violation_mask
 from .convergence_validator import ConvergenceValidator
 
 
@@ -478,13 +478,10 @@ class HPEnvelopeCalculatorV2:
         upper_prod = envelope_data['upper_bound_production']
         lower_prod = envelope_data['lower_bound_production']
         
-        violations = np.sum(upper_prod < lower_prod)
-        if violations > 0:
-            self.logger.warning(f"Found {violations} cases where upper bound < lower bound")
-            # This should not happen with V2 builder due to clipping
-            if 'v2_summary' in envelope_data:
-                self.logger.info("V2 builder should have prevented this via clipping")
-        
+        violations = np.sum(dominance_violation_mask(lower_prod, upper_prod))
+        if violations:
+            raise HPEnvelopeError(f"Upper bound below lower bound at {violations} points")
+
         # Validate convergence properties if available
         if 'convergence_validated' in envelope_data:
             convergence_status = envelope_data['convergence_validated']
