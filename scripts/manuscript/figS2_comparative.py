@@ -47,11 +47,11 @@ COUNTRY_CONFIGS = [
     {'key': 'France', 'label': 'France', 'spam_name': 'France',
      'color': '#8c564b', 'linewidth': 2.0},
     {'key': 'Germany', 'label': 'Germany', 'spam_name': 'Germany',
-     'color': '#bcbd22', 'linewidth': 2.0},
+     'color': '#7d6812', 'linewidth': 2.0},
     {'key': 'Brazil', 'label': 'Brazil', 'spam_name': 'Brazil',
      'color': '#2ca02c', 'linewidth': 2.0},
     {'key': 'Australia', 'label': 'Australia', 'spam_name': 'Australia',
-     'color': '#e377c2', 'linewidth': 2.0},
+     'color': '#a13989', 'linewidth': 2.0},
     {'key': 'USA', 'label': 'USA', 'spam_name': 'United States of America',
      'color': '#1f77b4', 'linewidth': 2.5},
     {'key': 'India', 'label': 'India', 'spam_name': 'India',
@@ -98,7 +98,9 @@ def generate_comparative_figure():
     except Exception as e:
         logger.warning(f"Global envelope failed: {e}")
 
-    fig, ax = plt.subplots(figsize=(12, 8))
+    from agrichter.visualization import journal_style
+    journal_style.apply()
+    fig, ax = plt.subplots(figsize=(11, 7))
 
     endpoints = []
     for country in COUNTRY_CONFIGS:
@@ -123,7 +125,7 @@ def generate_comparative_figure():
     # Direct labels at the 100% endpoint (staggered to avoid overlap)
     endpoints.sort(key=lambda e: e['M_end'])
     label_rows = [101.5, 106.5]
-    min_dx = 0.28
+    min_dx = 0.32
     last_x = {0: -np.inf, 1: -np.inf}
     for i, e in enumerate(endpoints):
         row = i % 2
@@ -132,7 +134,7 @@ def generate_comparative_figure():
         ax.annotate(
             e['label'], xy=(e['M_end'], 100), xytext=(x_label, label_rows[row]),
             ha='center', va='bottom',
-            fontsize=10, fontweight='bold' if e['bold'] else 'normal',
+            fontsize=13,
             color=e['color'],
             arrowprops=dict(arrowstyle='-', color=e['color'], lw=0.8,
                             alpha=0.55, shrinkA=0, shrinkB=1),
@@ -142,23 +144,10 @@ def generate_comparative_figure():
     ax.set_ylim(0, 112)
     ax.set_yticks([0, 20, 40, 60, 80, 100])
     ax.axhline(100, color='gray', lw=0.8, ls=':', alpha=0.5)
-    ax.set_xlabel(
-        r'AgRichter Magnitude ($M_D = \log_{10}(A_H / \mathrm{km}^2)$)',
-        fontsize=14, fontweight='bold',
-    )
-    ax.set_ylabel(
-        'Worst-case production loss (% of national total)',
-        fontsize=14, fontweight='bold',
-    )
-    ax.set_title(
-        'National agricultural vulnerability fingerprints (all grains)\n'
-        'Label marks the magnitude where the upper envelope reaches 100% '
-        'of national production',
-        fontsize=13, fontweight='bold',
-    )
-    ax.grid(True, ls='-', alpha=0.12)
+    ax.set_xlabel('Magnitude ($M_D$)')
+    ax.set_ylabel('Maximum production disrupted (% of total)')
     if 'Global' in envelopes:
-        ax.legend(loc='lower right', fontsize=10, framealpha=0.9)
+        ax.legend(loc='lower right', fontsize=13)
 
     plt.tight_layout()
     out = Path('results/figureS2_comparative_envelopes_semilogx.png')

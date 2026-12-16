@@ -7,7 +7,7 @@ P(|shock| > sigma) = 0.32. This supplementary analysis quantifies how sensitive
 the headline return periods are to that modeling choice by comparing four tail
 models fitted to the same detrended USDA production shocks (1960-present):
 
-  1. Conservative exponential (as used in Fig. 4): lambda = sigma / (-ln 0.32)
+  1. Conservative exponential (used for the text estimates): lambda = sigma / (-ln 0.32)
   2. Maximum-likelihood exponential fitted to observed annual losses
   3. Generalized Pareto (peaks-over-threshold, threshold = 0) MLE fit
   4. Gaussian (one-sided) tail, the "standard" assumption
@@ -93,11 +93,11 @@ def fit_models(shocks):
 
     # 1. Conservative exponential (Figure 4 calibration)
     lam_c = sigma / (-np.log(0.32))
-    models['Conservative Exp. (Fig. 4)'] = lambda x, lam=lam_c: np.exp(-x / lam)
+    models['Conservative exponential'] = lambda x, lam=lam_c: np.exp(-x / lam)
 
     # 2. MLE exponential on losses (exceedance = p_loss * survival)
     lam_mle = np.mean(losses)
-    models['MLE Exponential'] = (
+    models['MLE exponential'] = (
         lambda x, lam=lam_mle, p=p_loss: p * np.exp(-x / lam)
     )
 
@@ -161,16 +161,18 @@ def main():
                 boot_rp[name][tname].append(1.0 / max(p, 1e-12))
 
     # --- Plot ---
+    from agrichter.visualization import journal_style
+    journal_style.apply()
     fig, axes = plt.subplots(1, 2, figsize=(15, 6.5))
     colors = {
-        'Conservative Exp. (Fig. 4)': 'firebrick',
-        'MLE Exponential': 'darkorange',
+        'Conservative exponential': 'firebrick',
+        'MLE exponential': 'darkorange',
         'GPD (POT)': 'steelblue',
         'Gaussian': 'black',
     }
     styles = {
-        'Conservative Exp. (Fig. 4)': '-',
-        'MLE Exponential': '--',
+        'Conservative exponential': '-',
+        'MLE exponential': '--',
         'GPD (POT)': '-.',
         'Gaussian': ':',
     }
@@ -189,15 +191,15 @@ def main():
     for tname, tval in thresholds.items():
         ax.axvline(tval * 100, color='gray', ls='--', lw=1.5, alpha=0.7)
         ax.text(tval * 100 + 0.2, 2e-4, tname, rotation=90, va='bottom',
-                fontsize=10, color='gray')
+                fontsize=12, color='gray')
 
     ax.set_xlim(0, 35)
     ax.set_ylim(1e-4, 1.2)
-    ax.set_xlabel('Annual Production Loss (% of trend)', fontsize=13, fontweight='bold')
-    ax.set_ylabel('Annual Exceedance Probability', fontsize=13, fontweight='bold')
-    ax.set_title('A) Tail Models vs Historical Record', fontsize=14, fontweight='bold')
-    ax.legend(loc='upper right', fontsize=10)
-    ax.grid(True, which='both', alpha=0.2)
+    ax.set_xlabel('Annual production shortfall (% of trend)')
+    ax.set_ylabel('Annual exceedance probability')
+    ax.text(-.1, 1.04, 'A', transform=ax.transAxes, weight='bold', fontsize=18)
+    ax.legend(loc='upper right', fontsize=12)
+    ax.grid(True, which='both', alpha=0.1)
 
     # Panel B: return periods at policy thresholds with bootstrap CIs
     ax = axes[1]
@@ -223,25 +225,12 @@ def main():
     ax.set_yscale('log')
     ax.set_xticks(xpos)
     ax.set_xticklabels(list(thresholds.keys()), fontsize=12)
-    ax.set_ylabel('Return Period (years)', fontsize=13, fontweight='bold')
-    ax.set_title('B) Implied Return Periods (95% bootstrap CI)',
-                 fontsize=14, fontweight='bold')
+    ax.set_ylabel('Return period (years)')
+    ax.text(-.1, 1.04, 'B', transform=ax.transAxes, weight='bold', fontsize=18)
     ax.axhline(100, color='gray', ls=':', lw=1, alpha=0.6)
     ax.axhline(1000, color='gray', ls=':', lw=1, alpha=0.6)
-    ax.legend(loc='upper left', fontsize=10)
-    ax.grid(True, which='both', axis='y', alpha=0.2)
 
-    # Fit summary box
-    summary = (
-        f"$\\sigma$ = {params['sigma']*100:.2f}%   "
-        f"$\\lambda_{{cons}}$ = {params['lam_c']*100:.2f}%   "
-        f"$\\lambda_{{MLE}}$ = {params['lam_mle']*100:.2f}%\n"
-        f"GPD: $\\xi$ = {params['gpd_shape']:.2f}, "
-        f"$\\beta$ = {params['gpd_scale']*100:.2f}%   "
-        f"KS p-values: exp {ks_exp.pvalue:.2f}, GPD {ks_gpd.pvalue:.2f}"
-    )
-    fig.text(0.5, -0.02, summary, ha='center', fontsize=10,
-             bbox=dict(facecolor='white', edgecolor='gray', boxstyle='round,pad=0.4'))
+    ax.grid(True, which='both', axis='y', alpha=0.1)
 
     plt.tight_layout()
     out = Path('results/figureS4_tail_sensitivity.png')

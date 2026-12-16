@@ -27,84 +27,57 @@ os.chdir(REPO_ROOT_DIR)
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
 logger = logging.getLogger('figureS1')
 
-# Set journal-quality fonts (Nature style - Larger)
-mpl.rcParams.update({
-    'font.size': 20,
-    'axes.titlesize': 24,
-    'axes.labelsize': 22,
-    'xtick.labelsize': 18,
-    'ytick.labelsize': 18,
-    'legend.fontsize': 18,
-    'font.weight': 'normal',
-    'axes.linewidth': 1.5,
-})
-
+import numpy as np
+import pandas as pd
+import cartopy.crs as ccrs
+import cartopy.feature as cfeature
 from agrichter.core.config import Config
 from agrichter.data.grid_manager import GridDataManager
-from agrichter.visualization.global_map_generator import GlobalMapGenerator
+from agrichter.visualization import journal_style
 
 
 def main():
-    """Generate Figure S1: Global Maps."""
-    logger.info("=" * 60)
-    logger.info("FIGURE S1: Global Production and Harvest Area Maps")
-    logger.info("=" * 60)
-    
-    try:
-        # Ensure results directory exists
-        results_dir = Path('results')
-        results_dir.mkdir(exist_ok=True)
-        
-        # Load data for all crops
-        crops = ['wheat', 'maize', 'rice', 'allgrain']
-        crop_data = {}
-        
-        for crop in crops:
-            logger.info(f"Loading {crop} data...")
-            config = Config(crop_type=crop, root_dir='.')
-            
-            grid_manager = GridDataManager(config)
-            prod_df, harv_df = grid_manager.load_spam_data()
-            
-            crop_data[crop] = {
-                'production': prod_df,
-                'harvest': harv_df
-            }
-            logger.info(f"  ✅ {crop}: {len(prod_df):,} cells loaded")
-        
-        # Generate maps
-        logger.info("Generating 8-panel global maps...")
-        config = Config(crop_type='allgrain', root_dir='.')
-        map_generator = GlobalMapGenerator(config)
-        if map_generator.projection is None:
-            logger.error("Cartopy is not available. Cannot generate global maps.")
-            return 1
-
-        result = map_generator.generate_publication_maps(crop_data, output_path=None)
-        fig = result.figure
-        fig.suptitle('Figure S1: Global Agricultural Production and Harvest Area Maps',
-                     fontsize=20, fontweight='bold', y=0.97)
-
-        output_path = results_dir / 'figureS1_global_maps.png'
-        fig.savefig(output_path, dpi=300, bbox_inches='tight', facecolor='white')
-        
-        # SKIP SVG for S1 - File is too large (~600MB) for GitHub and most viewers.
-        # Only save SVG if explicitly needed for high-quality editing.
-        # fig.savefig(results_dir / 'figureS1_global_maps.svg', format='svg', bbox_inches='tight', facecolor='white')
-        
-        plt.close(fig)
-        
-        logger.info("")
-        logger.info("🎉 SUCCESS!")
-        logger.info(f"✅ Figure S1 saved: {output_path}")
-        return 0
-        
-    except Exception as e:
-        logger.error(f"❌ Error: {e}")
-        import traceback
-        traceback.print_exc()
-        return 1
+    journal_style.apply()
+    fig, axes = plt.subplots(4, 2, figsize=(14, 15), subplot_kw=dict(projection=ccrs.Robinson()))
+    fig.subplots_adjust(left=.015, right=.985, top=.96, bottom=.085, hspace=.09, wspace=.035)
+    totals = []
+    maps = []
+    crops = [('allgrain', 'All grains'), ('wheat', 'Wheat'), ('maize', 'Maize'), ('rice', 'Rice')]
+    for row, (key, label) in enumerate(crops):
+        config = Config(crop_type=key, root_dir='.')
+        gm = GridDataManager(config)
+        prod, area = gm.load_spam_data()
+        columns = gm._get_crop_column_names(config.get_crop_indices())
+        record = dict(crop=key, cells=len(prod), columns=' '.join(columns))
+        for col, (frame, unit, palette) in enumerate([(prod, 'tonnes', 'Blues'), (area, 'ha', 'YlOrBr')]):
+            values = frame[columns].sum(axis=1).to_numpy(dtype=float)
+            record[unit] = values.sum()
+            ax = axes[row, col]
+            ax.set_global()
+            ax.add_feature(cfeature.LAND.with_scale('110m'), facecolor='#eeeeeb', zorder=0)
+            ax.add_feature(cfeature.COASTLINE.with_scale('110m'), linewidth=.35, edgecolor='#666666', zorder=3)
+            ax.spines['geo'].set_visible(False)
+            # Paint larger values last. Keep every eligible cell, including the tails.
+            order = np.argsort(values)
+            points = ax.scatter(frame.x.to_numpy()[order], frame.y.to_numpy()[order],
+                                c=values[order], transform=ccrs.PlateCarree(), s=.45, lw=0,
+                                norm=mpl.colors.LogNorm(1, 100000, clip=True), cmap=palette,
+                                rasterized=True)
+            if row == 0:
+                maps.append(points)
+            if col == 0:
+                ax.text(.01, .97, label, transform=ax.transAxes, weight='bold', va='top')
+        totals.append(record)
+    for col, title in enumerate(['Production (tonnes per cell)', 'Harvested area (ha per cell)']):
+        bar = fig.colorbar(maps[col], cax=fig.add_axes([.08+.49*col, .055, .35, .012]),
+                           orientation='horizontal', extend='both')
+        bar.set_label(title)
+        bar.minorticks_off()
+    out = Path('results/figureS1_global_maps.png')
+    fig.savefig(out, dpi=300, bbox_inches='tight', facecolor='white')
+    pd.DataFrame(totals).to_csv(out.with_name('figureS1_totals.csv'), index=False)
+    plt.close(fig)
 
 
-if __name__ == "__main__":
-    sys.exit(main())
+if __name__ == '__main__':
+    main()

@@ -1,0 +1,183 @@
+event,crop,level,place,production_rows_present,area_rows_present,raw_tonnes,raw_ha
+Drought18761878,allgrain,country,Singapore,False,False,0.0,0.0
+GreatFamine,allgrain,country,Isle of Man,False,False,0.0,0.0
+GreatFamine,allgrain,country,Iceland,False,True,0.0,2061.9
+Laki1783,allgrain,subdivision,Delhi,False,False,0.0,0.0
+Laki1783,allgrain,country,Iceland,False,True,0.0,2061.9
+MillenniumDrought,allgrain,subdivision,Australian Capital Territory,False,False,0.0,0.0
+NoSummer,allgrain,country,Andorra,False,False,0.0,0.0
+NoSummer,allgrain,country,Isle of Man,False,False,0.0,0.0
+NoSummer,allgrain,country,Liechtenstein,False,False,0.0,0.0
+NoSummer,allgrain,country,Monaco,False,False,0.0,0.0
+NoSummer,allgrain,country,San Marino,False,False,0.0,0.0
+NoSummer,allgrain,subdivision,Connecticut,False,False,0.0,0.0
+NoSummer,allgrain,subdivision,Massachusetts,True,True,0.0,0.0
+NoSummer,allgrain,subdivision,New Hampshire,False,False,0.0,0.0
+NoSummer,allgrain,subdivision,Rhode Island,False,False,0.0,0.0
+NoSummer,allgrain,subdivision,Vermont,False,False,0.0,0.0
+NoSummer,allgrain,country,Iceland,False,True,0.0,2061.9
+NoSummer,allgrain,country,Malta,True,True,0.0,0.0
+PotatoFamine,allgrain,country,Liechtenstein,False,False,0.0,0.0
+Drought18761878,maize,country,Singapore,False,False,0.0,0.0
+Drought18761878,maize,country,Brunei Darussalam,True,True,0.0,0.0
+GreatFamine,maize,country,Isle of Man,False,False,0.0,0.0
+GreatFamine,maize,country,Ireland,True,True,0.0,0.0
+GreatFamine,maize,country,Finland,True,True,0.0,0.0
+GreatFamine,maize,country,Iceland,False,True,0.0,0.0
+GreatFamine,maize,country,Norway,True,True,0.0,0.0
+GreatFamine,maize,country,United Kingdom of Great Britain and Northern Ireland,True,True,0.0,0.0
+Laki1783,maize,subdivision,Delhi,False,False,0.0,0.0
+Laki1783,maize,country,Iceland,False,True,0.0,0.0
+Liberia,maize,country,Liberia,True,True,0.0,0.0
+MillenniumDrought,maize,subdivision,Australian Capital Territory,False,False,0.0,0.0
+NoSummer,maize,country,Andorra,False,False,0.0,0.0
+NoSummer,maize,country,Isle of Man,False,False,0.0,0.0
+NoSummer,maize,country,Liechtenstein,False,False,0.0,0.0
+NoSummer,maize,country,Monaco,False,False,0.0,0.0
+NoSummer,maize,country,San Marino,False,False,0.0,0.0
+NoSummer,maize,subdivision,Connecticut,False,False,0.0,0.0
+NoSummer,maize,subdivision,Maine,True,True,0.0,0.0
+NoSummer,maize,subdivision,Massachusetts,True,True,0.0,0.0
+NoSummer,maize,subdivision,New Hampshire,False,False,0.0,0.0
+NoSummer,maize,subdivision,Newfoundland and Labrador,True,True,0.0,0.0
+NoSummer,maize,subdivision,Rhode Island,False,False,0.0,0.0
+NoSummer,maize,subdivision,Vermont,False,False,0.0,0.0
+NoSummer,maize,country,Ireland,True,True,0.0,0.0
+NoSummer,maize,country,Estonia,True,True,0.0,0.0
+NoSummer,maize,country,Finland,True,True,0.0,0.0
+NoSummer,maize,country,Iceland,False,True,0.0,0.0
+NoSummer,maize,country,Latvia,True,True,0.0,0.0
+NoSummer,maize,country,Malta,True,True,0.0,0.0
+NoSummer,maize,country,Norway,True,True,0.0,0.0
+NoSummer,maize,country,United Kingdom of Great Britain and Northern Ireland,True,True,0.0,0.0
+PotatoFamine,maize,country,Liechtenstein,False,False,0.0,0.0
+PotatoFamine,maize,country,Ireland,True,True,0.0,0.0
+PotatoFamine,maize,country,Norway,True,True,0.0,0.0
+PotatoFamine,maize,country,United Kingdom of Great Britain and Northern Ireland,True,True,0.0,0.0
+Solomon,maize,country,Solomon Islands,True,True,0.0,0.0
+Drought18761878,rice,country,Singapore,False,False,0.0,0.0
+DustBowl,rice,subdivision,Colorado,True,True,0.0,0.0
+DustBowl,rice,subdivision,Nebraska,True,True,0.0,0.0
+DustBowl,rice,subdivision,New Mexico,True,True,0.0,0.0
+DustBowl,rice,subdivision,North Dakota,True,True,0.0,0.0
+DustBowl,rice,subdivision,Oklahoma,True,True,0.0,0.0
+DustBowl,rice,subdivision,South Dakota,True,True,0.0,0.0
+ENSO2015_2016,rice,subdivision,Afar,True,True,0.0,0.0
+ENSO2015_2016,rice,subdivision,Dire Dawa,True,True,0.0,1.3
+ENSO2015_2016,rice,subdivision,Hareri,True,True,0.0,0.0
+ENSO2015_2016,rice,subdivision,Somali,True,True,0.0,0.0
+GreatFamine,rice,country,Isle of Man,False,False,0.0,0.0
+GreatFamine,rice,country,Belgium,True,True,0.0,0.0
+GreatFamine,rice,country,Denmark,True,True,0.0,0.0
+GreatFamine,rice,country,Ireland,True,True,0.0,0.0
+GreatFamine,rice,country,Czechia,True,True,0.0,0.0
+GreatFamine,rice,country,Finland,True,True,0.0,0.0
+GreatFamine,rice,country,Germany,True,True,0.0,0.0
+GreatFamine,rice,country,Iceland,False,True,0.0,0.0
+GreatFamine,rice,country,Luxembourg,True,True,0.0,0.0
+GreatFamine,rice,country,Netherlands,True,True,0.0,0.0
+GreatFamine,rice,country,Norway,True,True,0.0,0.0
+GreatFamine,rice,country,Poland,True,True,0.0,0.0
+GreatFamine,rice,country,Sweden,True,True,0.0,0.0
+GreatFamine,rice,country,United Kingdom of Great Britain and Northern Ireland,True,True,0.0,0.0
+Laki1783,rice,subdivision,Delhi,False,False,0.0,0.0
+Laki1783,rice,country,Iceland,False,True,0.0,0.0
+MillenniumDrought,rice,subdivision,Australian Capital Territory,False,False,0.0,0.0
+MillenniumDrought,rice,subdivision,South Australia,True,True,0.0,0.0
+MillenniumDrought,rice,subdivision,Tasmania,True,True,0.0,0.0
+MillenniumDrought,rice,subdivision,Western Australia,True,True,0.0,0.0
+NoSummer,rice,country,Andorra,False,False,0.0,0.0
+NoSummer,rice,country,Isle of Man,False,False,0.0,0.0
+NoSummer,rice,country,Liechtenstein,False,False,0.0,0.0
+NoSummer,rice,country,Monaco,False,False,0.0,0.0
+NoSummer,rice,country,San Marino,False,False,0.0,0.0
+NoSummer,rice,subdivision,Connecticut,False,False,0.0,0.0
+NoSummer,rice,subdivision,Maine,True,True,0.0,0.0
+NoSummer,rice,subdivision,Massachusetts,True,True,0.0,0.0
+NoSummer,rice,subdivision,New Hampshire,False,False,0.0,0.0
+NoSummer,rice,subdivision,New Jersey,True,True,0.0,0.0
+NoSummer,rice,subdivision,New York,True,True,0.0,0.0
+NoSummer,rice,subdivision,Pennsylvania,True,True,0.0,0.0
+NoSummer,rice,subdivision,Rhode Island,False,False,0.0,0.0
+NoSummer,rice,subdivision,Vermont,False,False,0.0,0.0
+NoSummer,rice,country,Austria,True,True,0.0,0.0
+NoSummer,rice,country,Belgium,True,True,0.0,0.0
+NoSummer,rice,country,Bosnia and Herzegovina,True,True,0.0,0.0
+NoSummer,rice,country,Ireland,True,True,0.0,0.0
+NoSummer,rice,country,Estonia,True,True,0.0,0.0
+NoSummer,rice,country,Czechia,True,True,0.0,0.0
+NoSummer,rice,country,Finland,True,True,0.0,0.0
+NoSummer,rice,country,Germany,True,True,0.0,0.0
+NoSummer,rice,country,Croatia,True,True,0.0,0.0
+NoSummer,rice,country,Iceland,False,True,0.0,0.0
+NoSummer,rice,country,Latvia,True,True,0.0,0.0
+NoSummer,rice,country,Slovakia,True,True,0.0,0.0
+NoSummer,rice,country,Luxembourg,True,True,0.0,0.0
+NoSummer,rice,country,Malta,True,True,0.0,0.0
+NoSummer,rice,country,Montenegro,True,True,0.0,0.0
+NoSummer,rice,country,Netherlands,True,True,0.0,0.0
+NoSummer,rice,country,Norway,True,True,0.0,0.0
+NoSummer,rice,country,Poland,True,True,0.0,0.0
+NoSummer,rice,country,Serbia,True,True,0.0,0.0
+NoSummer,rice,country,Slovenia,True,True,0.0,0.0
+NoSummer,rice,country,Sweden,True,True,0.0,0.0
+NoSummer,rice,country,Switzerland,True,True,0.0,0.0
+NoSummer,rice,country,United Kingdom of Great Britain and Northern Ireland,True,True,0.0,0.0
+PotatoFamine,rice,country,Liechtenstein,False,False,0.0,0.0
+PotatoFamine,rice,country,Austria,True,True,0.0,0.0
+PotatoFamine,rice,country,Belgium,True,True,0.0,0.0
+PotatoFamine,rice,country,Denmark,True,True,0.0,0.0
+PotatoFamine,rice,country,Ireland,True,True,0.0,0.0
+PotatoFamine,rice,country,Germany,True,True,0.0,0.0
+PotatoFamine,rice,country,Luxembourg,True,True,0.0,0.0
+PotatoFamine,rice,country,Netherlands,True,True,0.0,0.0
+PotatoFamine,rice,country,Norway,True,True,0.0,0.0
+PotatoFamine,rice,country,Sweden,True,True,0.0,0.0
+PotatoFamine,rice,country,Switzerland,True,True,0.0,0.0
+PotatoFamine,rice,country,United Kingdom of Great Britain and Northern Ireland,True,True,0.0,0.0
+Syria,rice,country,Syrian Arab Republic,True,True,0.0,0.0
+Vanuatu,rice,country,Vanuatu,True,True,0.0,0.0
+Yemen,rice,country,Yemen,True,True,0.0,0.0
+Drought18761878,wheat,country,Singapore,False,False,0.0,0.0
+Drought18761878,wheat,country,Brunei Darussalam,True,True,0.0,0.0
+Drought18761878,wheat,country,Cambodia,True,True,0.0,0.0
+Drought18761878,wheat,country,Sri Lanka,True,True,0.0,0.0
+Drought18761878,wheat,country,Indonesia,True,True,0.0,0.0
+Drought18761878,wheat,country,Lao Peoples Democratic Republic,True,True,0.0,0.0
+Drought18761878,wheat,country,Malaysia,True,True,0.0,0.0
+Drought18761878,wheat,country,Philippines,True,True,0.0,0.0
+Drought18761878,wheat,country,Viet Nam,True,True,0.0,0.0
+ENSO2015_2016,wheat,country,El Salvador,True,True,0.0,0.0
+ENSO2015_2016,wheat,country,Haiti,True,True,0.0,0.0
+ENSO2015_2016,wheat,country,Indonesia,True,True,0.0,0.0
+ENSO2015_2016,wheat,country,Nicaragua,True,True,0.0,0.0
+ENSO2015_2016,wheat,country,Viet Nam,True,True,0.0,0.0
+EastTimor,wheat,country,Timor-Leste,True,True,0.0,0.0
+GreatFamine,wheat,country,Isle of Man,False,False,0.0,0.0
+GreatFamine,wheat,country,Iceland,False,True,0.0,0.0
+Haiti,wheat,country,Haiti,True,True,0.0,0.0
+Laki1783,wheat,subdivision,Delhi,False,False,0.0,0.0
+Laki1783,wheat,country,Iceland,False,True,0.0,0.0
+Laos,wheat,country,Lao Peoples Democratic Republic,True,True,0.0,0.0
+Liberia,wheat,country,Liberia,True,True,0.0,0.0
+MillenniumDrought,wheat,subdivision,Australian Capital Territory,False,False,0.0,0.0
+NoSummer,wheat,country,Andorra,False,False,0.0,0.0
+NoSummer,wheat,country,Isle of Man,False,False,0.0,0.0
+NoSummer,wheat,country,Liechtenstein,False,False,0.0,0.0
+NoSummer,wheat,country,Monaco,False,False,0.0,0.0
+NoSummer,wheat,country,San Marino,False,False,0.0,0.0
+NoSummer,wheat,subdivision,Connecticut,False,False,0.0,0.0
+NoSummer,wheat,subdivision,Massachusetts,True,True,0.0,0.0
+NoSummer,wheat,subdivision,New Hampshire,False,False,0.0,0.0
+NoSummer,wheat,subdivision,Newfoundland and Labrador,True,True,0.0,0.0
+NoSummer,wheat,subdivision,Rhode Island,False,False,0.0,0.0
+NoSummer,wheat,subdivision,Vermont,False,False,0.0,0.0
+NoSummer,wheat,country,Iceland,False,True,0.0,0.0
+NoSummer,wheat,country,Malta,True,True,0.0,0.0
+PotatoFamine,wheat,country,Liechtenstein,False,False,0.0,0.0
+SahelDrought2010,wheat,country,South Sudan,True,True,0.0,0.0
+SahelDrought2010,wheat,country,Senegal,True,True,0.0,0.0
+SahelDrought2010,wheat,country,Burkina Faso,True,True,0.0,0.0
+SierraLeone,wheat,country,Sierra Leone,True,True,0.0,0.0
+Solomon,wheat,country,Solomon Islands,True,True,0.0,0.0
+Vanuatu,wheat,country,Vanuatu,True,True,0.0,0.0
