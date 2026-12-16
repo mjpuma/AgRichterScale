@@ -4,21 +4,26 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AgRichter Scale explorer</title>
-<meta name="description" content="Explore the AgRichter scale: the magnitude of a crop-production disruption, the envelope of production it can remove, and how that compares with global grain buffers.">
+<meta name="description" content="Explore the AgRichter scale: the magnitude of a crop-production disruption, the envelope of production it can remove, where that land is, and how it compares with global grain buffers.">
+<link rel="icon" href="img/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="top">
-  <div class="wrap">
-    <h1>AgRichter Scale explorer</h1>
-    <p class="lede">How large is a crop-production disruption, and could it exhaust the world's grain buffers?
-      Enter a disrupted harvested area, or pick a historical event, to see its magnitude <i>M</i><sub>D</sub>,
-      the range of production it could remove, and which buffers that range exceeds.</p>
+  <div class="wrap head">
+    <img class="logo" src="img/logo.svg" alt="AgRichter Scale logo">
+    <div>
+      <h1>AgRichter Scale explorer</h1>
+      <p class="lede">How large is a crop-production disruption, and could it exhaust the world's grain buffers?
+        Enter a disrupted harvested area or pick a historical event to see its magnitude <i>M</i><sub>D</sub>,
+        the range of production it could remove, where that land is, and which buffers it exceeds.</p>
+    </div>
   </div>
+  <div class="dial" aria-hidden="true"></div>
 </header>
 
 <main class="wrap">
-  <section class="controls" aria-label="Inputs">
+  <section class="card controls" aria-label="Inputs">
     <div class="field">
       <label for="crop">Crop</label>
       <select id="crop"></select>
@@ -28,67 +33,94 @@
       <input id="area" type="text" inputmode="decimal" autocomplete="off">
     </div>
     <div class="field">
-      <label for="mag">Magnitude <i>M</i><sub>D</sub> = log<sub>10</sub>(area)</label>
+      <label for="mag">Magnitude <i>M</i><sub>D</sub></label>
       <input id="mag" type="number" step="0.01" min="0" max="7.5">
     </div>
-    <div class="field wide">
-      <label for="magSlider" class="sr">Magnitude slider</label>
-      <input id="magSlider" type="range" min="1" max="7" step="0.01">
-    </div>
     <div class="field">
-      <label for="frac">Share of production lost inside the area: <output id="fracOut">100%</output></label>
-      <input id="frac" type="range" min="5" max="100" step="5" value="100">
-    </div>
-    <div class="field">
-      <label for="event">Or pick a historical event footprint</label>
+      <label for="event">Historical event footprint</label>
       <select id="event"><option value="">None</option></select>
+    </div>
+    <div class="field wide slider-row">
+      <label for="magSlider">Magnitude</label>
+      <div class="slider-wrap">
+        <input id="magSlider" type="range" min="1" max="7" step="0.01">
+        <div class="ticks" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span></div>
+      </div>
+    </div>
+    <div class="field wide slider-row">
+      <label for="frac">Loss inside the area <output id="fracOut">100%</output></label>
+      <div class="slider-wrap"><input id="frac" type="range" min="5" max="100" step="5" value="100"></div>
     </div>
   </section>
 
-  <section class="result" aria-live="polite">
-    <div id="summary" class="summary"></div>
-    <table id="buffers" class="buffers">
-      <thead><tr><th>Buffer</th><th>Size</th><th>Most-productive land<br><span class="th-sub">(upper bound)</span></th><th>Least-productive land<br><span class="th-sub">(lower bound)</span></th></tr></thead>
-      <tbody></tbody>
-    </table>
+  <section class="kpis" aria-live="polite">
+    <div class="kpi accent"><div class="k-label">Magnitude</div><div class="k-val" id="kM"></div><div class="k-sub" id="kMsub"></div></div>
+    <div class="kpi"><div class="k-label">Disrupted harvested area</div><div class="k-val" id="kA"></div><div class="k-sub" id="kAsub"></div></div>
+    <div class="kpi"><div class="k-label">Production removed</div><div class="k-val" id="kP"></div><div class="k-sub" id="kPsub"></div></div>
+    <div class="kpi"><div class="k-label" id="kSlabel">Share of world production</div><div class="k-val" id="kS"></div><div class="k-sub" id="kSsub"></div></div>
+  </section>
+
+  <section class="card">
+    <h2>Against the buffers</h2>
+    <p class="hint">Each bar spans the disruption from the least to the most productive land, as a multiple of the
+      buffer. Past the line at 1×, the buffer is exhausted.</p>
+    <div id="meters" class="meters"></div>
     <p id="eventNote" class="event-note"></p>
   </section>
 
+  <section class="card">
+    <div class="card-head">
+      <h2>Where the land is</h2>
+      <div class="seg" role="group" aria-label="Map layer" id="mapModes">
+        <button data-mode="upper">Most productive land</button>
+        <button data-mode="lower">Least productive land</button>
+        <button data-mode="event">Event footprint</button>
+        <button data-mode="prod">Production only</button>
+      </div>
+    </div>
+    <div class="mapbox"><canvas id="map" width="1440" height="600" aria-label="World map"></canvas>
+      <div class="map-legend" id="mapLegend"></div></div>
+    <p class="caption" id="mapCaption"></p>
+  </section>
+
   <section class="charts">
-    <figure class="chart main-chart">
+    <figure class="card chart">
+      <h2>The envelope</h2>
       <div id="envChart" class="svgbox"></div>
-      <figcaption id="envCaption"></figcaption>
+      <figcaption id="envCaption" class="caption"></figcaption>
     </figure>
-    <figure class="chart obs-chart" id="obsFigure">
+    <figure class="card chart" id="obsFigure">
+      <h2>The observed record</h2>
       <div id="obsChart" class="svgbox"></div>
-      <figcaption>Observed record. Each year's shortfall of world grain production below its 1960–2025 linear
-        trend (USDA PSD), as a share of trend production. Lines are the same buffers as in the table.</figcaption>
+      <figcaption class="caption">Each year's shortfall of world grain production below its 1960–2025 linear
+        trend (USDA PSD), as a share of trend production. The shaded band is the disruption chosen above.</figcaption>
     </figure>
   </section>
   <div id="tooltip" class="tooltip" role="tooltip" hidden></div>
 
-  <section class="about">
+  <section class="card about">
     <h2>What the numbers mean</h2>
-    <p><b>Magnitude.</b> <i>M</i><sub>D</sub> is the base-10 logarithm of the harvested area disrupted, in km².
-      Each step of one is a tenfold larger area: <i>M</i><sub>D</sub> 5 is 100,000 km², <i>M</i><sub>D</sub> 6 is 1,000,000 km².</p>
-    <p><b>Envelope.</b> For a given area, the production removed depends on where the area is. The upper bound
-      takes the world's most productive grid cells first, the lower bound the least productive first (SPAM 2020,
-      about 10 km cells). Every disruption of that area falls between the two bounds. The loss slider scales both
-      bounds, for a disruption that removes only part of the production inside its area.</p>
-    <p><b>Buffers.</b> The 1-month and 3-month supply lines are one-twelfth and one-quarter of mean 2019–2021 world
-      consumption of the crop; total stocks are mean 2019–2021 world ending stocks (USDA PSD). A disruption above a
-      line removes more production than that buffer holds.</p>
-    <p><b>Historical events.</b> Each event is plotted at its footprint: the 2020 harvested area and production of
-      the places it affected, counted as fully lost. These are exposure, not observed historical losses, which
-      for most events are not known with comparable precision. Footprints for Laki 1783 and El Niño 2015 were
-      re-traced from documentary evidence in 2026.</p>
-    <p><b>Source.</b> Puma, M. J., et al. AgRichter scale (manuscript in preparation). Code and data:
-      <a href="https://github.com/mjpuma/AgRichterScale">github.com/mjpuma/AgRichterScale</a>. The numbers on this
-      page are exported by <code>scripts/web/export_web_data.py</code> with the same functions as the manuscript
-      figures. <span id="generated"></span></p>
+    <div class="cols">
+      <p><b>Magnitude.</b> <i>M</i><sub>D</sub> is the base-10 logarithm of the harvested area disrupted, in km².
+        Each step of one is a tenfold larger area: <i>M</i><sub>D</sub> 5 is 100,000 km², <i>M</i><sub>D</sub> 6 is 1,000,000 km².</p>
+      <p><b>Envelope.</b> For a given area, the production removed depends on where the area is. The upper bound
+        takes the world's most productive land first, the lower bound the least productive first (SPAM 2020, about
+        10 km cells). Every disruption of that area falls between the two. The loss slider scales both bounds, for
+        a disruption that removes only part of the production inside its area.</p>
+      <p><b>Buffers.</b> The 1-month and 3-month supplies are one-twelfth and one-quarter of mean 2019–2021 world
+        consumption of the crop; total stocks are mean 2019–2021 world ending stocks (USDA PSD).</p>
+      <p><b>Historical events.</b> Each event is shown at its footprint: the 2020 harvested area and production of
+        the places it affected, counted as fully lost. These are exposure, not observed historical losses, which
+        for most events are not known with comparable precision. The footprints of Laki 1783 and El Niño 2015 were
+        re-traced from documentary evidence in 2026.</p>
+    </div>
+    <p class="source"><b>Source.</b> Puma et al., AgRichter scale (manuscript in preparation). Code and data:
+      <a href="https://github.com/mjpuma/AgRichterScale">github.com/mjpuma/AgRichterScale</a>. Every number on this
+      page is exported by <code>scripts/web/</code> with the same functions as the manuscript figures.
+      Map outlines: Natural Earth. <span id="generated"></span></p>
   </section>
 </main>
-<footer class="wrap foot">AgRichter Scale explorer · data: SPAM 2020 V2r0 (IFPRI), USDA FAS PSD</footer>
+<footer class="wrap foot">AgRichter Scale explorer · data: SPAM 2020 V2r0 (IFPRI), USDA FAS PSD, Natural Earth</footer>
 <script src="app.js"></script>
 </body>
 </html>
