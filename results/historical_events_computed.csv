@@ -1,93 +1,93 @@
 event_name,display_name,crop_type,magnitude_MD,harvest_area_km2,production_loss_kcal,event_type,year_start,year_end,region
-GreatFamine,Great Famine 1315,allgrain,5.502865658411438,318321.2696875,667518434017280.0,Climate-induced famine,1315,1317,Europe
-Laki1783,Laki 1783,allgrain,5.829608866892275,675474.3575,1026846577655808.0,Volcanic famine,1783,1784,Iceland/Europe
-NoSummer,No Summer 1816,allgrain,5.704097962203893,505938.77187500003,1033094081656832.0,Volcanic famine,1816,1816,Global
-PotatoFamine,Irish Famine 1845,allgrain,5.412549835328534,258553.15125,596420242964480.0,Disease-induced famine,1845,1852,Ireland
-Drought18761878,Great Drought 1876,allgrain,6.5126641717393685,3255848.376230469,4367515547746816.0,Climate-induced famine,1876,1878,Asia/Africa
-SovietFamine1921,Soviet 1921,allgrain,5.642341436210829,438875.60000000003,409445574115328.0,Compound crisis,1921,1922,Soviet Union
-ChineseFamine1960,China 1959,allgrain,5.993573278382821,985310.88,1957978013958144.0,Policy-induced famine,1959,1961,China
-DustBowl,Dust Bowl 1930,allgrain,5.342967260375038,220276.04,476174568390656.0,Climate-induced crisis,1930,1936,USA Great Plains
-SahelDrought2010,Sahel 2010,allgrain,5.752634719874841,565763.231875,216997869125632.0,Climate-induced crisis,2010,2011,Sahel region
-MillenniumDrought,Australia 2000,allgrain,5.244621054691505,175639.04,119668173963264.0,Climate-induced crisis,2000,2009,Australia
-NorthKorea1990s,N. Korea 1990,allgrain,4.120232983168485,13189.64125,15281698111488.0,Compound crisis,1994,1998,North Korea
-ENSO2015_2016,El Niño 2015,allgrain,5.616101350685869,413143.90554687503,520913164664832.0,Climate-induced crisis,2015,2016,Global tropics
-Solomon,Solomon 2015,allgrain,1.1603184379840017,14.465,6705315840.0,Climate-induced crisis,2015,2016,Solomon Islands
-Vanuatu,Vanuatu 2015,allgrain,1.171843426717651,14.854000244140625,3345955328.0,Natural disaster,2015,2015,Vanuatu
-EastTimor,E. Timor 2015,allgrain,2.7898520339050203,616.3849609375001,371493961728.0,Climate-induced crisis,2015,2016,East Timor
-Haiti,Haiti 2010,allgrain,3.4530265938337563,2838.0928125,1166894563328.0,Natural disaster,2010,2016,Haiti
-SierraLeone,Sierra Leone 1991,allgrain,3.916761399153127,8255.8425,3678186242048.0,Conflict-induced crisis,1991,2002,Sierra Leone
-Liberia,Liberia 1989,allgrain,3.383217154322324,2416.66890625,661101281280.0,Conflict-induced crisis,1989,2003,Liberia
-Yemen,Yemen 2015,allgrain,3.691568307857948,4915.506875,1394923536384.0,Conflict-induced crisis,2015,ongoing,Yemen
-Ethiopia,Ethiopia 1983,allgrain,5.025982836755959,106165.36,103802648657920.0,Climate-induced famine,1983,1985,Ethiopia
-Laos,Laos 2015,allgrain,4.023889129493295,10565.4775,11979819319296.0,Climate-induced crisis,2015,2016,Laos
-Bangladesh,Bangladesh 1974,allgrain,5.09167986315898,123503.67,153359390605312.0,Natural disaster,1974,1974,Bangladesh
-Syria,Syria 2011,allgrain,4.470021671930173,29513.565000000002,16065669103616.0,Compound crisis,2011,ongoing,Syria
-GreatFamine,Great Famine 1315,wheat,5.162624946453584,145420.26993164062,326606263189504.0,Climate-induced famine,1315,1317,Europe
-Laki1783,Laki 1783,wheat,5.506878542570289,321276.19125000003,520821458075648.0,Volcanic famine,1783,1784,Iceland/Europe
-NoSummer,No Summer 1816,wheat,5.334716456153702,216130.69806030273,426457122150912.0,Volcanic famine,1816,1816,Global
-PotatoFamine,Irish Famine 1845,wheat,5.1204419135151324,131959.88047851564,299169593458688.0,Disease-induced famine,1845,1852,Ireland
-Drought18761878,Great Drought 1876,wheat,5.873564436929167,747419.5217297364,949560162131456.0,Climate-induced famine,1876,1878,Asia/Africa
-SovietFamine1921,Soviet 1921,wheat,5.448943834118887,281153.72000000003,257719126720512.0,Compound crisis,1921,1922,Soviet Union
-ChineseFamine1960,China 1959,wheat,5.372160317813007,235591.88,441223735148544.0,Policy-induced famine,1959,1961,China
-DustBowl,Dust Bowl 1930,wheat,4.951082599604585,89347.54000000001,85572970348544.0,Climate-induced crisis,1930,1936,USA Great Plains
-SahelDrought2010,Sahel 2010,wheat,3.5657269509572735,3678.975968322754,2598261418240.0,Climate-induced crisis,2010,2011,Sahel region
-MillenniumDrought,Australia 2000,wheat,5.040188455711661,109695.41,69733349064704.0,Climate-induced crisis,2000,2009,Australia
-NorthKorea1990s,N. Korea 1990,wheat,2.8548602297254857,715.91296875,286781931520.0,Compound crisis,1994,1998,North Korea
-ENSO2015_2016,El Niño 2015,wheat,4.359525789542355,22883.675967941286,23216658374784.0,Climate-induced crisis,2015,2016,Global tropics
+GreatFamine,Great Famine 1315,allgrain,5.502865652442505,318321.2653125,664965189415908.2,Climate-induced famine,1315,1317,Europe
+Laki1783,Laki 1783,allgrain,5.829608826708061,675474.295,1050699473951484.4,Volcanic famine,1783,1784,Iceland/Europe
+NoSummer,No Summer 1816,allgrain,5.704097957375431,505938.76625,1026421935761512.2,Volcanic famine,1816,1816,Global
+PotatoFamine,Irish Famine 1845,allgrain,5.412549831129256,258553.14875,593440429653247.1,Disease-induced famine,1845,1852,Ireland
+Drought18761878,Great Drought 1876,allgrain,6.5126641941654,3255848.544355469,4561397393137463.0,Climate-induced famine,1876,1878,Asia/Africa
+SovietFamine1921,Soviet 1921,allgrain,5.642341357045887,438875.52,410196361333750.0,Compound crisis,1921,1922,Soviet Union
+ChineseFamine1960,China 1959,allgrain,5.993573348905854,985311.04,2017735679637500.0,Policy-induced famine,1959,1961,China
+DustBowl,Dust Bowl 1930,allgrain,5.342967220943196,220276.02000000002,470696358336250.0,Climate-induced crisis,1930,1936,USA Great Plains
+SahelDrought2010,Sahel 2010,allgrain,5.752634716996244,565763.228125,218770089591283.56,Climate-induced crisis,2010,2011,Sahel region
+MillenniumDrought,Australia 2000,allgrain,5.244621104144572,175639.06,119010560546640.62,Climate-induced crisis,2000,2009,Australia
+NorthKorea1990s,N. Korea 1990,allgrain,4.120232983168485,13189.64125,15846639753515.625,Compound crisis,1994,1998,North Korea
+ENSO2015_2016,El Niño 2015,allgrain,5.616101340502425,413143.895859375,551656112829376.9,Climate-induced crisis,2015,2016,Global tropics
+Solomon,Solomon 2015,allgrain,1.1603184379840017,14.465,7677319726.562499,Climate-induced crisis,2015,2016,Solomon Islands
+Vanuatu,Vanuatu 2015,allgrain,1.171843426717651,14.854000244140625,3263452043.4570312,Natural disaster,2015,2015,Vanuatu
+EastTimor,E. Timor 2015,allgrain,2.7898520339050203,616.3849609375001,382141946250.0,Climate-induced crisis,2015,2016,East Timor
+Haiti,Haiti 2010,allgrain,3.4530265938337563,2838.0928125,1212395033320.3125,Natural disaster,2010,2016,Haiti
+SierraLeone,Sierra Leone 1991,allgrain,3.916761399153127,8255.8425,4140859687910.1562,Conflict-induced crisis,1991,2002,Sierra Leone
+Liberia,Liberia 1989,allgrain,3.3832172104810376,2416.6692187500003,756934675000.0,Conflict-induced crisis,1989,2003,Liberia
+Yemen,Yemen 2015,allgrain,3.691568307857948,4915.506875,1405933887734.375,Conflict-induced crisis,2015,ongoing,Yemen
+Ethiopia,Ethiopia 1983,allgrain,5.025982836755959,106165.36,103622733757500.0,Climate-induced famine,1983,1985,Ethiopia
+Laos,Laos 2015,allgrain,4.023889129493295,10565.4775,13194797315000.0,Climate-induced crisis,2015,2016,Laos
+Bangladesh,Bangladesh 1974,allgrain,5.091679757665466,123503.64,172745094762490.44,Natural disaster,1974,1974,Bangladesh
+Syria,Syria 2011,allgrain,4.47002163514247,29513.5625,15820166536021.414,Compound crisis,2011,ongoing,Syria
+GreatFamine,Great Famine 1315,wheat,5.162624946453584,145420.26993164062,333597831382812.5,Climate-induced famine,1315,1317,Europe
+Laki1783,Laki 1783,wheat,5.506878542570289,321276.19125000003,531970540780000.0,Volcanic famine,1783,1784,Iceland/Europe
+NoSummer,No Summer 1816,wheat,5.334716456153702,216130.69806030273,435586170630888.7,Volcanic famine,1816,1816,Global
+PotatoFamine,Irish Famine 1845,wheat,5.1204419135151324,131959.88047851564,305573833592812.5,Disease-induced famine,1845,1852,Ireland
+Drought18761878,Great Drought 1876,wheat,5.873564422402704,747419.4967297363,969887181170100.0,Climate-induced famine,1876,1878,Asia/Africa
+SovietFamine1921,Soviet 1921,wheat,5.448943803225147,281153.7,263236034560000.0,Compound crisis,1921,1922,Soviet Union
+ChineseFamine1960,China 1959,wheat,5.372160280944631,235591.86000000002,450668925440000.0,Policy-induced famine,1959,1961,China
+DustBowl,Dust Bowl 1930,wheat,4.951082599604585,89347.54000000001,87404807360000.0,Climate-induced crisis,1930,1936,USA Great Plains
+SahelDrought2010,Sahel 2010,wheat,3.5657269509572735,3678.975968322754,2653881624579.468,Climate-induced crisis,2010,2011,Sahel region
+MillenniumDrought,Australia 2000,wheat,5.040188416120714,109695.40000000001,71226114560000.0,Climate-induced crisis,2000,2009,Australia
+NorthKorea1990s,N. Korea 1990,wheat,2.8548602297254857,715.91296875,292921000781.25,Compound crisis,1994,1998,North Korea
+ENSO2015_2016,El Niño 2015,wheat,4.359525789542355,22883.675967941286,23713652274279.785,Climate-induced crisis,2015,2016,Global tropics
 Solomon,Solomon 2015,wheat,,0.0,0.0,Climate-induced crisis,2015,2016,Solomon Islands
 Vanuatu,Vanuatu 2015,wheat,,0.0,0.0,Natural disaster,2015,2015,Vanuatu
 EastTimor,E. Timor 2015,wheat,,0.0,0.0,Climate-induced crisis,2015,2016,East Timor
 Haiti,Haiti 2010,wheat,,0.0,0.0,Natural disaster,2010,2016,Haiti
 SierraLeone,Sierra Leone 1991,wheat,,0.0,0.0,Conflict-induced crisis,1991,2002,Sierra Leone
 Liberia,Liberia 1989,wheat,,0.0,0.0,Conflict-induced crisis,1989,2003,Liberia
-Yemen,Yemen 2015,wheat,2.846648163892447,702.50296875,387319070720.0,Conflict-induced crisis,2015,ongoing,Yemen
-Ethiopia,Ethiopia 1983,wheat,4.268606196597065,18561.20625,17445280546816.0,Climate-induced famine,1983,1985,Ethiopia
+Yemen,Yemen 2015,wheat,2.846648163892447,702.50296875,395610292343.75,Conflict-induced crisis,2015,ongoing,Yemen
+Ethiopia,Ethiopia 1983,wheat,4.268606196597065,18561.20625,17818726320000.0,Climate-induced famine,1983,1985,Ethiopia
 Laos,Laos 2015,wheat,,0.0,0.0,Climate-induced crisis,2015,2016,Laos
-Bangladesh,Bangladesh 1974,wheat,3.519189572735571,3305.1378125,3412985380864.0,Natural disaster,1974,1974,Bangladesh
-Syria,Syria 2011,wheat,4.152631706492993,14211.23125,8595049545728.0,Compound crisis,2011,ongoing,Syria
-GreatFamine,Great Famine 1315,maize,4.48261014368451,30381.56516937256,92265308902912.0,Climate-induced famine,1315,1317,Europe
-Laki1783,Laki 1783,maize,5.179613218522055,151221.3875,304510050238464.0,Volcanic famine,1783,1784,Iceland/Europe
-NoSummer,No Summer 1816,maize,4.95482660660428,90121.12544281007,291047368776192.0,Volcanic famine,1816,1816,Global
-PotatoFamine,Irish Famine 1845,maize,4.465419495582697,29202.463890075684,100387686340096.0,Disease-induced famine,1845,1852,Ireland
-Drought18761878,Great Drought 1876,maize,5.937390272999887,865745.5601274109,1684439528074880.0,Climate-induced famine,1876,1878,Asia/Africa
-SovietFamine1921,Soviet 1921,maize,4.433471363878869,27131.3475,52806669041664.0,Compound crisis,1921,1922,Soviet Union
-ChineseFamine1960,China 1959,maize,5.622776769206755,419543.28,965885665738752.0,Policy-induced famine,1959,1961,China
-DustBowl,Dust Bowl 1930,maize,5.018617042877016,104379.94,352788345257984.0,Climate-induced crisis,1930,1936,USA Great Plains
-SahelDrought2010,Sahel 2010,maize,5.022279270655672,105263.8549609375,78449545682944.0,Climate-induced crisis,2010,2011,Sahel region
-MillenniumDrought,Australia 2000,maize,2.6760796634870436,474.328984375,1093957517312.0,Climate-induced crisis,2000,2009,Australia
-NorthKorea1990s,N. Korea 1990,maize,3.758932225831724,5740.26875,8614799474688.0,Compound crisis,1994,1998,North Korea
-ENSO2015_2016,El Niño 2015,maize,5.151964525203235,141894.16125,205780409876480.0,Climate-induced crisis,2015,2016,Global tropics
+Bangladesh,Bangladesh 1974,wheat,3.519189572735571,3305.1378125,3486046092500.0,Natural disaster,1974,1974,Bangladesh
+Syria,Syria 2011,wheat,4.152631706492993,14211.23125,8779041370000.0,Compound crisis,2011,ongoing,Syria
+GreatFamine,Great Famine 1315,maize,4.48261014368451,30381.56516937256,89990272999873.05,Climate-induced famine,1315,1317,Europe
+Laki1783,Laki 1783,maize,5.179613218522055,151221.3875,297001588500000.0,Volcanic famine,1783,1784,Iceland/Europe
+NoSummer,No Summer 1816,maize,4.95482660058052,90121.12419281006,283870852180136.75,Volcanic famine,1816,1816,Global
+PotatoFamine,Irish Famine 1845,maize,4.465419495582697,29202.463890075684,97912371649248.05,Disease-induced famine,1845,1852,Ireland
+Drought18761878,Great Drought 1876,maize,5.93739028303273,865745.5801274109,1642905388992292.5,Climate-induced famine,1876,1878,Asia/Africa
+SovietFamine1921,Soviet 1921,maize,4.433471363878869,27131.3475,51504591920000.0,Compound crisis,1921,1922,Soviet Union
+ChineseFamine1960,China 1959,maize,5.622776769206755,419543.28,942069300480000.0,Policy-induced famine,1959,1961,China
+DustBowl,Dust Bowl 1930,maize,5.018617001269931,104379.93000000001,344089436160000.0,Climate-induced crisis,1930,1936,USA Great Plains
+SahelDrought2010,Sahel 2010,maize,5.022279250026821,105263.8499609375,76515170192460.94,Climate-induced crisis,2010,2011,Sahel region
+MillenniumDrought,Australia 2000,maize,2.6760796634870436,474.328984375,1066983175000.0,Climate-induced crisis,2000,2009,Australia
+NorthKorea1990s,N. Korea 1990,maize,3.758932225831724,5740.26875,8402379640000.0,Compound crisis,1994,1998,North Korea
+ENSO2015_2016,El Niño 2015,maize,5.151964525203235,141894.16125,200706359737500.0,Climate-induced crisis,2015,2016,Global tropics
 Solomon,Solomon 2015,maize,,0.0,0.0,Climate-induced crisis,2015,2016,Solomon Islands
-Vanuatu,Vanuatu 2015,maize,1.1718433910272885,14.8539990234375,3345955328.0,Natural disaster,2015,2015,Vanuatu
-EastTimor,E. Timor 2015,maize,2.5906323159188562,389.6119921875,254713020416.0,Climate-induced crisis,2015,2016,East Timor
-Haiti,Haiti 2010,maize,3.328575297699975,2130.96,699091845120.0,Natural disaster,2010,2016,Haiti
-SierraLeone,Sierra Leone 1991,maize,2.07435559514216,118.67400390625001,106795728896.0,Conflict-induced crisis,1991,2002,Sierra Leone
+Vanuatu,Vanuatu 2015,maize,1.1718433910272885,14.8539990234375,3263452043.4570312,Natural disaster,2015,2015,Vanuatu
+EastTimor,E. Timor 2015,maize,2.5906323159188562,389.6119921875,248432430625.0,Climate-induced crisis,2015,2016,East Timor
+Haiti,Haiti 2010,maize,3.328575297699975,2130.96,681853920000.0,Natural disaster,2010,2016,Haiti
+SierraLeone,Sierra Leone 1991,maize,2.07435559514216,118.67400390625001,104162401562.5,Conflict-induced crisis,1991,2002,Sierra Leone
 Liberia,Liberia 1989,maize,,0.0,0.0,Conflict-induced crisis,1989,2003,Liberia
-Yemen,Yemen 2015,maize,2.5380330425453947,345.17,149948923904.0,Conflict-induced crisis,2015,ongoing,Yemen
-Ethiopia,Ethiopia 1983,maize,4.3782585954619195,23892.335,36962153005056.0,Climate-induced famine,1983,1985,Ethiopia
-Laos,Laos 2015,maize,3.1799810353902047,1513.49515625,3075261595648.0,Climate-induced crisis,2015,2016,Laos
-Bangladesh,Bangladesh 1974,maize,3.66796178325222,4655.45125,14236273082368.0,Natural disaster,1974,1974,Bangladesh
-Syria,Syria 2011,maize,2.737477343839294,546.358046875,915104333824.0,Compound crisis,2011,ongoing,Syria
-GreatFamine,Great Famine 1315,rice,2.146456752385562,140.10600585937502,180116193280.0,Climate-induced famine,1315,1317,Europe
-Laki1783,Laki 1783,rice,5.102070555874879,126494.1834375,160553057124352.0,Volcanic famine,1783,1784,Iceland/Europe
-NoSummer,No Summer 1816,rice,3.5638658578369697,3663.244091796875,5965326348288.0,Volcanic famine,1816,1816,Global
-PotatoFamine,Irish Famine 1845,rice,3.378038711002608,2388.024130859375,3815263109120.0,Disease-induced famine,1845,1852,Ireland
-Drought18761878,Great Drought 1876,rice,6.098896039996019,1255729.335300598,1535971538215040.0,Climate-induced famine,1876,1878,Asia/Africa
-SovietFamine1921,Soviet 1921,rice,3.2809931121386904,1909.82296875,2703816654848.0,Compound crisis,1921,1922,Soviet Union
-ChineseFamine1960,China 1959,rice,5.475627495230213,298969.92,517073058922496.0,Policy-induced famine,1959,1961,China
-DustBowl,Dust Bowl 1930,rice,3.7696426318194156,5883.593125,12720597368832.0,Climate-induced crisis,1930,1936,USA Great Plains
-SahelDrought2010,Sahel 2010,rice,4.798628518718087,62896.79541015625,34283483766784.0,Climate-induced crisis,2010,2011,Sahel region
-MillenniumDrought,Australia 2000,rice,2.282848647059429,191.80001953125,439816781824.0,Climate-induced crisis,2000,2009,Australia
-NorthKorea1990s,N. Korea 1990,rice,3.6690432097580006,4667.0581250000005,5519956246528.0,Compound crisis,1994,1998,North Korea
-ENSO2015_2016,El Niño 2015,rice,5.258985426494752,181545.4741015625,242066222057472.0,Climate-induced crisis,2015,2016,Global tropics
-Solomon,Solomon 2015,rice,1.1603184379840017,14.465,6705315840.0,Climate-induced crisis,2015,2016,Solomon Islands
+Yemen,Yemen 2015,maize,2.5380330425453947,345.17,146251558437.5,Conflict-induced crisis,2015,ongoing,Yemen
+Ethiopia,Ethiopia 1983,maize,4.3782585954619195,23892.335,36050760080000.0,Climate-induced famine,1983,1985,Ethiopia
+Laos,Laos 2015,maize,3.1799810353902047,1513.49515625,2999433055000.0,Climate-induced crisis,2015,2016,Laos
+Bangladesh,Bangladesh 1974,maize,3.66796178325222,4655.45125,13885240660000.0,Natural disaster,1974,1974,Bangladesh
+Syria,Syria 2011,maize,2.737477343839294,546.358046875,892540060000.0,Compound crisis,2011,ongoing,Syria
+GreatFamine,Great Famine 1315,rice,2.146456752385562,140.10600585937502,206225862500.0,Climate-induced famine,1315,1317,Europe
+Laki1783,Laki 1783,rice,5.102070555874879,126494.1834375,183826850200000.0,Volcanic famine,1783,1784,Iceland/Europe
+NoSummer,No Summer 1816,rice,3.5638658578369697,3663.244091796875,6830061147656.25,Volcanic famine,1816,1816,Global
+PotatoFamine,Irish Famine 1845,rice,3.378038711002608,2388.024130859375,4368324362499.9995,Disease-induced famine,1845,1852,Ireland
+Drought18761878,Great Drought 1876,rice,6.098896046913027,1255729.355300598,1758626206967297.2,Climate-induced famine,1876,1878,Asia/Africa
+SovietFamine1921,Soviet 1921,rice,3.2809931121386904,1909.82296875,3095762250000.0,Compound crisis,1921,1922,Soviet Union
+ChineseFamine1960,China 1959,rice,5.475627524282933,298969.94,592028057600000.0,Policy-induced famine,1959,1961,China
+DustBowl,Dust Bowl 1930,rice,3.7696426318194156,5883.593125,14564578000000.0,Climate-induced crisis,1930,1936,USA Great Plains
+SahelDrought2010,Sahel 2010,rice,4.798628553242458,62896.800410156255,39253222760937.5,Climate-induced crisis,2010,2011,Sahel region
+MillenniumDrought,Australia 2000,rice,2.282848647059429,191.80001953125,503572693749.99994,Climate-induced crisis,2000,2009,Australia
+NorthKorea1990s,N. Korea 1990,rice,3.6690432097580006,4667.0581250000005,6320129900000.0,Compound crisis,1994,1998,North Korea
+ENSO2015_2016,El Niño 2015,rice,5.258985426494752,181545.4741015625,277156185992041.0,Climate-induced crisis,2015,2016,Global tropics
+Solomon,Solomon 2015,rice,1.1603184379840017,14.465,7677319726.562499,Climate-induced crisis,2015,2016,Solomon Islands
 Vanuatu,Vanuatu 2015,rice,,0.0,0.0,Natural disaster,2015,2015,Vanuatu
-EastTimor,E. Timor 2015,rice,2.3555913603808754,226.7730078125,116780933120.0,Climate-induced crisis,2015,2016,East Timor
-Haiti,Haiti 2010,rice,2.7355997105068592,544.001015625,418251407360.0,Natural disaster,2010,2016,Haiti
-SierraLeone,Sierra Leone 1991,rice,3.8554394974222492,7168.685,3241236234240.0,Conflict-induced crisis,1991,2002,Sierra Leone
-Liberia,Liberia 1989,rice,3.383217182401682,2416.6690625,661101281280.0,Conflict-induced crisis,1989,2003,Liberia
+EastTimor,E. Timor 2015,rice,2.3555913603808754,226.7730078125,133709515624.99998,Climate-induced crisis,2015,2016,East Timor
+Haiti,Haiti 2010,rice,2.7355997105068592,544.001015625,478881200000.0,Natural disaster,2010,2016,Haiti
+SierraLeone,Sierra Leone 1991,rice,3.8554394974222492,7168.685,3711086400000.0,Conflict-induced crisis,1991,2002,Sierra Leone
+Liberia,Liberia 1989,rice,3.383217182401682,2416.6690625,756934675000.0,Conflict-induced crisis,1989,2003,Liberia
 Yemen,Yemen 2015,rice,,0.0,0.0,Conflict-induced crisis,2015,ongoing,Yemen
-Ethiopia,Ethiopia 1983,rice,2.778520921901518,600.5109375000001,459177558016.0,Climate-induced famine,1983,1985,Ethiopia
-Laos,Laos 2015,rice,3.9567434957684102,9051.978125,8904554577920.0,Climate-induced crisis,2015,2016,Laos
-Bangladesh,Bangladesh 1974,rice,5.062384231819818,115447.42,135673696747520.0,Natural disaster,1974,1974,Bangladesh
+Ethiopia,Ethiopia 1983,rice,2.778520921901518,600.5109375000001,525740031249.99994,Climate-induced famine,1983,1985,Ethiopia
+Laos,Laos 2015,rice,3.9567434957684102,9051.978125,10195360700000.0,Climate-induced crisis,2015,2016,Laos
+Bangladesh,Bangladesh 1974,rice,5.062384231819818,115447.42,155340987200000.0,Natural disaster,1974,1974,Bangladesh
 Syria,Syria 2011,rice,,0.0,0.0,Compound crisis,2011,ongoing,Syria
