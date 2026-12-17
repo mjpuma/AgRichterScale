@@ -19,7 +19,7 @@ ChatGPT's own audit notes are in [PNAS_CODE_REVIEW_CHATGPT.md](PNAS_CODE_REVIEW_
 | failing `test_distinct_commodity_forms` (V2r0 fixture) | `test_allgrain_factor_by_release` with one fixture per release (V2r0 3.4864499, V2r2 3.4864452) |
 | `v2r2/fixes.py`: Table S2 event filter | `tableS2_verification.py` drops the PotatoFamine grain placeholder and events with no mapped production |
 | `v2r2/fixes.py`: Fig. S6 crossing | `figS6_productive_land.py` finds the stock crossing on the ranked cells in double precision and counts the last cell fractionally |
-| `v2r2/fig3_location_leverage.py` | Fig. 3's lower-row inset shows Zimbabwe instead of South Africa |
+| `v2r2/fig3_location_leverage.py` | Fig. 3's lower-row inset showed Zimbabwe instead of South Africa. Superseded 2026-12-17: the lower row now has Brazil, Nigeria, South Africa (with the official-shares envelope, 9.9x, dashed beside the published 103x), Zimbabwe and India; see south_africa/ |
 | `v2r2/review_figures.py` | `scripts/manuscript/review_figures.py` (Figs 1, 2, 4, S4, S5, S7 of the review manuscript) |
 | `v2r2_uniform/` and `spam_release_check/` (need the CGIAR V2r2 rasters) | archived unchanged in `docs/review/v2r2_yield_screen/` and `docs/review/spam_release_check/`; not part of `make_all.sh` |
 
