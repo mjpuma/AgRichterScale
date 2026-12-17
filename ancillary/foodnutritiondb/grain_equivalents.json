@@ -1,0 +1,603 @@
+{
+  "schema_version": 1,
+  "version": "1.0.0",
+  "status": "reference_candidates_not_model_approved",
+  "factor_units": "metric_tons_target_per_metric_ton_input",
+  "definition": "Mass of the target basis per unit of the source product; not dietary energy or co-product allocation.",
+  "units": {
+    "display_mass": "metric tons",
+    "million_metric_tons": "MMT",
+    "metric_tons_per_MMT": 1000000
+  },
+  "items": [
+    {
+      "crop": "rice",
+      "cropid": 27,
+      "item": "Rice, paddy",
+      "input_form": "paddy_rice",
+      "target_basis": "milled_rice",
+      "in_production": true,
+      "legacy_factor": "0.67",
+      "legacy_factor_source": "https://github.com/mjpuma/FoodShockCascadeModel/blob/6475970e944dad6a0db8b32a0114ddcf8705d5c4/ancillary/mass_equivalent_factors.csv",
+      "review": {
+        "status": "blocked",
+        "reason": "Require a documented paddy-to-milled recovery and scope; the legacy fixed recovery is not production approval.",
+        "selected_candidate": null,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "candidates": [
+        {
+          "id": "fao-paddy-milled-world",
+          "operation": "multiply",
+          "source_rate": "0.67",
+          "factor": "0.67",
+          "source": {
+            "title": "FAO technical conversion factors, commodity tree",
+            "url": "https://www.fao.org/fileadmin/templates/ess/documents/methodology/tcf.pdf#page=723"
+          },
+          "scope": "Historical global reference; FAO range 0.60–0.70",
+          "evidence": "Milled rice output per paddy input; never apply to already milled rice."
+        }
+      ]
+    },
+    {
+      "crop": "rice",
+      "cropid": 28,
+      "item": "Rice husked",
+      "input_form": "husked_rice",
+      "target_basis": "milled_rice",
+      "in_production": false,
+      "legacy_factor": "0.8375",
+      "legacy_factor_source": "https://github.com/mjpuma/FoodShockCascadeModel/blob/6475970e944dad6a0db8b32a0114ddcf8705d5c4/ancillary/mass_equivalent_factors.csv",
+      "review": {
+        "status": "blocked",
+        "reason": "Pending review of item definition, direction, basis, scope and evidence; no factor is approved by this inventory.",
+        "selected_candidate": null,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "candidates": [
+        {
+          "id": "fao-husked-to-milled",
+          "operation": "multiply",
+          "source_rate": "0.90",
+          "factor": "0.9",
+          "source": {
+            "title": "FAO technical conversion factors, commodity tree",
+            "url": "https://www.fao.org/fileadmin/templates/ess/documents/methodology/tcf.pdf#page=723"
+          },
+          "scope": "Historical FAO world reference; specific to husked rice",
+          "evidence": "Direct output yield from husked to milled husked rice. Do not apply when a code mixes husked and milled forms."
+        }
+      ]
+    },
+    {
+      "crop": "rice",
+      "cropid": 29,
+      "item": "Milled/Husked Rice",
+      "input_form": "mixed_milled_or_husked_rice",
+      "target_basis": "milled_rice",
+      "in_production": false,
+      "legacy_factor": "0.8375",
+      "legacy_factor_source": "https://github.com/mjpuma/FoodShockCascadeModel/blob/6475970e944dad6a0db8b32a0114ddcf8705d5c4/ancillary/mass_equivalent_factors.csv",
+      "review": {
+        "status": "blocked",
+        "reason": "Mixed milling state cannot be certified from the combined item label alone.",
+        "selected_candidate": null,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "candidates": []
+    },
+    {
+      "crop": "rice",
+      "cropid": 31,
+      "item": "Rice milled",
+      "input_form": "milled_rice",
+      "target_basis": "milled_rice",
+      "in_production": false,
+      "legacy_factor": "1",
+      "legacy_factor_source": "https://github.com/mjpuma/FoodShockCascadeModel/blob/6475970e944dad6a0db8b32a0114ddcf8705d5c4/ancillary/mass_equivalent_factors.csv",
+      "review": {
+        "status": "blocked",
+        "reason": "Pending review of item definition, direction, basis, scope and evidence; no factor is approved by this inventory.",
+        "selected_candidate": null,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "candidates": [
+        {
+          "id": "milled-rice-identity",
+          "operation": "identity",
+          "source_rate": "1",
+          "factor": "1",
+          "source": {
+            "title": "FSC modeled rice basis",
+            "url": "https://github.com/mjpuma/FoodShockCascadeModel/blob/6475970e944dad6a0db8b32a0114ddcf8705d5c4/ancillary/mass_equivalent_factors.csv"
+          },
+          "scope": "Already milled rice on the same mass basis",
+          "evidence": "No further milling conversion."
+        }
+      ]
+    },
+    {
+      "crop": "rice",
+      "cropid": 32,
+      "item": "Rice broken",
+      "input_form": "broken_rice",
+      "target_basis": "milled_rice",
+      "in_production": false,
+      "legacy_factor": "1",
+      "legacy_factor_source": "https://github.com/mjpuma/FoodShockCascadeModel/blob/6475970e944dad6a0db8b32a0114ddcf8705d5c4/ancillary/mass_equivalent_factors.csv",
+      "review": {
+        "status": "blocked",
+        "reason": "Pending review of item definition, direction, basis, scope and evidence; no factor is approved by this inventory.",
+        "selected_candidate": null,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "candidates": []
+    },
+    {
+      "crop": "rice",
+      "cropid": 36,
+      "item": "Rice bran oil",
+      "input_form": "rice_bran_oil",
+      "target_basis": "milled_rice",
+      "in_production": false,
+      "legacy_factor": "0",
+      "legacy_factor_source": "https://github.com/mjpuma/FoodShockCascadeModel/blob/6475970e944dad6a0db8b32a0114ddcf8705d5c4/ancillary/mass_equivalent_factors.csv",
+      "review": {
+        "status": "blocked",
+        "reason": "Pending review of item definition, direction, basis, scope and evidence; no factor is approved by this inventory.",
+        "selected_candidate": null,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "candidates": []
+    },
+    {
+      "crop": "rice",
+      "cropid": 38,
+      "item": "Rice flour",
+      "input_form": "rice_flour",
+      "target_basis": "milled_rice",
+      "in_production": false,
+      "legacy_factor": "1",
+      "legacy_factor_source": "https://github.com/mjpuma/FoodShockCascadeModel/blob/6475970e944dad6a0db8b32a0114ddcf8705d5c4/ancillary/mass_equivalent_factors.csv",
+      "review": {
+        "status": "blocked",
+        "reason": "Pending review of item definition, direction, basis, scope and evidence; no factor is approved by this inventory.",
+        "selected_candidate": null,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "candidates": []
+    },
+    {
+      "crop": "wheat",
+      "cropid": 15,
+      "item": "Wheat",
+      "input_form": "wheat_grain",
+      "target_basis": "wheat_grain_equivalent",
+      "in_production": true,
+      "legacy_factor": "1",
+      "legacy_factor_source": "https://github.com/mjpuma/FoodShockCascadeModel/blob/6475970e944dad6a0db8b32a0114ddcf8705d5c4/ancillary/mass_equivalent_factors.csv",
+      "review": {
+        "status": "blocked",
+        "reason": "Pending review of item definition, direction, basis, scope and evidence; no factor is approved by this inventory.",
+        "selected_candidate": null,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "candidates": [
+        {
+          "id": "wheat-grain-identity",
+          "operation": "identity",
+          "source_rate": "1",
+          "factor": "1",
+          "source": {
+            "title": "FSC grain basis",
+            "url": "https://github.com/mjpuma/FoodShockCascadeModel/blob/6475970e944dad6a0db8b32a0114ddcf8705d5c4/ancillary/mass_equivalent_factors.csv"
+          },
+          "scope": "Wheat grain on the same mass basis",
+          "evidence": "No processing; identity is a definition, not a yield."
+        }
+      ]
+    },
+    {
+      "crop": "wheat",
+      "cropid": 16,
+      "item": "Flour of Wheat",
+      "input_form": "wheat_flour",
+      "target_basis": "wheat_grain_equivalent",
+      "in_production": false,
+      "legacy_factor": "1.282051",
+      "legacy_factor_source": "https://github.com/mjpuma/FoodShockCascadeModel/blob/6475970e944dad6a0db8b32a0114ddcf8705d5c4/ancillary/mass_equivalent_factors.csv",
+      "review": {
+        "status": "blocked",
+        "reason": "Pending review of item definition, direction, basis, scope and evidence; no factor is approved by this inventory.",
+        "selected_candidate": null,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "candidates": [
+        {
+          "id": "fao-wheat-flour-world",
+          "operation": "divide",
+          "source_rate": "0.79",
+          "factor": "1.26582278481",
+          "source": {
+            "title": "FAO technical conversion factors, commodity tree",
+            "url": "https://www.fao.org/fileadmin/templates/ess/documents/methodology/tcf.pdf#page=722"
+          },
+          "scope": "Historical global reference; FAO range 0.70–0.90",
+          "evidence": "Gross wheat input equivalent; flour output per wheat input."
+        },
+        {
+          "id": "usda-wheat-flour-us-2020",
+          "operation": "divide",
+          "source_rate": "0.7730704512163327",
+          "factor": "1.293543167284",
+          "source": {
+            "title": "USDA NASS, 2020 flour milling summary",
+            "url": "https://esmis.nal.usda.gov/sites/default/release-files/n87100088/fx71bs63x/tq57pw69h/cairus21.pdf#page=4"
+          },
+          "scope": "2020 U.S. all-wheat milling aggregate; not product- or mill-specific",
+          "evidence": "Derived from 425,797 thousand hundredweight flour / 917,978 thousand bushels wheat; use 100 lb per cwt and 60 lb per bushel."
+        }
+      ]
+    },
+    {
+      "crop": "wheat",
+      "cropid": 18,
+      "item": "Macaroni",
+      "input_form": "macaroni",
+      "target_basis": "wheat_grain_equivalent",
+      "in_production": false,
+      "legacy_factor": "1.282051",
+      "legacy_factor_source": "https://github.com/mjpuma/FoodShockCascadeModel/blob/6475970e944dad6a0db8b32a0114ddcf8705d5c4/ancillary/mass_equivalent_factors.csv",
+      "review": {
+        "status": "blocked",
+        "reason": "Pending review of item definition, direction, basis, scope and evidence; no factor is approved by this inventory.",
+        "selected_candidate": null,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "candidates": [
+        {
+          "id": "fao-wheat-macaroni-midcase",
+          "operation": "divide",
+          "source_rate": "0.79",
+          "factor": "1.26582278481",
+          "source": {
+            "title": "FAO technical conversion factors, commodity tree",
+            "url": "https://www.fao.org/fileadmin/templates/ess/documents/methodology/tcf.pdf#page=722"
+          },
+          "scope": "Historical illustrative pathway for wheat-only macaroni",
+          "evidence": "Historical 0.79 flour per wheat and approximate 1.00 macaroni per flour; not for non-wheat pasta."
+        }
+      ]
+    },
+    {
+      "crop": "wheat",
+      "cropid": 19,
+      "item": "Germ of Wheat",
+      "input_form": "wheat_germ",
+      "target_basis": "wheat_grain_equivalent",
+      "in_production": false,
+      "legacy_factor": "1",
+      "legacy_factor_source": "https://github.com/mjpuma/FoodShockCascadeModel/blob/6475970e944dad6a0db8b32a0114ddcf8705d5c4/ancillary/mass_equivalent_factors.csv",
+      "review": {
+        "status": "blocked",
+        "reason": "Pending review of item definition, direction, basis, scope and evidence; no factor is approved by this inventory.",
+        "selected_candidate": null,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "candidates": [
+        {
+          "id": "fao-wheat-germ-gross",
+          "operation": "divide",
+          "source_rate": "0.02",
+          "factor": "5E+1",
+          "source": {
+            "title": "FAO technical conversion factors, commodity tree",
+            "url": "https://www.fao.org/fileadmin/templates/ess/documents/methodology/tcf.pdf#page=722"
+          },
+          "scope": "Historical global wheat milling co-product reference",
+          "evidence": "Gross reciprocal is not allocated wheat mass. Do not add separately inverted flour, bran, and germ from the same batch."
+        }
+      ]
+    },
+    {
+      "crop": "wheat",
+      "cropid": 20,
+      "item": "Bread",
+      "input_form": "bread",
+      "target_basis": "wheat_grain_equivalent",
+      "in_production": false,
+      "legacy_factor": "0.9",
+      "legacy_factor_source": "https://github.com/mjpuma/FoodShockCascadeModel/blob/6475970e944dad6a0db8b32a0114ddcf8705d5c4/ancillary/mass_equivalent_factors.csv",
+      "review": {
+        "status": "blocked",
+        "reason": "Prior conversion direction is unresolved; audit distinguishes extraction from the calorie ratio. Do not reuse the historical lookup as an approved factor.",
+        "selected_candidate": null,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "candidates": [
+        {
+          "id": "legacy-trade-bread-yield",
+          "operation": "divide",
+          "source_rate": "0.9085",
+          "factor": "1.100715465052",
+          "source": {
+            "title": "FoodTradeNetwork extraction workbook",
+            "url": "https://github.com/mjpuma/FoodTradeNetwork/blob/e4622694e04f4d32adf6fb15492e2d987d902930/ancillary/FoodCommodity_ForCarole_v5.xlsx"
+          },
+          "scope": "Archived workbook (bread item 20); scope not confirmed for contemporary shipments",
+          "evidence": "Workbook yield is bread mass per primary wheat mass. This is a gross equivalent, with no co-product allocation."
+        },
+        {
+          "id": "fao-bread-midcase",
+          "operation": "divide",
+          "source_rate": "0.9085",
+          "factor": "1.100715465052",
+          "source": {
+            "title": "FAO technical conversion factors, commodity tree",
+            "url": "https://www.fao.org/fileadmin/templates/ess/documents/methodology/tcf.pdf#page=722"
+          },
+          "scope": "Illustrative combined case, historical global milling and bread-yield midpoint",
+          "evidence": "0.79 flour per wheat × 1.15 bread per flour. The 1.15 is the midpoint of the published 1.00–1.30 range, not an observed mean."
+        }
+      ]
+    },
+    {
+      "crop": "wheat",
+      "cropid": 21,
+      "item": "Bulgur",
+      "input_form": "bulgur",
+      "target_basis": "wheat_grain_equivalent",
+      "in_production": false,
+      "legacy_factor": "1.111111",
+      "legacy_factor_source": "https://github.com/mjpuma/FoodShockCascadeModel/blob/6475970e944dad6a0db8b32a0114ddcf8705d5c4/ancillary/mass_equivalent_factors.csv",
+      "review": {
+        "status": "blocked",
+        "reason": "Pending review of item definition, direction, basis, scope and evidence; no factor is approved by this inventory.",
+        "selected_candidate": null,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "candidates": [
+        {
+          "id": "fao-wholemeal-bulgur-world",
+          "operation": "divide",
+          "source_rate": "0.95",
+          "factor": "1.052631578947",
+          "source": {
+            "title": "FAO technical conversion factors, commodity tree",
+            "url": "https://www.fao.org/fileadmin/templates/ess/documents/methodology/tcf.pdf#page=722"
+          },
+          "scope": "Historical global reference for wholemeal bulgur; FAO range 0.93–0.98",
+          "evidence": "Bulgur output per primary wheat input."
+        }
+      ]
+    },
+    {
+      "crop": "wheat",
+      "cropid": 22,
+      "item": "Pastry",
+      "input_form": "pastry",
+      "target_basis": "wheat_grain_equivalent",
+      "in_production": false,
+      "legacy_factor": "1.282051",
+      "legacy_factor_source": "https://github.com/mjpuma/FoodShockCascadeModel/blob/6475970e944dad6a0db8b32a0114ddcf8705d5c4/ancillary/mass_equivalent_factors.csv",
+      "review": {
+        "status": "blocked",
+        "reason": "Pending review of item definition, direction, basis, scope and evidence; no factor is approved by this inventory.",
+        "selected_candidate": null,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "candidates": []
+    },
+    {
+      "crop": "maize",
+      "cropid": 56,
+      "item": "Maize",
+      "input_form": "maize_grain",
+      "target_basis": "maize_grain_equivalent",
+      "in_production": true,
+      "legacy_factor": "1",
+      "legacy_factor_source": "https://github.com/mjpuma/FoodShockCascadeModel/blob/6475970e944dad6a0db8b32a0114ddcf8705d5c4/ancillary/mass_equivalent_factors.csv",
+      "review": {
+        "status": "blocked",
+        "reason": "Pending review of item definition, direction, basis, scope and evidence; no factor is approved by this inventory.",
+        "selected_candidate": null,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "candidates": [
+        {
+          "id": "maize-grain-identity",
+          "operation": "identity",
+          "source_rate": "1",
+          "factor": "1",
+          "source": {
+            "title": "FSC grain basis",
+            "url": "https://github.com/mjpuma/FoodShockCascadeModel/blob/6475970e944dad6a0db8b32a0114ddcf8705d5c4/ancillary/mass_equivalent_factors.csv"
+          },
+          "scope": "Maize grain on the same mass basis",
+          "evidence": "No processing. Not for green maize or flour."
+        }
+      ]
+    },
+    {
+      "crop": "maize",
+      "cropid": 57,
+      "item": "Germ of Maize",
+      "input_form": "maize_germ",
+      "target_basis": "maize_grain_equivalent",
+      "in_production": false,
+      "legacy_factor": "1",
+      "legacy_factor_source": "https://github.com/mjpuma/FoodShockCascadeModel/blob/6475970e944dad6a0db8b32a0114ddcf8705d5c4/ancillary/mass_equivalent_factors.csv",
+      "review": {
+        "status": "blocked",
+        "reason": "Pending review of item definition, direction, basis, scope and evidence; no factor is approved by this inventory.",
+        "selected_candidate": null,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "candidates": [
+        {
+          "id": "fao-maize-germ-gross",
+          "operation": "divide",
+          "source_rate": "0.06",
+          "factor": "16.666666666667",
+          "source": {
+            "title": "FAO technical conversion factors, commodity tree",
+            "url": "https://www.fao.org/fileadmin/templates/ess/documents/methodology/tcf.pdf#page=725"
+          },
+          "scope": "Historical global maize milling co-product reference",
+          "evidence": "Gross reciprocal is not allocated maize mass. Do not add it to independently inverted flour or bran from the same batch."
+        }
+      ]
+    },
+    {
+      "crop": "maize",
+      "cropid": 58,
+      "item": "Flour of Maize",
+      "input_form": "maize_flour",
+      "target_basis": "maize_grain_equivalent",
+      "in_production": false,
+      "legacy_factor": "1.25",
+      "legacy_factor_source": "https://github.com/mjpuma/FoodShockCascadeModel/blob/6475970e944dad6a0db8b32a0114ddcf8705d5c4/ancillary/mass_equivalent_factors.csv",
+      "review": {
+        "status": "blocked",
+        "reason": "Pending review of item definition, direction, basis, scope and evidence; no factor is approved by this inventory.",
+        "selected_candidate": null,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "candidates": [
+        {
+          "id": "fao-maize-flour-world",
+          "operation": "divide",
+          "source_rate": "0.82",
+          "factor": "1.219512195122",
+          "source": {
+            "title": "FAO technical conversion factors, commodity tree",
+            "url": "https://www.fao.org/fileadmin/templates/ess/documents/methodology/tcf.pdf#page=725"
+          },
+          "scope": "Historical global maize flour reference; FAO range 0.70–0.95",
+          "evidence": "Flour of maize output per primary maize input; direct inverse for gross equivalent."
+        }
+      ]
+    },
+    {
+      "crop": "maize",
+      "cropid": 60,
+      "item": "Maize oil",
+      "input_form": "maize_oil",
+      "target_basis": "maize_grain_equivalent",
+      "in_production": false,
+      "legacy_factor": "0",
+      "legacy_factor_source": "https://github.com/mjpuma/FoodShockCascadeModel/blob/6475970e944dad6a0db8b32a0114ddcf8705d5c4/ancillary/mass_equivalent_factors.csv",
+      "review": {
+        "status": "blocked",
+        "reason": "Pending review of item definition, direction, basis, scope and evidence; no factor is approved by this inventory.",
+        "selected_candidate": null,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "candidates": []
+    },
+    {
+      "crop": "maize",
+      "cropid": 446,
+      "item": "Maize, green",
+      "input_form": "green_maize",
+      "target_basis": "maize_grain_equivalent",
+      "in_production": false,
+      "legacy_factor": "0",
+      "legacy_factor_source": "https://github.com/mjpuma/FoodShockCascadeModel/blob/6475970e944dad6a0db8b32a0114ddcf8705d5c4/ancillary/mass_equivalent_factors.csv",
+      "review": {
+        "status": "blocked",
+        "reason": "Pending review of item definition, direction, basis, scope and evidence; no factor is approved by this inventory.",
+        "selected_candidate": null,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "candidates": []
+    },
+    {
+      "crop": "soybean",
+      "cropid": 236,
+      "item": "Soya beans",
+      "input_form": "soybean",
+      "target_basis": "soybean_equivalent",
+      "in_production": true,
+      "legacy_factor": "1",
+      "legacy_factor_source": "https://github.com/mjpuma/FoodShockCascadeModel/blob/6475970e944dad6a0db8b32a0114ddcf8705d5c4/ancillary/mass_equivalent_factors.csv",
+      "review": {
+        "status": "blocked",
+        "reason": "Pending review of item definition, direction, basis, scope and evidence; no factor is approved by this inventory.",
+        "selected_candidate": null,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "candidates": [
+        {
+          "id": "soybean-identity",
+          "operation": "identity",
+          "source_rate": "1",
+          "factor": "1",
+          "source": {
+            "title": "FSC primary basis",
+            "url": "https://github.com/mjpuma/FoodShockCascadeModel/blob/6475970e944dad6a0db8b32a0114ddcf8705d5c4/ancillary/mass_equivalent_factors.csv"
+          },
+          "scope": "Soybeans on the same mass basis",
+          "evidence": "No processing. Not for soybean cake or oil."
+        }
+      ]
+    },
+    {
+      "crop": "soybean",
+      "cropid": 237,
+      "item": "Soya bean oil",
+      "input_form": "soybean_oil",
+      "target_basis": "soybean_equivalent",
+      "in_production": false,
+      "legacy_factor": "0",
+      "legacy_factor_source": "https://github.com/mjpuma/FoodShockCascadeModel/blob/6475970e944dad6a0db8b32a0114ddcf8705d5c4/ancillary/mass_equivalent_factors.csv",
+      "review": {
+        "status": "blocked",
+        "reason": "Pending review of item definition, direction, basis, scope and evidence; no factor is approved by this inventory.",
+        "selected_candidate": null,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "candidates": []
+    },
+    {
+      "crop": "soybean",
+      "cropid": 238,
+      "item": "Soya bean cake",
+      "input_form": "soybean_cake",
+      "target_basis": "soybean_equivalent",
+      "in_production": false,
+      "legacy_factor": "0",
+      "legacy_factor_source": "https://github.com/mjpuma/FoodShockCascadeModel/blob/6475970e944dad6a0db8b32a0114ddcf8705d5c4/ancillary/mass_equivalent_factors.csv",
+      "review": {
+        "status": "blocked",
+        "reason": "Pending review of item definition, direction, basis, scope and evidence; no factor is approved by this inventory.",
+        "selected_candidate": null,
+        "reviewed_by": null,
+        "reviewed_on": null
+      },
+      "candidates": []
+    }
+  ]
+}

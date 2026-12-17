@@ -144,5 +144,6 @@ class TestUsdaKcalFactor:
     def test_tmt_to_kcal_factor(self):
         config = Config(crop_type='allgrain', root_dir='.', use_dynamic_thresholds=False)
         kcal_per_tmt = 1e9 * config.get_caloric_content()
-        # 1 TMT of allgrain = 1e9 g * 3.53 kcal/g = 3.53e9 kcal (Dec 2026 factor; was 3.45)
-        assert kcal_per_tmt == pytest.approx(3.53e9)
+        # 1 TMT of allgrain = 1e9 g * 3.4864 kcal/g (FAO basis via FoodNutritionDB, derived by
+        # scripts/audit/check_kcal_factors.py --write; was 3.53 on the USDA FDC basis, 3.45 before that)
+        assert kcal_per_tmt == pytest.approx(3.4864e9)

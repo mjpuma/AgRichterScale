@@ -1,0 +1,19 @@
+{
+  "repository": "https://github.com/mjpuma/FoodNutritionDB",
+  "commit": "c32d577cd856c8c4a9e51eeec8cfa80cd9aa4b16",
+  "retrieved": "2026-12-16",
+  "files": {
+    "model_energy_factors_fao_v1.json": {
+      "source_path": "reference_metadata/model_energy_factors_fao_v1.json",
+      "sha256": "20a3917b4b594228e76a68874336e85cc717cef1ea30fb2c91f6ce59333411eb"
+    },
+    "fao_fbs_handbook_2001_annex1_cereals.json": {
+      "source_path": "reference_metadata/fao_fbs_handbook_2001_annex1_cereals.json",
+      "sha256": "b2244526e27f79435123a89632cbca788408014005317c6f0fabe8201b536542"
+    },
+    "grain_equivalents.json": {
+      "source_path": "docs/reference/grain_equivalents.json",
+      "sha256": "f1a0c0ab14f35670135888931f2cdf755b24bc755b5cce019e4b5abf7006fa95"
+    }
+  }
+}

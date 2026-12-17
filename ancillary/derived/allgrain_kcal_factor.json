@@ -1,0 +1,17 @@
+{
+  "kcal_per_g": 3.4864,
+  "definition": "SPAM 2020 mass-weighted mean of the FoodNutritionDB USDA-basis factors over the all-grain basket (rice: paddy mass x milling rate, FAO milled factor; other cereals: MapSPAM factor). Converts USDA PSD Allgrain mass (milled-rice basis) to kcal.",
+  "foodnutritiondb_commit": "c32d577cd856c8c4a9e51eeec8cfa80cd9aa4b16",
+  "rice_milling_rate": 0.67,
+  "spam_2020_usda_basis_Mt": {
+    "WHEA_A": 763.893,
+    "RICE_A": 515.845,
+    "MAIZ_A": 1168.375,
+    "BARL_A": 154.05,
+    "MILL_A": 8.14,
+    "PMIL_A": 21.589,
+    "SORG_A": 59.026,
+    "OCER_A": 66.427
+  },
+  "written_by": "scripts/audit/check_kcal_factors.py --write"
+}

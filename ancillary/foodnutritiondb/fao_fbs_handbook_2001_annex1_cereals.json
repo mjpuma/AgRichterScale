@@ -1,0 +1,144 @@
+{
+ "schema_version": 1,
+ "version": "1.0.0",
+ "status": "source_transcription",
+ "source": {
+  "publisher": "Food and Agriculture Organization of the United Nations (FAO)",
+  "title": "Food Balance Sheets: A Handbook",
+  "year": 2001,
+  "place": "Rome",
+  "table": "Annex I, Food composition in terms of the retail weight (\"as purchased\") in 100 grams; Cereals and Products",
+  "url": "https://www.fao.org/3/X9892E/X9892E05.htm",
+  "accessed": "2026-12-16",
+  "basis": "per 100 g retail weight (as purchased) of the primary commodity"
+ },
+ "rights": "Factual values transcribed with attribution from a public FAO web page; FAO terms and conditions apply (https://www.fao.org/contact-us/terms). Only the primary cereal rows that models use are stored; the publication itself is not redistributed. This is not the 2024 FAO SUA nutrient conversion workbook, which stays withheld (docs/rights.md).",
+ "fields": {
+  "faostat_item_code": "FAOSTAT QCL item code",
+  "annex_name": "row label as printed in Annex I",
+  "kcal_per_100g": "energy",
+  "protein_g_per_100g": "protein",
+  "fat_g_per_100g": "fat"
+ },
+ "items": [
+  {
+   "faostat_item_code": 15,
+   "annex_name": "WHEAT",
+   "kcal_per_100g": 334,
+   "protein_g_per_100g": 12.2,
+   "fat_g_per_100g": 2.3
+  },
+  {
+   "faostat_item_code": 27,
+   "annex_name": "RICE PADDY",
+   "kcal_per_100g": 280,
+   "protein_g_per_100g": 6.0,
+   "fat_g_per_100g": 1.4
+  },
+  {
+   "faostat_item_code": 31,
+   "annex_name": "RICE MILLED",
+   "kcal_per_100g": 360,
+   "protein_g_per_100g": 6.7,
+   "fat_g_per_100g": 0.7
+  },
+  {
+   "faostat_item_code": 44,
+   "annex_name": "BARLEY",
+   "kcal_per_100g": 332,
+   "protein_g_per_100g": 11.0,
+   "fat_g_per_100g": 1.8
+  },
+  {
+   "faostat_item_code": 56,
+   "annex_name": "MAIZE",
+   "kcal_per_100g": 356,
+   "protein_g_per_100g": 9.5,
+   "fat_g_per_100g": 4.3
+  },
+  {
+   "faostat_item_code": 68,
+   "annex_name": "POP CORN",
+   "kcal_per_100g": 356,
+   "protein_g_per_100g": 9.5,
+   "fat_g_per_100g": 4.3
+  },
+  {
+   "faostat_item_code": 71,
+   "annex_name": "RYE",
+   "kcal_per_100g": 319,
+   "protein_g_per_100g": 11.0,
+   "fat_g_per_100g": 1.9
+  },
+  {
+   "faostat_item_code": 75,
+   "annex_name": "OATS",
+   "kcal_per_100g": 385,
+   "protein_g_per_100g": 13.0,
+   "fat_g_per_100g": 7.5
+  },
+  {
+   "faostat_item_code": 79,
+   "annex_name": "MILLET",
+   "kcal_per_100g": 340,
+   "protein_g_per_100g": 9.7,
+   "fat_g_per_100g": 3.0
+  },
+  {
+   "faostat_item_code": 83,
+   "annex_name": "SORGHUM",
+   "kcal_per_100g": 343,
+   "protein_g_per_100g": 10.1,
+   "fat_g_per_100g": 3.3
+  },
+  {
+   "faostat_item_code": 89,
+   "annex_name": "BUCKWHEAT",
+   "kcal_per_100g": 330,
+   "protein_g_per_100g": 11.0,
+   "fat_g_per_100g": 2.0
+  },
+  {
+   "faostat_item_code": 92,
+   "annex_name": "QUINOA",
+   "kcal_per_100g": 342,
+   "protein_g_per_100g": 12.0,
+   "fat_g_per_100g": 5.0
+  },
+  {
+   "faostat_item_code": 94,
+   "annex_name": "FONIO",
+   "kcal_per_100g": 338,
+   "protein_g_per_100g": 8.0,
+   "fat_g_per_100g": 3.0
+  },
+  {
+   "faostat_item_code": 97,
+   "annex_name": "TRITICALE",
+   "kcal_per_100g": 327,
+   "protein_g_per_100g": 11.6,
+   "fat_g_per_100g": 2.1
+  },
+  {
+   "faostat_item_code": 101,
+   "annex_name": "CANARY SEED",
+   "kcal_per_100g": 388,
+   "protein_g_per_100g": 16.0,
+   "fat_g_per_100g": 6.0
+  },
+  {
+   "faostat_item_code": 103,
+   "annex_name": "MIXED GRAIN",
+   "kcal_per_100g": 340,
+   "protein_g_per_100g": 8.0,
+   "fat_g_per_100g": 1.5
+  },
+  {
+   "faostat_item_code": 108,
+   "annex_name": "CEREALS NES",
+   "kcal_per_100g": 340,
+   "protein_g_per_100g": 8.0,
+   "fat_g_per_100g": 1.5
+  }
+ ]
+}

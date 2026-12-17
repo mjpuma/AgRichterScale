@@ -5,11 +5,13 @@ the disruption-area ranges used to sample the envelope (marked "MATLAB exact": t
 original MATLAB code), unit conversions and the canonical publication labels for the historical events.
 
 Provenance: Python port (Oct 2025), recreating the constants of Michael J. Puma's MATLAB AgRichter code. The
-caloric-content values were replaced in Dec 2026 by USDA FoodData Central values pinned in FoodNutritionDB,
-with a paddy-to-milled step for SPAM rice (see CALORIC_CONTENT).
+caloric-content values are read from FoodNutritionDB (FAO basis, matching the MATLAB table) since Dec 2026;
+see agrichter/core/kcal_factors.py.
 """
 
 from typing import Dict, List, Tuple
+
+from . import kcal_factors as _kcal
 
 # SPAM 2020 Crop Indices (0-based positions in crop array)
 # Key grain crops: WHEA_A(56), RICE_A(41), MAIZ_A(25), BARL_A(13), MILL_A(26, small millet), PMIL_A(36, pearl
@@ -34,50 +36,20 @@ CROP_NAMES: List[str] = [
     'fruit_temperate', 'vegetable', 'rest_of_crops'
 ]
 
-# Caloric content for each crop type (kcal/g).
-# Sources (Dec 2026): USDA FoodData Central SR Legacy (2018-04), energy nutrient 1008, as screened and
-# pinned in FoodNutritionDB (https://github.com/mjpuma/FoodNutritionDB, reference_metadata/
-# model_energy_factors_v1.json for wheat, maize and rice; docs/reference/observations.json for the rest).
-# FDC food IDs: wheat 168890 (hard red winter, 327 kcal/100 g), maize 170288 (yellow corn grain, 365),
-# rice 169756 (raw milled long-grain white, 365), barley 170283 (hulled, 354), millet 169702 (raw, 378),
-# sorghum 169716 (grain, 329), other cereals 168884 (rye grain, 338; no single food covers SPAM OCER).
-# 'Rice' is the MILLED value: USDA PSD reports rice milled, so thresholds use it directly. SPAM rice is
-# paddy mass and is converted with RICE_MILLING_RATE first (see SPAM_KCAL_PER_G below).
-# 'Allgrain' converts USDA PSD Allgrain mass (milled-rice basis) to kcal; it is the SPAM 2020 all-grain
-# kcal divided by SPAM all-grain mass on the same milled-rice basis, so USDA buffers and SPAM production
-# share one calorie basis (scripts/audit/check_kcal_factors.py recomputes it).
-CALORIC_CONTENT: Dict[str, float] = {
-    'Allgrain': 3.53,
-    'Barley': 3.54,
-    'Corn': 3.65,
-    'Millet': 3.78,
-    'MixedGrain': 3.38,
-    'Oats': 3.85,   # not in the SPAM all-grain basket; kept for the legacy per-commodity tables
-    'Rice': 3.65,
-    'Rye': 3.38,
-    'Sorghum': 3.29,
-    'Wheat': 3.27
-}
+# Caloric content (kcal/g). No values are typed here: they are read from FoodNutritionDB, pinned in
+# ancillary/foodnutritiondb/pin.json, which traces each one to FAO, Food Balance Sheets: A Handbook (2001),
+# Annex I. See agrichter/core/kcal_factors.py for the chain of provenance.
+# CALORIC_CONTENT is keyed by USDA PSD commodity (mass as USDA reports it; 'Rice' is milled, 360 kcal/100 g).
+# 'Allgrain' converts USDA PSD Allgrain mass to kcal; it is derived (SPAM 2020 mass-weighted mean of these
+# factors, rice on a milled basis) by scripts/audit/check_kcal_factors.py --write.
+CALORIC_CONTENT: Dict[str, float] = {**_kcal.usda_kcal_per_g(), 'Allgrain': _kcal.allgrain_kcal_per_g()}
 
-# Milled rice per unit of paddy (rough) rice. SPAM 2020 rice production is paddy mass (it matches FAOSTAT
-# item 27, rice paddy); USDA PSD and the thresholds are milled. 0.67 is the FAO Food Balance Sheets
-# handbook example (https://www.fao.org/4/X9892E/X9892E03.htm), the central case in FoodNutritionDB's
-# rice pilot (docs/rice-paddy-pilot.md); USDA's world total implies about 0.66 (507 Mt milled vs 770 Mt
-# SPAM paddy, Table S2). Recoveries of 0.65-0.70 are a sensitivity range, not a measured global rate.
-RICE_MILLING_RATE: float = 0.67
+# Milled rice per unit of paddy (FAO world technical conversion factor, read from FoodNutritionDB). SPAM rice
+# is paddy mass; this puts it on USDA's milled basis for mass comparisons only (Table S2, all-grain weights).
+RICE_MILLING_RATE: float = _kcal.rice_milling_rate()
 
-# kcal per gram of SPAM harvested mass, by SPAM column. Rice is paddy mass, so it is milled first.
-SPAM_KCAL_PER_G: Dict[str, float] = {
-    'WHEA_A': CALORIC_CONTENT['Wheat'],
-    'MAIZ_A': CALORIC_CONTENT['Corn'],
-    'RICE_A': CALORIC_CONTENT['Rice'] * RICE_MILLING_RATE,
-    'BARL_A': CALORIC_CONTENT['Barley'],
-    'MILL_A': CALORIC_CONTENT['Millet'],
-    'PMIL_A': CALORIC_CONTENT['Millet'],
-    'SMIL_A': CALORIC_CONTENT['Millet'],
-    'SORG_A': CALORIC_CONTENT['Sorghum'],
-    'OCER_A': CALORIC_CONTENT['MixedGrain'],
-}
+# kcal per gram of SPAM harvested mass, by SPAM column. Rice is paddy and takes FAO's paddy factor directly.
+SPAM_KCAL_PER_G: Dict[str, float] = _kcal.spam_kcal_per_g()
 
 # AgRichter Scale Thresholds (in kcal)
 THRESHOLDS: Dict[str, Dict[str, float]] = {

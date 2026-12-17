@@ -60,8 +60,8 @@ class LakiFootprintTests(unittest.TestCase):
             out = Path(d) / "x.csv"
             laki.repo_only(out)
             rows = {(r["crop"], r["variant"]): r for r in csv.DictReader(out.open())}
-        # repo-only exposures against the current 3-month buffer (1.74 before the Dec 2026 kcal factors)
-        self.assertAlmostEqual(float(rows[("allgrain", "workbook")]["x_3month_buffer"]), 1.70, places=2)
+        # repo-only exposures against the current 3-month buffer (FAO-basis factors; 1.70 on the USDA FDC basis, 1.74 before Dec 2026)
+        self.assertAlmostEqual(float(rows[("allgrain", "workbook")]["x_3month_buffer"]), 1.72, places=2)
         self.assertLess(float(rows[("allgrain", "minus_china")]["x_3month_buffer"]), 1.0)
 
     def test_evidence_table_has_every_workbook_place(self):

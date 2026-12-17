@@ -7,7 +7,7 @@ writes, and where it came from. `PROVENANCE.md` at the repository root has the w
 |---|---|
 | `manuscript/` | One script per figure or table in the manuscript and SI, plus `make_all.sh` |
 | `audit/` | Tools from the Nov–Dec 2026 historical-event audit (FAOSTAT screening, registry, footprints). None of them changes a figure. |
-| `data/` | `refresh_usda_data.py`, which rebuilds `USDAdata/` from the USDA PSD download |
+| `data/` | `refresh_usda_data.py`, which rebuilds `USDAdata/` from the USDA PSD download; `fetch_foodnutritiondb.py`, which vendors the pinned FoodNutritionDB calorie-factor files into `ancillary/foodnutritiondb/` |
 
 Scripts that were superseded are listed in `docs/RETIRED_SCRIPTS.md`, with the commit that restores each one.
 
@@ -53,6 +53,7 @@ These are committed outputs of `scripts/audit/laki_footprint_sensitivity.py` and
 
 - SPAM 2020 V2r0 production and harvested-area CSVs (not in git, about 290 MB each).
 - `USDAdata/` (USDA PSD world grain production, consumption and ending stocks, refreshed 2026-07-14).
+- `ancillary/foodnutritiondb/`: the calorie factors, vendored from FoodNutritionDB at the commit in `pin.json` (FAO Food Balance Sheets Handbook 2001, Annex I), and `ancillary/derived/allgrain_kcal_factor.json`, the all-grain factor derived from them by `audit/check_kcal_factors.py --write`. No factor is typed into the code.
 - `ancillary/`: the event footprint workbooks, the footprint overrides, the event metadata and the code tables.
 - Natural Earth borders, which cartopy downloads on first use (Fig. 3 and Fig. S1).
 
@@ -67,6 +68,7 @@ These are committed outputs of `scripts/audit/laki_footprint_sensitivity.py` and
 | `audit_event_footprints.py` | `ancillary/event_footprints_v1.csv` | `docs/EVENT_FOOTPRINT_AUDIT.md` |
 | `audit_event_classification.py` | `ancillary/event_citations_v1.csv` and three more tables | `docs/EVENT_CLASSIFICATION.md` |
 | `compare_event_points.py` | `results/redraw_2026-11/*.csv` | `docs/FIGURE_REDRAW_2026-11.md` |
+| `check_kcal_factors.py` | `results/kcal_factor_check.csv`; with `--write`, `ancillary/derived/allgrain_kcal_factor.json` | `PROVENANCE.md` (Dec 2026 math recheck) |
 | `laki_footprint_sensitivity.py` | `results/laki_footprint_sensitivity*.csv` | `docs/LAKI_FOOTPRINT_CHECK.md` |
 | `enso_footprint_sensitivity.py` | `results/enso2015_footprint_sensitivity.csv` | `docs/ENSO2015_FOOTPRINT_CHECK.md` |
 
