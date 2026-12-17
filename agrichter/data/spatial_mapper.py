@@ -915,7 +915,13 @@ class SpatialMapper:
                 if len(exact) > 0:
                     matches_list.append(exact)
                     continue
-                partial = grid_cells[adm1_lower.str.contains(name_l, na=False, regex=False)]
+                # Whole-name matches only. A substring search matched 'kansas' inside 'arkansas',
+                # which put 530,971 ha of Arkansas rice into the Dust Bowl footprint (found in the
+                # Dec 2026 PNAS review). Allowed variants: the first part of a bilingual name
+                # ('New Brunswick / Nouveau-Brunswick') and an explicit ' province' or ' city' suffix
+                # ('Hebei Province', 'Beijing City').
+                first = adm1_lower.str.split(' / ').str[0].str.strip()
+                partial = grid_cells[first.isin([name_l, name_l + ' province', name_l + ' city'])]
                 if len(partial) > 0:
                     matches_list.append(partial)
                 else:

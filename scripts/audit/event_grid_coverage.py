@@ -3,6 +3,8 @@
 python scripts/manuscript/step0_event_points.py > step0.log 2>&1
 python scripts/audit/event_grid_coverage.py step0.log /path/to/spam-root
 """
+import os
+SPAM_RELEASE = os.environ.get('AGRICHTER_SPAM_RELEASE', 'V2r2')  # as agrichter.core.energy
 import ast
 from pathlib import Path
 import re
@@ -33,7 +35,7 @@ def warnings(log):
 
 
 def raw(root, kind, columns):
-    path, = root.glob(f'**/spam2020V2r0_global_{kind}_TA.csv')
+    path, = root.glob(f'**/spam2020{SPAM_RELEASE}_global_{kind}_TA.csv')
     keys = ['ADM0_NAME', 'FIPS0', 'ADM1_NAME']
     frame = pd.read_csv(path, usecols=keys + columns, low_memory=False)
     return frame.groupby(keys, dropna=False)[columns].sum().reset_index()

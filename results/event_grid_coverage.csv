@@ -1,9 +1,9 @@
 event,crop,level,place,production_rows_present,area_rows_present,raw_tonnes,raw_ha
 Drought18761878,allgrain,country,Singapore,False,False,0.0,0.0
 GreatFamine,allgrain,country,Isle of Man,False,False,0.0,0.0
-GreatFamine,allgrain,country,Iceland,False,True,0.0,2061.9
+GreatFamine,allgrain,country,Iceland,True,True,0.0,2061.9
 Laki1783,allgrain,subdivision,Delhi,False,False,0.0,0.0
-Laki1783,allgrain,country,Iceland,False,True,0.0,2061.9
+Laki1783,allgrain,country,Iceland,True,True,0.0,2061.9
 MillenniumDrought,allgrain,subdivision,Australian Capital Territory,False,False,0.0,0.0
 NoSummer,allgrain,country,Andorra,False,False,0.0,0.0
 NoSummer,allgrain,country,Isle of Man,False,False,0.0,0.0
@@ -15,7 +15,7 @@ NoSummer,allgrain,subdivision,Massachusetts,True,True,0.0,0.0
 NoSummer,allgrain,subdivision,New Hampshire,False,False,0.0,0.0
 NoSummer,allgrain,subdivision,Rhode Island,False,False,0.0,0.0
 NoSummer,allgrain,subdivision,Vermont,False,False,0.0,0.0
-NoSummer,allgrain,country,Iceland,False,True,0.0,2061.9
+NoSummer,allgrain,country,Iceland,True,True,0.0,2061.9
 NoSummer,allgrain,country,Malta,True,True,0.0,0.0
 PotatoFamine,allgrain,country,Liechtenstein,False,False,0.0,0.0
 Drought18761878,maize,country,Singapore,False,False,0.0,0.0
@@ -23,11 +23,11 @@ Drought18761878,maize,country,Brunei Darussalam,True,True,0.0,0.0
 GreatFamine,maize,country,Isle of Man,False,False,0.0,0.0
 GreatFamine,maize,country,Ireland,True,True,0.0,0.0
 GreatFamine,maize,country,Finland,True,True,0.0,0.0
-GreatFamine,maize,country,Iceland,False,True,0.0,0.0
+GreatFamine,maize,country,Iceland,True,True,0.0,0.0
 GreatFamine,maize,country,Norway,True,True,0.0,0.0
 GreatFamine,maize,country,United Kingdom of Great Britain and Northern Ireland,True,True,0.0,0.0
 Laki1783,maize,subdivision,Delhi,False,False,0.0,0.0
-Laki1783,maize,country,Iceland,False,True,0.0,0.0
+Laki1783,maize,country,Iceland,True,True,0.0,0.0
 Liberia,maize,country,Liberia,True,True,0.0,0.0
 MillenniumDrought,maize,subdivision,Australian Capital Territory,False,False,0.0,0.0
 NoSummer,maize,country,Andorra,False,False,0.0,0.0
@@ -45,7 +45,7 @@ NoSummer,maize,subdivision,Vermont,False,False,0.0,0.0
 NoSummer,maize,country,Ireland,True,True,0.0,0.0
 NoSummer,maize,country,Estonia,True,True,0.0,0.0
 NoSummer,maize,country,Finland,True,True,0.0,0.0
-NoSummer,maize,country,Iceland,False,True,0.0,0.0
+NoSummer,maize,country,Iceland,True,True,0.0,0.0
 NoSummer,maize,country,Latvia,True,True,0.0,0.0
 NoSummer,maize,country,Malta,True,True,0.0,0.0
 NoSummer,maize,country,Norway,True,True,0.0,0.0
@@ -57,6 +57,7 @@ PotatoFamine,maize,country,United Kingdom of Great Britain and Northern Ireland,
 Solomon,maize,country,Solomon Islands,True,True,0.0,0.0
 Drought18761878,rice,country,Singapore,False,False,0.0,0.0
 DustBowl,rice,subdivision,Colorado,True,True,0.0,0.0
+DustBowl,rice,subdivision,Kansas,True,True,0.0,0.0
 DustBowl,rice,subdivision,Nebraska,True,True,0.0,0.0
 DustBowl,rice,subdivision,New Mexico,True,True,0.0,0.0
 DustBowl,rice,subdivision,North Dakota,True,True,0.0,0.0
@@ -73,7 +74,7 @@ GreatFamine,rice,country,Ireland,True,True,0.0,0.0
 GreatFamine,rice,country,Czechia,True,True,0.0,0.0
 GreatFamine,rice,country,Finland,True,True,0.0,0.0
 GreatFamine,rice,country,Germany,True,True,0.0,0.0
-GreatFamine,rice,country,Iceland,False,True,0.0,0.0
+GreatFamine,rice,country,Iceland,True,True,0.0,0.0
 GreatFamine,rice,country,Luxembourg,True,True,0.0,0.0
 GreatFamine,rice,country,Netherlands,True,True,0.0,0.0
 GreatFamine,rice,country,Norway,True,True,0.0,0.0
@@ -81,7 +82,7 @@ GreatFamine,rice,country,Poland,True,True,0.0,0.0
 GreatFamine,rice,country,Sweden,True,True,0.0,0.0
 GreatFamine,rice,country,United Kingdom of Great Britain and Northern Ireland,True,True,0.0,0.0
 Laki1783,rice,subdivision,Delhi,False,False,0.0,0.0
-Laki1783,rice,country,Iceland,False,True,0.0,0.0
+Laki1783,rice,country,Iceland,True,True,0.0,0.0
 MillenniumDrought,rice,subdivision,Australian Capital Territory,False,False,0.0,0.0
 MillenniumDrought,rice,subdivision,South Australia,True,True,0.0,0.0
 MillenniumDrought,rice,subdivision,Tasmania,True,True,0.0,0.0
@@ -109,7 +110,7 @@ NoSummer,rice,country,Czechia,True,True,0.0,0.0
 NoSummer,rice,country,Finland,True,True,0.0,0.0
 NoSummer,rice,country,Germany,True,True,0.0,0.0
 NoSummer,rice,country,Croatia,True,True,0.0,0.0
-NoSummer,rice,country,Iceland,False,True,0.0,0.0
+NoSummer,rice,country,Iceland,True,True,0.0,0.0
 NoSummer,rice,country,Latvia,True,True,0.0,0.0
 NoSummer,rice,country,Slovakia,True,True,0.0,0.0
 NoSummer,rice,country,Luxembourg,True,True,0.0,0.0
@@ -154,10 +155,10 @@ ENSO2015_2016,wheat,country,Nicaragua,True,True,0.0,0.0
 ENSO2015_2016,wheat,country,Viet Nam,True,True,0.0,0.0
 EastTimor,wheat,country,Timor-Leste,True,True,0.0,0.0
 GreatFamine,wheat,country,Isle of Man,False,False,0.0,0.0
-GreatFamine,wheat,country,Iceland,False,True,0.0,0.0
+GreatFamine,wheat,country,Iceland,True,True,0.0,0.0
 Haiti,wheat,country,Haiti,True,True,0.0,0.0
 Laki1783,wheat,subdivision,Delhi,False,False,0.0,0.0
-Laki1783,wheat,country,Iceland,False,True,0.0,0.0
+Laki1783,wheat,country,Iceland,True,True,0.0,0.0
 Laos,wheat,country,Lao Peoples Democratic Republic,True,True,0.0,0.0
 Liberia,wheat,country,Liberia,True,True,0.0,0.0
 MillenniumDrought,wheat,subdivision,Australian Capital Territory,False,False,0.0,0.0
@@ -172,7 +173,7 @@ NoSummer,wheat,subdivision,New Hampshire,False,False,0.0,0.0
 NoSummer,wheat,subdivision,Newfoundland and Labrador,True,True,0.0,0.0
 NoSummer,wheat,subdivision,Rhode Island,False,False,0.0,0.0
 NoSummer,wheat,subdivision,Vermont,False,False,0.0,0.0
-NoSummer,wheat,country,Iceland,False,True,0.0,0.0
+NoSummer,wheat,country,Iceland,True,True,0.0,0.0
 NoSummer,wheat,country,Malta,True,True,0.0,0.0
 PotatoFamine,wheat,country,Liechtenstein,False,False,0.0,0.0
 SahelDrought2010,wheat,country,South Sudan,True,True,0.0,0.0

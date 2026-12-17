@@ -2,7 +2,7 @@
 
 | Data | Files | Source | Notes |
 |---|---|---|---|
-| Crop production and harvested area | SPAM 2020 V2r0 `…_P_TA.csv`, `…_H_TA.csv` (not in git) | IFPRI MapSPAM, 5 arc-minute grid, all technologies | Placement: [Installation](INSTALL.md#spam-2020) |
+| Crop production and harvested area | SPAM 2020 V2r2 (Harvard Dataverse doi:10.7910/DVN/SWPENT, V6.0) `…_P_TA.csv`, `…_H_TA.csv` (not in git; convert with `scripts/data/prepare_spam_v2r2.py`) | IFPRI MapSPAM, 5 arc-minute grid, all technologies | Placement: [Installation](INSTALL.md#spam-2020) |
 | World grain production, consumption, ending stocks | `USDAdata/grains_world_usdapsd_*_jul142026.csv`, `usda_psd_1961to2025_*.csv` | USDA FAS Production, Supply and Distribution (PSD) | Refreshed 2026-07-14 with `scripts/data/refresh_usda_data.py`; method in `USDAdata/data_provenance.txt` |
 | Event footprints | `ancillary/DisruptionCountry.xls`, `ancillary/DisruptionStateProvince.xls` (one sheet per event) | Michael J. Puma's MATLAB-era event catalogue | Never edited; inventory in [EVENT_FOOTPRINT_AUDIT](../EVENT_FOOTPRINT_AUDIT.md) |
 | Footprint corrections | `ancillary/event_footprint_overrides_v1.csv` and the evidence tables for Laki 1783 and El Niño 2015–16 | Places traced to opened sources | Applied by `agrichter/data/events.py`; see [Laki](../LAKI_FOOTPRINT_CHECK.md) and [El Niño](../ENSO2015_FOOTPRINT_CHECK.md) |
@@ -45,13 +45,16 @@ mean of ten FAOSTAT items in the historical crosswalk, rounded half up
 (346.5 to 347). It is a proxy for the group, not a production-weighted average.
 SPAM 2020 MILL corresponds to small millet, SMIL in the historical crosswalk.
 
-For USDA PSD Allgrain only, divide total SPAM grain energy by the comparable
-mass in grams. The denominator converts paddy tonnes to milled tonnes using
-the [FAO example](https://www.fao.org/4/X9892E/X9892E03.htm) of 0.67, also used
-for the mass comparison in Table S2. This assumption does not reduce the energy
-of paddy. The derived blend is 3.594788864 kcal/g, used without rounding.
-The eight masses in `spam2020_mass_mt.json` are all-row sums of the corresponding
-SPAM 2020 V2r0 global P_TA columns in tonnes, rounded to 0.1 tonne. The envelope
+For USDA PSD Allgrain only, the factor is the SPAM 2020 mass-weighted mean of the
+factors on USDA's own basis. USDA reports rice as milled, so SPAM paddy tonnes are
+converted to milled tonnes with the [FAO example](https://www.fao.org/4/X9892E/X9892E03.htm)
+rate of 0.67 (also used for the mass comparison in Table S2) and valued at FAO's milled-rice
+factor, 360 kcal/100 g; the other grains keep their SPAM factors. The blend is 3.4864 kcal/g
+on SPAM 2020 V2r2, used without rounding (Michael's choice, 17 Dec 2026). The earlier blend,
+SPAM paddy energy divided by the milled-basis mass, was 3.5948 kcal/g; it mixed the two bases,
+because FAO's paddy factor (280) implies a milled recovery of 280/360 = 0.78, not 0.67.
+The eight masses in `spam2020V2r2_mass_mt.json` (written by `scripts/data/prepare_spam_v2r2.py --write-mass`) are all-row sums of the corresponding
+SPAM 2020 V2r2 global P_TA columns in tonnes; `spam2020V2r0_mass_mt.json` keeps the V2r0 sums, rounded to 0.1 tonne. The envelope
 calculation separately aligns positive harvested area and production.
 
 Run with AGRICHTER_SPAM_ROOT set. The offline check reads the MATLAB files

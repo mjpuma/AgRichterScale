@@ -33,7 +33,7 @@ Event points are each footprint's **2020 exposure** at loss fraction 1, not obse
 
 ```bash
 pip install -r requirements.txt
-export AGRICHTER_SPAM_ROOT=/path/to/spam    # SPAM 2020 V2r0 CSVs, not in git
+export AGRICHTER_SPAM_ROOT=/path/to/spam    # SPAM 2020 V2r2 CSVs (scripts/data/prepare_spam_v2r2.py), not in git
 bash scripts/manuscript/make_all.sh         # all figures and tables into results/
 ```
 

@@ -9,7 +9,7 @@ producers do not dominate the eye (set HATCH_SMALL = False to turn this off). Gr
 Insets: the national envelopes of eight example countries with both axes in percent of the national total
 (grain area disrupted, production disrupted), the 1:1 line (uniform yields) dotted and 10% of area dashed;
 the number at lower right is the width at 10%. Examples (chosen with Michael, 2026-12-15): USA, France,
-Russia, China above the map and Brazil, Nigeria, South Africa, India below, each row west to east so the
+Russia, China above the map and Brazil, Nigeria, Zimbabwe, India below, each row west to east so the
 leader lines do not cross.
 
 Output: results/figure3_location_leverage.png, .svg and .pdf
@@ -57,7 +57,7 @@ TOP = [
 BOTTOM = [
     ('Brazil', 'Brazil', (-51.0, -11.0)),
     ('Nigeria', 'Nigeria', (8.0, 9.5)),
-    ('South Africa', 'South Africa', (26.0, -28.5)),
+    ('Zimbabwe', 'Zimbabwe', (29.9, -19.0)),   # PNAS review: South Africa's V2r2 low-yield floor (Fig. S3 note)
     ('India', 'India', (78.5, 21.0)),
 ]
 EXAMPLES = TOP + BOTTOM

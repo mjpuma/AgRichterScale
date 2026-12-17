@@ -86,10 +86,8 @@ class TestStaticMappingAgainstSpam:
 
     @pytest.fixture(scope='class')
     def spam_fips(self):
-        spam_csv = (Path(__file__).parent.parent.parent
-                    / 'spam2020V2r0_global_harvested_area'
-                    / 'spam2020V2r0_global_harvested_area'
-                    / 'spam2020V2r0_global_H_TA.csv')
+        from agrichter.core.config import Config
+        spam_csv = Config(crop_type="allgrain", root_dir=".").get_file_paths()["harvest_area"]
         if not spam_csv.exists():
             pytest.skip("SPAM CSV not available")
         df = pd.read_csv(spam_csv, usecols=['FIPS0', 'ADM0_NAME'])
@@ -117,10 +115,15 @@ class TestStaticMappingAgainstSpam:
         'GNQ': 'Equatorial Guinea',
         'TMP': 'Timor',
     }
+    # scripts/data/prepare_spam_v2r2.py keeps only cells with grain or potato area or production.
+    # Equatorial Guinea's 313 V2r2 cells have none of the nine crops.
+    NO_GRAIN_V2R2 = {'GNQ'}
 
     @pytest.mark.parametrize('iso3,name_fragment', sorted(NAME_CHECKS.items()))
     def test_fips_resolves_to_expected_country_name(self, spam_fips, iso3, name_fragment):
         fips = ISO3_TO_FIPS_STATIC[iso3]
+        if fips not in spam_fips and iso3 in self.NO_GRAIN_V2R2:
+            pytest.skip(f'{iso3} has no grain or potato cells in SPAM 2020 V2r2, so the prepared grid omits it')
         assert fips in spam_fips, f"FIPS {fips} ({iso3}) absent from SPAM grid"
         assert name_fragment.lower() in spam_fips[fips].lower(), (
             f"{iso3} -> FIPS {fips} resolves to '{spam_fips[fips]}', "

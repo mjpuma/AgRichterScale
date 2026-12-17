@@ -13,6 +13,8 @@ Provenance: Nov-Dec 2026 audit (PR 22); documented in docs/ENSO2015_FOOTPRINT_CH
 results/enso2015_footprint_sensitivity.csv gives Figure 1 the catalogue-footprint marker for El Nino.
 Moved to scripts/audit/ in the 2026-12-15 cleanup.
 """
+import os
+SPAM_RELEASE = os.environ.get('AGRICHTER_SPAM_RELEASE', 'V2r2')  # as agrichter.core.energy
 import argparse
 import logging
 import math
@@ -108,7 +110,7 @@ def main():
         config = Config(crop_type=crop, root_dir=ROOT, use_dynamic_thresholds=True)
         for key, folder in (("production", "production"), ("harvest_area", "harvested_area"), ("yield", "yield")):
             name = config.data_files[key].name
-            config.data_files[key] = Path(a.spam_root) / f"spam2020V2r0_global_{folder}" / f"spam2020V2r0_global_{folder}" / name
+            config.data_files[key] = Path(a.spam_root) / f"spam2020{SPAM_RELEASE}_global_{folder}" / f"spam2020{SPAM_RELEASE}_global_{folder}" / name
         grid = GridDataManager(config)
         grid.load_spam_data()
         mapper = SpatialMapper(config, grid)
@@ -121,7 +123,7 @@ def main():
             res = calc.calculate_single_event(EVENT, ev)
             fails = ";".join(f"{int(f['country_code'])}:{f['reason']}" for f in calc.mapping_failures)
             rows.append(row(crop, variant, res["harvest_area_loss_ha"], res["production_loss_kcal"],
-                            "SPAM 2020 V2r0" + (f"; mapping failures {fails}" if fails else ""),
+                            f"SPAM 2020 {SPAM_RELEASE}" + (f"; mapping failures {fails}" if fails else ""),
                             res.get("grid_cells_count", "")))
     out = Path(a.out)
     out.parent.mkdir(parents=True, exist_ok=True)

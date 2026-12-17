@@ -119,7 +119,10 @@ def fmt_check(ok):
 def main():
     """Run the checks for the global and national envelopes, write the CSV and LaTeX, and return 1 if any fails."""
     all_pass = True
-    events_all = pd.read_csv('results/historical_events_computed.csv')
+    # The manuscript's events: PotatoFamine's grain rows are a legacy placeholder (potatoes are in Fig. S7),
+    # and events with no mapped production have no point to check (PNAS review, Dec 2026).
+    events_all = pd.read_csv('results/historical_events_computed.csv').query(
+        "event_name != 'PotatoFamine' and production_loss_kcal > 0")
     usda_prod = load_usda_wide('production')
 
     # ---------- Panel A: global crops ----------
