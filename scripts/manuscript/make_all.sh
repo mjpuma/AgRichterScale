@@ -4,9 +4,9 @@
 #   bash scripts/manuscript/make_all.sh            # everything (about 15-30 minutes)
 #   bash scripts/manuscript/make_all.sh --recompute  # also rebuild the Fig 2 and Fig 3 caches
 #
-# Needs SPAM 2020 V2r0 production and harvested-area CSVs in the repository root, or set
-# AGRICHTER_SPAM_ROOT to the folder that holds spam2020V2r0_global_production/ and
-# spam2020V2r0_global_harvested_area/. Outputs go to results/ (see scripts/README.md for the
+# Needs SPAM 2020 V2r2 production and harvested-area CSVs (scripts/data/prepare_spam_v2r2.py) in the
+# repository root, or set AGRICHTER_SPAM_ROOT to the folder that holds spam2020V2r2_global_production/ and
+# spam2020V2r2_global_harvested_area/ (AGRICHTER_SPAM_RELEASE=V2r0 reproduces the earlier V2r0 outputs). Outputs go to results/ (see scripts/README.md for the
 # map from each output to its Overleaf file name). Each script's log goes to logs/manuscript/.
 set -euo pipefail
 cd "$(dirname "$0")/../.."
@@ -23,6 +23,11 @@ run() {
 
 # 0. Event points (2020 exposure at loss fraction 1) used by Figs 1, 2, 4, S5 and Table S2
 run step0_event_points.py
+# Geographic checks of the event footprints (exit non-zero on a mismatch), then the footprint sensitivities
+python3 scripts/audit/independent_event_check.py
+python3 scripts/audit/event_grid_coverage.py logs/manuscript/step0_event_points.log "${AGRICHTER_SPAM_ROOT:-.}"
+python3 scripts/audit/laki_footprint_sensitivity.py --spam-root "${AGRICHTER_SPAM_ROOT:-.}" --out results/laki_footprint_sensitivity.csv
+python3 scripts/audit/enso_footprint_sensitivity.py --spam-root "${AGRICHTER_SPAM_ROOT:-.}" --out results/enso2015_footprint_sensitivity.csv
 # 1-4. Main figures (Fig 3 and Table S3 need the per-country metrics first)
 run fig1_event_timeline.py
 run fig2_hp_envelopes.py ${RECOMPUTE}
@@ -40,4 +45,7 @@ run figS6_productive_land.py
 run tableS1_thresholds.py
 run tableS2_verification.py
 run tableS3_country_leverage.py
+python3 scripts/audit/event_coverage_sensitivity.py
+# PNAS review manuscript: Figs 1, 2, 4 and S4, S5, S7 (results/*_categories.png, *_observed*.png, figureS7_potatoes.png)
+run review_figures.py
 echo "All manuscript figures and tables rebuilt in results/."

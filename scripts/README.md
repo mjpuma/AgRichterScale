@@ -15,7 +15,7 @@ Scripts that were superseded are listed in `docs/RETIRED_SCRIPTS.md`, with the c
 
 ```bash
 pip install -r requirements.txt
-export AGRICHTER_SPAM_ROOT=/path/to/folder/with/spam2020V2r0_global_production   # if SPAM is not in the repo root
+export AGRICHTER_SPAM_ROOT=/path/to/folder/with/spam2020V2r2_global_production   # if SPAM is not in the repo root
 bash scripts/manuscript/make_all.sh
 ```
 
@@ -51,7 +51,7 @@ These are committed outputs of `scripts/audit/laki_footprint_sensitivity.py` and
 
 ## Data the scripts need
 
-- SPAM 2020 V2r0 production and harvested-area CSVs (not in git, about 290 MB each).
+- SPAM 2020 V2r2 production and harvested-area CSVs (not in git; Harvard Dataverse doi:10.7910/DVN/SWPENT, converted with `scripts/data/prepare_spam_v2r2.py`). Set `AGRICHTER_SPAM_RELEASE=V2r0` to reproduce the earlier V2r0 outputs.
 - `USDAdata/` (USDA PSD world grain production, consumption and ending stocks, refreshed 2026-07-14).
 - `ancillary/`: the event footprint workbooks, the footprint overrides, the event metadata and the code tables.
 - Natural Earth borders, which cartopy downloads on first use (Fig. 3 and Fig. S1).

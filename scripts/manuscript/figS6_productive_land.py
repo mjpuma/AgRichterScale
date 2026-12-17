@@ -67,7 +67,8 @@ def main():
 
     keep = (prod_df[GRAINS].sum(axis=1).values > 0) & (harv_df[GRAINS].sum(axis=1).values > 0)
     P, H = calc._prepare_cell_data(prod_df[keep], harv_df[keep])   # kcal, ha: the envelope's own conversion
-    A = H * 0.01
+    P = np.asarray(P, dtype=float)   # double precision for the cumulative sums (PNAS review, Dec 2026)
+    A = np.asarray(H, dtype=float) * 0.01
     x, y = prod_df.loc[keep, 'x'].values, prod_df.loc[keep, 'y'].values
     country = prod_df.loc[keep, 'ADM0_NAME'].astype(str).values
     Y = P / H
@@ -78,16 +79,21 @@ def main():
     bg[j, i] = np.log10(P)
     rows, masks = [], {}
     for name, order, M in (('upper', np.argsort(-Y, kind='stable'), M_up), ('lower', np.argsort(Y, kind='stable'), M_lo)):
-        target = 10 ** M
+        # Exact crossing on the ranked cells, with the last cell taken fractionally, rather than the
+        # sampled-envelope M_D (PNAS review, Dec 2026).
+        target = np.interp(stocks, np.cumsum(P[order], dtype=float), np.cumsum(A[order], dtype=float))
+        M = np.log10(target)
         cum = np.cumsum(A[order])
         take = order[cum - A[order] < target]   # cells taken, the last one partly
         frac_last = (target - (cum[len(take) - 1] - A[take[-1]])) / A[take[-1]]
         prod_taken = P[take].sum() - (1 - frac_last) * P[take[-1]]
-        assert abs(prod_taken / stocks - 1) < 2e-3, f'{name}: map production {prod_taken:.4e} != stocks {stocks:.4e}'
+        assert abs(prod_taken / stocks - 1) < 1e-8, f'{name}: map production {prod_taken:.4e} != stocks {stocks:.4e}'
         mask = np.zeros((NY, NX), bool)
         mask[j[take], i[take]] = True
         masks[name] = mask
-        top = pd.Series(A[take], index=country[take]).groupby(level=0).sum().sort_values(ascending=False)
+        weights = A[take].copy()
+        weights[-1] *= frac_last   # count only the part of the last cell that is taken
+        top = pd.Series(weights, index=country[take]).groupby(level=0).sum().sort_values(ascending=False)
         rows.append(dict(bound=name, M_D=M, area_km2=target, share_world_area=target / A.sum(),
                          cells=len(take), production_kcal=prod_taken, share_world_production=prod_taken / P.sum(),
                          top_countries='; '.join(f'{c} {100 * a / target:.0f}%' for c, a in top.head(5).items())))

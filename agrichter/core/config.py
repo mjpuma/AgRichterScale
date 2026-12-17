@@ -16,6 +16,7 @@ import logging
 from pathlib import Path
 from typing import Dict, List, Optional, Union
 
+from .energy import SPAM_RELEASE
 from .constants import (
     CROP_INDICES, CALORIC_CONTENT, THRESHOLDS, DISRUPTION_RANGES,
     PRODUCTION_RANGES, EVENT_COLORS, EVENT_MARKERS, GRAMS_PER_METRIC_TON,
@@ -145,12 +146,13 @@ class Config:
         # SPAM folders; ancillary tables still come from root_dir.
         spam_root = Path(os.environ['AGRICHTER_SPAM_ROOT']) if os.environ.get('AGRICHTER_SPAM_ROOT') else self.root_dir
         if self.spam_version == '2020':
-            spam_prod_dir = spam_root / 'spam2020V2r0_global_production' / 'spam2020V2r0_global_production'
-            spam_harvest_dir = spam_root / 'spam2020V2r0_global_harvested_area' / 'spam2020V2r0_global_harvested_area'
-            spam_yield_dir = spam_root / 'spam2020V2r0_global_yield' / 'spam2020V2r0_global_yield'
-            production_file = spam_prod_dir / 'spam2020V2r0_global_P_TA.csv'
-            harvest_area_file = spam_harvest_dir / 'spam2020V2r0_global_H_TA.csv'
-            yield_file = spam_yield_dir / 'spam2020V2r0_global_Y_TA.csv'
+            r = SPAM_RELEASE
+            spam_prod_dir = spam_root / f'spam2020{r}_global_production' / f'spam2020{r}_global_production'
+            spam_harvest_dir = spam_root / f'spam2020{r}_global_harvested_area' / f'spam2020{r}_global_harvested_area'
+            spam_yield_dir = spam_root / f'spam2020{r}_global_yield' / f'spam2020{r}_global_yield'
+            production_file = spam_prod_dir / f'spam2020{r}_global_P_TA.csv'
+            harvest_area_file = spam_harvest_dir / f'spam2020{r}_global_H_TA.csv'
+            yield_file = spam_yield_dir / f'spam2020{r}_global_Y_TA.csv'
         else:  # 2010
             spam_prod_dir = self.root_dir / 'spam2010_global_production'
             spam_harvest_dir = self.root_dir / 'spam2010_global_harvested_area'

@@ -1,6 +1,7 @@
 """Energy inputs from the pinned FoodNutritionDB model, available offline."""
 import hashlib
 import json
+import os
 from pathlib import Path
 
 SOURCE_COMMIT = 'c32d577cd856c8c4a9e51eeec8cfa80cd9aa4b16'
@@ -30,15 +31,37 @@ CALORIC_CONTENT = {key: row['kcal_per_100g'] / 100
 # Mass comparison only (FAO Food Balance Sheets Handbook, ch. 3).
 # This factor never multiplies the Annex I paddy energy value.
 RICE_MILLING_RATE = 0.67
-SPAM_MASS_MT = json.loads((DATA / 'spam2020_mass_mt.json').read_text())
+# SPAM 2020 release. V2r2 (IFPRI, Harvard Dataverse doi:10.7910/DVN/SWPENT, dataset version 6.0) is the
+# manuscript's release since the Dec 2026 PNAS review; V2r0 is kept so earlier outputs can be reproduced.
+SPAM_RELEASES = ('V2r2', 'V2r0')
+SPAM_RELEASE = os.environ.get('AGRICHTER_SPAM_RELEASE', 'V2r2')
+if SPAM_RELEASE not in SPAM_RELEASES:
+    raise ValueError(f'AGRICHTER_SPAM_RELEASE must be one of {SPAM_RELEASES}')
+
+
+def spam_mass_mt(release=SPAM_RELEASE):
+    """Global SPAM 2020 production (t) of the eight grains for one release."""
+    return json.loads((DATA / f'spam2020{release}_mass_mt.json').read_text())
+
+
+SPAM_MASS_MT = spam_mass_mt()
 
 
 def allgrain_kcal_per_g(mass):
-    """SPAM energy per gram on the USDA PSD mass basis (milled rice)."""
+    """Energy per gram of the USDA PSD all-grain mass (milled-rice basis), weighted by SPAM 2020 masses.
+
+    USDA PSD reports rice as milled, so SPAM paddy rice enters on the same basis: its mass is multiplied by
+    the milling rate and valued at the FAO milled-rice factor (3.60 kcal/g). The other grains keep their
+    SPAM factors. Michael chose this definition on 2026-12-17 (about 3.49 kcal/g on SPAM 2020 V2r2). The
+    earlier definition, SPAM paddy-rice energy divided by the milled-basis mass (3.5948 kcal/g), mixed the
+    two bases: FAO's paddy factor (2.80) implies a milled recovery of 2.80/3.60 = 0.78, not 0.67.
+    """
     if set(mass) != set(SPAM_KCAL_PER_G) - {'SMIL_A'}:
         raise ValueError('Unexpected SPAM 2020 grain basket')
-    energy = sum(mass[key] * SPAM_KCAL_PER_G[key] for key in mass)
-    comparable_mass = sum(mass.values()) - (1 - RICE_MILLING_RATE) * mass['RICE_A']
+    milled_rice = RICE_MILLING_RATE * mass['RICE_A']
+    energy = sum(mass[key] * SPAM_KCAL_PER_G[key] for key in mass if key != 'RICE_A') \
+        + milled_rice * CALORIC_CONTENT['Rice']
+    comparable_mass = sum(mass.values()) - mass['RICE_A'] + milled_rice
     return energy / comparable_mass
 
 

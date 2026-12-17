@@ -12,6 +12,8 @@ SPAM 2020 harvested area and production inside the listed places, counted in ful
 Provenance: Nov-Dec 2026 audit (PR 14); documented in docs/FIGURE_REDRAW_2026-11.md. Moved to scripts/audit/
 in the 2026-12-15 cleanup.
 """
+import os
+SPAM_RELEASE = os.environ.get('AGRICHTER_SPAM_RELEASE', 'V2r2')  # as agrichter.core.energy
 import argparse
 import csv
 import logging
@@ -52,7 +54,7 @@ def main():
         # The old tree has no SPAM root option, so point only the SPAM files elsewhere.
         for key, folder in (("production", "production"), ("harvest_area", "harvested_area"), ("yield", "yield")):
             name = config.data_files[key].name
-            config.data_files[key] = spam_root / f"spam2020V2r0_global_{folder}" / f"spam2020V2r0_global_{folder}" / name
+            config.data_files[key] = spam_root / f"spam2020{SPAM_RELEASE}_global_{folder}" / f"spam2020{SPAM_RELEASE}_global_{folder}" / name
         grid = GridDataManager(config)
         grid.load_spam_data()
         events = EventsProcessor(config).process_event_sheets({"country": country_sheets, "state": state_sheets})
