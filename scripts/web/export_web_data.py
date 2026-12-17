@@ -64,9 +64,12 @@ def thin(area, kcal):
 
 
 def main():
+    """Compute every crop's envelope, buffers and events and write site/data/agrichter.json."""
     logging.disable(logging.WARNING)
     stats = calculate_shocks()
     kpt_all = 1e9 * Config(crop_type='allgrain', root_dir='.').get_caloric_content()   # kcal per 1000 MT
+    # USDA linear-trend production in the last year (kcal). Exported for reference only: the explorer's share
+    # denominator is the SPAM 2020 total ('total_kcal' below), as in Fig. 4 (site/app.js, refProduction).
     world = stats['current_trend_prod'] * kpt_all
     events = pd.read_csv(ROOT / 'results' / 'historical_events_computed.csv')
     viz = AgRichterScaleVisualizer(Config(crop_type='allgrain', root_dir='.'), use_event_types=True)

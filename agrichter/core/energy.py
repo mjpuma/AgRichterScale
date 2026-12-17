@@ -11,6 +11,7 @@ MODEL_FILE = DATA / 'model_energy_factors_fao_v1.json'
 
 
 def read_model(path):
+    """Read the pinned FoodNutritionDB energy model; refuse any file whose git blob hash, unit or approval status differs."""
     raw = path.read_bytes()
     blob = hashlib.sha1(b'blob %d\0' % len(raw) + raw).hexdigest()
     if blob != MODEL_BLOB:
@@ -65,4 +66,8 @@ def allgrain_kcal_per_g(mass):
     return energy / comparable_mass
 
 
+# Known residual (bug review, 2026-12-17): the SPAM side still values paddy rice at 2.80 kcal per g of paddy,
+# while 0.67 t milled x 3.60 kcal/g = 2.41 kcal per g of paddy on the USDA milled basis. SPAM all-grain kcal (the
+# envelopes, the event points and the Fig. 4 denominator) is therefore about 3% higher than on a strict milled
+# basis, and rice-only envelopes about 16% higher relative to the rice buffers. Michael kept FAO's paddy factor.
 CALORIC_CONTENT['Allgrain'] = allgrain_kcal_per_g(SPAM_MASS_MT)

@@ -61,7 +61,11 @@ LABEL_POS = {
 
 def envelope_crossings():
     """Return {'1 Month': M_D, '3 Months': M_D}: where the global all-grain upper envelope first reaches
-    each supply threshold (first envelope step at or above it, no interpolation)."""
+    each supply threshold (first envelope step at or above it, no interpolation).
+
+    The envelope has 1,000 points spaced evenly in log10(area), so this step value lies at most about 0.007
+    M_D above the interpolated crossing used in Fig. 4, Fig. S5 and the text (5.24 vs 5.235, 5.84 vs 5.839):
+    invisible at the figure's scale. Noted in the 2026-12-17 bug review."""
     cfg = Config(crop_type='allgrain', root_dir=str(ROOT), use_dynamic_thresholds=True)
     prod, harv = GridDataManager(cfg).load_spam_data()
     env = HPEnvelopeCalculatorV2(cfg).calculate_hp_envelope(prod, harv)
@@ -75,6 +79,7 @@ def envelope_crossings():
 
 def main():
     # --- events: all-grain rows only, with numeric start and end years
+    """Draw Figure 1: each event's M_D against its onset year, with the 1-month and 3-month crossing lines."""
     ev = pd.read_csv(ROOT / 'results/historical_events_computed.csv')
     ev = ev[ev.crop_type == 'allgrain'].copy()
     ev['y0'] = ev.year_start.astype(int)

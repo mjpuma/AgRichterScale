@@ -107,6 +107,8 @@ def calculate_shocks():
       avg_cons            mean 2019-2021 world Allgrain consumption (1000 MT)
       avg_stocks          mean 2019-2021 world Allgrain ending stocks (1000 MT)
     """
+    # The USDA file of 14 July 2026 runs from 1960/61 to 2025/26 (the last year is a USDA estimate). sigma is the
+    # population standard deviation (np.std, ddof=0) of the 66 fractional departures.
     prod_df = load_usda_wide("production")
     allgrain_prod = prod_df[(prod_df['Commodity'] == 'Allgrain') & (prod_df['Country'] == 'World')].sort_values('Year').copy()
     years, vals = allgrain_prod['Year'].values, allgrain_prod['Value'].values
@@ -120,6 +122,7 @@ def calculate_shocks():
     ref_years = [2019, 2020, 2021]
 
     def get_ref_val(df, commodity):
+        """Mean World value of one USDA commodity over the 2019-2021 reference years (1000 MT)."""
         subset = df[(df['Commodity'] == commodity) & (df['Country'] == 'World') & (df['Year'].isin(ref_years))]
         return subset['Value'].mean()
 

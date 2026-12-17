@@ -45,6 +45,7 @@ RTOL = 1e-6
 
 
 def read(letter):
+    """Read one raw SPAM layer (H or P) with the eight grain columns, indexed by grid_code."""
     path, = SPAM.glob(f'spam2020{RELEASE}_global_*/*/spam2020{RELEASE}_global_{letter}_TA.csv')
     cols = ['grid_code', 'ADM0_NAME', 'ADM1_NAME'] + [c.upper() + '_A' for c in CROPS]
     d = pd.read_csv(path, usecols=cols, keep_default_na=False).set_index('grid_code', verify_integrity=True)
@@ -57,6 +58,7 @@ def region(name):
 
 
 def places(event, table, overrides):
+    """[(country, [subdivisions])] of an event's footprint, from the overrides if it has one, else from the table."""
     rows = overrides[overrides.event_id == event] if event in set(overrides.event_id) else \
         table[table.event_id == event].rename(columns={'workbook_name': 'name', 'place_level': 'level'})
     subs = rows[rows.level == 'subdivision']
@@ -66,6 +68,7 @@ def places(event, table, overrides):
 
 
 def main():
+    """Recompute every event-crop point and exit non-zero if any differs from the production run."""
     h, p = read('H'), read('P')
     geo = h[['ADM0_NAME', 'ADM1_NAME']].combine_first(p[['ADM0_NAME', 'ADM1_NAME']])
     h, p = h.reindex(geo.index, fill_value=0), p.reindex(geo.index, fill_value=0)

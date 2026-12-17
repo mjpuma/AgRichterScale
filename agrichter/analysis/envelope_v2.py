@@ -271,7 +271,11 @@ class HPEnvelopeCalculatorV2:
         # Sum harvest area across selected crops (keep in hectares for envelope_builder)
         total_harvest_ha = harvest_km2[crop_columns].sum(axis=1).values
         
-        # Pre-filter: Remove cells with zero or negative values
+        # Pre-filter: Remove cells with zero or negative values. This is the "zero-production filter" of the
+        # Methods: a cell needs both production and area in the crop basket. GridDataManager applies the same
+        # rule when SPAM is loaded (_apply_global_crop_filter), so the events are summed over the same cells,
+        # and scripts/audit/independent_event_check.py repeats it from the raw CSVs. NaN fails both tests and
+        # is dropped here too.
         # (envelope_builder will do this too, but doing it here provides better logging)
         valid_mask = (total_production > 0) & (total_harvest_ha > 0)
         n_dropped = np.sum(~valid_mask)

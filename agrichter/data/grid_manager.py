@@ -142,6 +142,20 @@ class GridDataManager:
         # Validate data structure
         self._validate_data_structure()
         
+        # Production and harvested area must describe the same cell on the same row: the envelope divides
+        # them row by row (yield = P / H), and _apply_global_crop_filter applies one mask to both tables.
+        # Equal row counts alone do not prove that (bug review, 2026-12-17): when the counts match, the
+        # grid_code columns are compared as well, and a mismatch stops the run instead of pairing the
+        # production of one cell with the area of another. (The V2r2 tables written by
+        # scripts/data/prepare_spam_v2r2.py share one row order, so this check passes on them.)
+        if (len(self.production_df) == len(self.harvest_area_df)
+                and 'grid_code' in self.production_df.columns and 'grid_code' in self.harvest_area_df.columns
+                and not np.array_equal(self.production_df['grid_code'].values,
+                                       self.harvest_area_df['grid_code'].values)):
+            raise ValueError(
+                "SPAM production and harvested-area tables have the same number of rows but not the same "
+                "grid_code order; rebuild them with scripts/data/prepare_spam_v2r2.py")
+
         # Align production and harvest dataframes to common coordinates
         if len(self.production_df) != len(self.harvest_area_df):
             logger.warning(
@@ -189,7 +203,8 @@ class GridDataManager:
             if keys_match:
                 logger.info("✅ Production and harvest dataframes properly aligned by coordinates")
             else:
-                logger.error("❌ CRITICAL ERROR: Production and harvest dataframes not aligned after sorting!")
+                # Stop rather than continue with rows that pair different cells (bug review, 2026-12-17)
+                raise ValueError("Production and harvest dataframes are not aligned after sorting by coordinates")
             
             # Remove temporary coordinate key
             self.production_df = self.production_df.drop('coord_key', axis=1)
@@ -243,7 +258,9 @@ class GridDataManager:
             logger.warning(f"Crop columns not found in data. Prod: {prod_cols}, Harv: {harv_cols}")
             return
         
-        # Calculate total production and harvest for selected crops
+        # Calculate total production and harvest for selected crops. The two Series are combined with '&'
+        # below, which aligns them on the index labels; the row-order check in load_spam_data guarantees
+        # that equal labels mean the same grid cell.
         total_production = self.production_df[prod_cols].sum(axis=1)
         total_harvest = self.harvest_area_df[harv_cols].sum(axis=1)
         

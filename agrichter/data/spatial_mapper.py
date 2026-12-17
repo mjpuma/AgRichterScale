@@ -36,7 +36,9 @@ ISO3_TO_FIPS_STATIC: Dict[str, str] = {
     'BLZ': 'BH', 'BOL': 'BL', 'BRA': 'BR', 'BRB': 'BB', 'BRN': 'BX',
     'BTN': 'BT', 'BWA': 'BC', 'CAF': 'CT', 'CAN': 'CA', 'CHE': 'SZ',
     'CHL': 'CI', 'CHN': 'CH', 'CMR': 'CM', 'COD': 'CG', 'COG': 'CF',
-    'COL': 'CO', 'CRI': 'CS', 'CSK': 'LO', 'CUB': 'CU', 'CYP': 'CY',
+    # (No 'CSK' entry: Czechoslovakia had been mapped to 'LO', Slovakia alone. It has no GDAM code in
+    # CountryCode_Convert.xls, so no event reached it; removed in the 2026-12-17 bug review.)
+    'COL': 'CO', 'CRI': 'CS', 'CUB': 'CU', 'CYP': 'CY',
     'CZE': 'EZ', 'DEU': 'GM', 'DJI': 'DJ', 'DMA': 'DO', 'DNK': 'DA',
     'DOM': 'DR', 'DZA': 'AG', 'ECU': 'EC', 'EGY': 'EG', 'ERI': 'ER',
     'ESP': 'SP', 'EST': 'EN', 'ETH': 'ET', 'FIN': 'FI', 'FJI': 'FJ',
@@ -879,7 +881,9 @@ class SpatialMapper:
         if len(grid_cells) == 0 or len(state_codes) == 0:
             return pd.DataFrame()
         
-        # Try matching by FIPS1 (numeric state code)
+        # Try matching by FIPS1 (numeric state code). Note: if any numeric code matches, the names in the
+        # same list are not looked at. The event workbooks list subdivisions by name only, and SPAM 2020's
+        # FIPS1 values are strings such as 'US20', so in practice every call goes to the name branch below.
         if 'FIPS1' in grid_cells.columns:
             # Convert state_codes to numeric if possible
             numeric_codes = []
@@ -904,6 +908,10 @@ class SpatialMapper:
             # Known spelling differences between the event sheets and SPAM
             aliases = {
                 'jammu and kashmir': 'jammu & kashmir',
+                # SPAM 2020 spells Japanese prefectures in Kunrei-shiki romanization ('Hukusima', 'Hyoogo',
+                # 'Tiba'). Only Fukushima is used (Laki 'traced_any_cause' sensitivity, Tohoku); it had been
+                # silently dropped (docs/LAKI_FOOTPRINT_CHECK.md). Added in the 2026-12-17 bug review.
+                'fukushima': 'hukusima',
             }
             adm1_lower = grid_cells['ADM1_NAME'].str.lower()
             matches_list = []

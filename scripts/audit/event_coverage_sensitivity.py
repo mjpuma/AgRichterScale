@@ -4,6 +4,7 @@ import pandas as pd
 
 
 def main():
+    """Add the official statistics for places SPAM does not cover back to the event points and report the change."""
     gaps = pd.read_csv('results/event_grid_coverage.csv')
     points = pd.read_csv('results/historical_events_computed.csv')
     ratios = pd.read_csv('results/figureS5_numbers.csv')

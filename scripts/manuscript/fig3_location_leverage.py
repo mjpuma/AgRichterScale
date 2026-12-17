@@ -169,6 +169,7 @@ def add_row(fig, ax_map, row, m, env, y0, top):
 
 
 def main():
+    """Draw Figure 3: the envelope-width map and the normalised country examples."""
     m = pd.read_csv(OUT / 'country_envelope_metrics.csv')
     # use the cached example envelopes unless asked to recompute or an example is missing from the cache
     env = pd.read_csv(CACHE) if CACHE.exists() else None

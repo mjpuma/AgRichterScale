@@ -60,6 +60,7 @@ def first_crossing(areas, values, threshold):
 
 
 def main():
+    """Build each country's envelope and write results/country_envelope_metrics.csv."""
     cfg = Config(crop_type='allgrain', root_dir=str(ROOT), use_dynamic_thresholds=True)
     gm = GridDataManager(cfg)
     prod, harv = gm.load_spam_data()

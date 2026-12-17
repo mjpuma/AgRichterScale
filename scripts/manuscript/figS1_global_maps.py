@@ -37,6 +37,7 @@ from agrichter.visualization import journal_style
 
 
 def main():
+    """Draw Fig. S1: SPAM 2020 production and harvested-area maps for each crop basket, and log the totals."""
     journal_style.apply()
     fig, axes = plt.subplots(4, 2, figsize=(14, 15), subplot_kw=dict(projection=ccrs.Robinson()))
     fig.subplots_adjust(left=.015, right=.985, top=.96, bottom=.085, hspace=.09, wspace=.035)
