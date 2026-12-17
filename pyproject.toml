@@ -81,3 +81,6 @@ python_files = ["test_*.py"]
 python_classes = ["Test*"]
 python_functions = ["test_*"]
 addopts = "--cov=agrichter --cov-report=html --cov-report=term-missing"
+
+[tool.setuptools.package-data]
+"agrichter.core" = ["foodnutritiondb/*.json"]

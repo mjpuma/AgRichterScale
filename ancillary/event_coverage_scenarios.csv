@@ -1,0 +1,14 @@
+place,crop,area,production,units,source
+Iceland,BARL_A,1500,7287,ha_t,FAOSTAT QCL 2020 area 99 item 44 elements 5312 and 5510 snapshot 2026-11-19
+Delhi,WHEA_A,19220,82870,ha_t,Delhi Economic Survey 2020-21 Table 7.2
+Delhi,BARL_A,60,180,ha_t,Delhi Economic Survey 2020-21 Table 7.2
+Delhi,PMIL_A,1075,2361,ha_t,Delhi Economic Survey 2020-21 Table 7.2
+Delhi,MAIZ_A,20,102,ha_t,Delhi Economic Survey 2020-21 Table 7.2
+Delhi,RICE_A,5840,25200,ha_t,Delhi Economic Survey 2020-21 Table 7.2
+Connecticut,MAIZ_A,4129,618138,acre_bu,USDA Census of Agriculture 2022 Table 25 corn for grain
+Massachusetts,MAIZ_A,3629,566817,acre_bu,USDA Census of Agriculture 2022 Table 25 corn for grain
+New Hampshire,MAIZ_A,1635,241211,acre_bu,USDA Census of Agriculture 2022 Table 25 corn for grain
+Rhode Island,MAIZ_A,196,17155,acre_bu,USDA Census of Agriculture 2022 Table 25 corn for grain
+Vermont,MAIZ_A,12028,2109952,acre_bu,USDA Census of Agriculture 2022 Table 25 corn for grain
+Australian Capital Territory,WHEA_A,197.2,267.9,ha_t,SPAM 2010 v2r0 TI + TR
+Australian Capital Territory,OCER_A,41.1,35,ha_t,SPAM 2010 v2r0 TI + TR

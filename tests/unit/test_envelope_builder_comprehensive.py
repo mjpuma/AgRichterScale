@@ -116,7 +116,7 @@ class TestSyntheticData:
             "Interpolated upper envelope not non-decreasing"
         
         # Test 6: Dominance after interpolation
-        assert np.all(interp['P_up_interp'] >= interp['P_low_interp']), \
+        assert np.all(interp['P_up_interp'] >= (1 - 1e-12) * interp['P_low_interp']), \
             "Dominance violated after interpolation"
 
     
@@ -156,7 +156,7 @@ class TestSyntheticData:
         
         # Dominance
         interp = result['interpolated']
-        assert np.all(interp['P_up_interp'] >= interp['P_low_interp'])
+        assert np.all(interp['P_up_interp'] >= (1 - 1e-12) * interp['P_low_interp'])
     
     def test_synthetic_extreme_yield_range(self):
         """Test with extreme yield range (3+ orders of magnitude)."""
@@ -191,7 +191,7 @@ class TestSyntheticData:
         assert np.all(np.diff(interp['P_up_interp']) >= 0)
         
         # Dominance
-        assert np.all(interp['P_up_interp'] >= interp['P_low_interp'])
+        assert np.all(interp['P_up_interp'] >= (1 - 1e-12) * interp['P_low_interp'])
         
         # Check that we have extreme yield range (span >= 1000)
         span = Y_mt_per_ha.max() / Y_mt_per_ha.min()

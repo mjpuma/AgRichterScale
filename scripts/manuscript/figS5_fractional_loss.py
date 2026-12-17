@@ -120,8 +120,8 @@ def main():
     ax.set_yscale('log')
     ax.set_xlim(1, 7)
     ax.set_ylim(1e8, 2e16)
-    ax.set_xlabel(r'Magnitude $M_D$ = log$_{10}$(harvested area affected, km$^2$)')
-    ax.set_ylabel('Production lost (kcal)')
+    ax.set_xlabel(r'Magnitude ($M_D$)')
+    ax.set_ylabel('Production disrupted (kcal)')
 
     out = Path('results/figureS5_fractional_loss_sensitivity.png')
     fig.savefig(out, dpi=300, bbox_inches='tight', facecolor='white')

@@ -120,7 +120,7 @@ def write(out, rows):
     out = Path(out)
     out.parent.mkdir(parents=True, exist_ok=True)
     with open(out, "w", newline="", encoding="utf-8") as h:
-        w = csv.DictWriter(h, fieldnames=list(rows[0]))
+        w = csv.DictWriter(h, fieldnames=list(rows[0]), lineterminator='\n')
         w.writeheader()
         w.writerows(rows)
     print(f"wrote {out} ({len(rows)} rows)")

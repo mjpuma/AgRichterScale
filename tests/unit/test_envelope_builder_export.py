@@ -172,7 +172,7 @@ class TestTask71InterpolatedEnvelopeCurves:
         df_upper = pd.read_csv(output_paths['upper_csv'], comment='#')
         
         # Check dominance
-        assert (df_upper['upper_P_mt'] >= df_lower['lower_P_mt']).all()
+        assert (df_upper['upper_P_mt'] >= (1 - 1e-12) * df_lower['lower_P_mt']).all()
 
 
 class TestTask72DiscreteSequences:

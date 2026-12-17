@@ -18,7 +18,7 @@ import numpy as np
 
 from ..core.config import Config
 from ..core.utils import ProgressReporter
-from .envelope_builder import build_envelope
+from .envelope_builder import build_envelope, dominance_violation_mask
 from .convergence_validator import ConvergenceValidator
 
 
@@ -232,7 +232,7 @@ class HPEnvelopeCalculatorV2:
         Returns:
             Tuple of (production_kcal_array, harvest_ha_array)
         """
-        from ..core.constants import CALORIC_CONTENT, GRAMS_PER_METRIC_TON, HECTARES_TO_KM2
+        from ..core.constants import GRAMS_PER_METRIC_TON, HECTARES_TO_KM2
         
         # Get crop columns based on config
         crop_columns = [col for col in production_kcal.columns if col.endswith('_A')]
@@ -257,14 +257,14 @@ class HPEnvelopeCalculatorV2:
         
         self.logger.info(f"Using crop columns: {crop_columns}")
         
-        # kcal per gram of SPAM harvested mass for each column (rice: paddy -> milled first)
+        # kcal per gram of SPAM harvested mass for each column (rice: paddy directly)
         from ..core.constants import SPAM_KCAL_PER_G
 
         # Convert production from metric tons to kcal for each crop separately
         total_production = np.zeros(len(production_kcal))
         for crop_col in crop_columns:
             crop_mt = production_kcal[crop_col].values
-            caloric_content = SPAM_KCAL_PER_G.get(crop_col, CALORIC_CONTENT['MixedGrain'])
+            caloric_content = SPAM_KCAL_PER_G[crop_col]
             crop_kcal = crop_mt * GRAMS_PER_METRIC_TON * caloric_content
             total_production += crop_kcal
         
@@ -478,13 +478,10 @@ class HPEnvelopeCalculatorV2:
         upper_prod = envelope_data['upper_bound_production']
         lower_prod = envelope_data['lower_bound_production']
         
-        violations = np.sum(upper_prod < lower_prod)
-        if violations > 0:
-            self.logger.warning(f"Found {violations} cases where upper bound < lower bound")
-            # This should not happen with V2 builder due to clipping
-            if 'v2_summary' in envelope_data:
-                self.logger.info("V2 builder should have prevented this via clipping")
-        
+        violations = np.sum(dominance_violation_mask(lower_prod, upper_prod))
+        if violations:
+            raise HPEnvelopeError(f"Upper bound below lower bound at {violations} points")
+
         # Validate convergence properties if available
         if 'convergence_validated' in envelope_data:
             convergence_status = envelope_data['convergence_validated']

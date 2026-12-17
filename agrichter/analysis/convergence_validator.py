@@ -5,7 +5,7 @@ the total (area, production) point, the upper bound dominates the lower, product
 both bounds are monotone. If an endpoint misses the total, enforce_convergence() corrects it and the
 envelope is checked again. Table S2 reports these checks.
 
-Provenance: Python port (Dec 2025); unchanged since.
+Provenance: Python port (Dec 2025).
 """
 
 import logging
@@ -13,6 +13,8 @@ from typing import Dict, List, Tuple, Optional, Any
 from dataclasses import dataclass
 import numpy as np
 import pandas as pd
+
+from .envelope_builder import dominance_violation_mask
 
 
 @dataclass
@@ -307,7 +309,7 @@ class ConvergenceValidator:
             return False
         
         # Upper bound should be >= lower bound at all points
-        dominance_violations = np.sum(upper_production < lower_production)
+        dominance_violations = np.sum(dominance_violation_mask(lower_production, upper_production))
         
         if dominance_violations > 0:
             self.logger.warning(f"Found {dominance_violations} upper bound dominance violations")

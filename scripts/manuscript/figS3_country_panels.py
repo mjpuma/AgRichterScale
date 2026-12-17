@@ -130,7 +130,7 @@ def load_real_events(country_key: str, config: Config, grid_manager: GridDataMan
         return pd.DataFrame()
 
 
-def calculate_country_envelope(country_key: str, country_name_spam: str, global_production: float = None):
+def calculate_country_envelope(country_key: str, country_name_spam: str, global_production: float = None, grids=None):
     """Calculate H-P envelope for a specific country and scale thresholds."""
     logger.info(f"  Calculating envelope for {country_key} (SPAM name='{country_name_spam}')...")
     
@@ -138,10 +138,10 @@ def calculate_country_envelope(country_key: str, country_name_spam: str, global_
     config = Config(crop_type='allgrain', root_dir='.', use_dynamic_thresholds=True)
 
     
-    # Load data
-    grid_manager = GridDataManager(config)
+    # Reuse the loaded all-grain grid, keeping threshold configs country-specific.
+    grid_manager = grids if grids is not None else GridDataManager(config)
     prod_df, harv_df = grid_manager.load_spam_data()
-    
+
     # Filter by country name (ADM0_NAME)
     if 'ADM0_NAME' in prod_df.columns:
         prod_df_country = prod_df[prod_df['ADM0_NAME'] == country_name_spam]
@@ -188,7 +188,44 @@ def get_global_stats():
     
     global_production = grid_manager.get_crop_production(prod_df, config.get_crop_indices(), convert_to_kcal=True)
     logger.info(f"  Global Production (All Grains): {global_production:.2e} kcal")
-    return global_production
+    return global_production, grid_manager
+
+
+def journal_panel(country, data, folder):
+    """SI panels use the same colours, units, symbols and thresholds as Figure 2."""
+    import numpy as np
+    from agrichter.visualization import journal_style
+    from scripts.manuscript.fig2_hp_envelopes import FILL, NAVY, STYLES, THRESH, consolidate
+
+    with mpl.rc_context():
+        mpl.rcParams.update(mpl.rcParamsDefault)
+        journal_style.apply()
+        fig, ax = plt.subplots(figsize=(6.6, 5.5))
+        env = data['envelope']
+        x = np.log10(env['disruption_areas'])
+        low, high = env['lower_bound_production'], env['upper_bound_production']
+        ax.fill_between(x, low, high, color=FILL, lw=0)
+        ax.plot(x, low, color=NAVY, lw=1.6)
+        ax.plot(x, high, color=NAVY, lw=1.6)
+        for key, (label, color, style) in THRESH.items():
+            ax.axhline(data['config'].thresholds[key], color=color, ls=style, lw=2, label=label)
+        events = data['events']
+        if events.empty:
+            raise ValueError(f'Missing event data for {country}')
+        for event in events[events.production_loss_kcal > 0].itertuples():
+            color, symbol = STYLES[consolidate(event.event_type)]
+            ax.scatter(np.log10(event.harvest_area_loss_ha / 100), event.production_loss_kcal,
+                       marker=symbol, s=70, color=color, edgecolors='black', lw=.6, zorder=4)
+        ax.set_yscale('log')
+        ax.set(xlim=(-1, 5.6), ylim=(1e6, 4e14), xlabel='Magnitude ($M_D$)',
+               ylabel='Production disrupted (kcal)')
+        ax.set_yticks([1e6, 1e8, 1e10, 1e12, 1e14])
+        ax.minorticks_off()
+        ax.legend(loc='lower right', fontsize=13)
+        fig.tight_layout()
+        for ext in ('png', 'svg'):
+            fig.savefig(folder / f'figure3_{country.lower()}_individual.{ext}', dpi=300)
+        plt.close(fig)
 
 
 def main():
@@ -203,7 +240,7 @@ def main():
         results_dir.mkdir(exist_ok=True)
         
         # Get global stats for scaling thresholds
-        global_production = get_global_stats()
+        global_production, grids = get_global_stats()
         
         # Ensure individual plots directory exists
         individual_dir = results_dir / 'individual_plots'
@@ -229,7 +266,7 @@ def main():
             try:
                 country_name_spam = COUNTRY_NAMES[country_key]
                 envelope_data, config, grid_manager, country_prod, country_harv = calculate_country_envelope(
-                    country_key, country_name_spam, global_production
+                    country_key, country_name_spam, global_production, grids
                 )
                 
                 if not envelope_data:
@@ -248,6 +285,10 @@ def main():
                     'harv': country_harv
                 }
                 
+                if country_key in ('Egypt', 'Australia'):
+                    journal_panel(country_key, plot_data[country_key], individual_dir)
+                    continue
+
                 # Create visualizer
                 visualizer = HPEnvelopeVisualizer(config)
                 
@@ -271,7 +312,7 @@ def main():
                 logger.error(f"  ❌ Failed to process {country_key}: {e}")
                 import traceback
                 logger.error(traceback.format_exc())
-                continue
+                raise
         
         # Selection: USA, Egypt (Stiff), China, India, Brazil, France
         selected_countries = ['USA', 'Egypt', 'China', 'India', 'Brazil', 'France']
