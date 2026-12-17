@@ -41,6 +41,7 @@ run figS3_country_panels.py
 run figS4_tail_sensitivity.py
 run figS5_fractional_loss.py
 run figS6_productive_land.py
+run figS8_yield_cap.py   # yield-cap sensitivity (SPAM cells above record yields)
 # Supplementary tables (Table S2 exits non-zero if any envelope invariant fails)
 run tableS1_thresholds.py
 run tableS2_verification.py

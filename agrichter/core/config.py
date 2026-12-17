@@ -73,6 +73,12 @@ class Config:
                 from ..data.usda import create_usda_threshold_system
                 self.usda_loader, self.threshold_calculator = create_usda_threshold_system()
             except Exception as e:
+                # A silent fallback would draw the legacy T1-T4 lines (constants.THRESHOLDS) in place of the
+                # USDA buffers, for example when a script runs outside the repository root. Stop instead,
+                # unless AGRICHTER_ALLOW_STATIC_THRESHOLDS=1 asks for the old behaviour (bug review, 2026-12-17).
+                if os.environ.get('AGRICHTER_ALLOW_STATIC_THRESHOLDS') != '1':
+                    raise ConfigError(f"USDA thresholds unavailable ({e}); run from the repository root or set "
+                                      f"AGRICHTER_ALLOW_STATIC_THRESHOLDS=1 for the legacy static thresholds")
                 logging.warning(f"Failed to initialize USDA system, falling back to static thresholds: {e}")
                 self.use_dynamic_thresholds = False
         
@@ -209,6 +215,9 @@ class Config:
                 }
                 logging.info(f"Using consumption-based thresholds for {self.crop_type}: {self.thresholds}")
             except Exception as e:
+                # Same rule as above: no silent switch to the legacy thresholds (bug review, 2026-12-17)
+                if os.environ.get('AGRICHTER_ALLOW_STATIC_THRESHOLDS') != '1':
+                    raise ConfigError(f"Failed to calculate USDA thresholds for {self.crop_type}: {e}")
                 logging.warning(f"Failed to calculate dynamic thresholds, using static: {e}")
                 self.thresholds = THRESHOLDS[self.crop_type]
         else:

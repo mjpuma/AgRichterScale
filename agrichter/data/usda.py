@@ -460,6 +460,7 @@ class AgriPhaseThresholdCalculator:
             years = list(range(year_range[0], year_range[1] + 1))
 
             def world_allgrain_mean(data_type: str) -> float:
+                """Mean of the USDA PSD World 'Allgrain' row over `years` (1000 MT)."""
                 df = load_usda_wide(data_type, data_dir=self.usda_loader.data_dir)
                 sub = df[(df['Commodity'] == 'Allgrain')
                          & (df['Country'] == 'World')

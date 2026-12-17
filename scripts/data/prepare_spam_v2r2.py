@@ -62,6 +62,7 @@ def archive_members(src):
 
 
 def read_ta(data, letter):
+    """Read the all-technology (_TA) CSV for layer H or P from one inner archive, indexed by grid_code."""
     with zipfile.ZipFile(io.BytesIO(data)) as inner:
         member, = [k for k in inner.namelist() if k.endswith(f'_{letter}_TA.csv')]
         with inner.open(member) as f:
@@ -70,6 +71,7 @@ def read_ta(data, letter):
 
 
 def main():
+    """Check the archives, join H and P on grid_code, and write the two tables (and optionally the mass JSON)."""
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('source', help='dataverse_files.zip, or a folder holding the two *.csv.zip files')
     ap.add_argument('--out', default='.', help='SPAM root to write (default: repository root)')

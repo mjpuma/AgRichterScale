@@ -26,6 +26,7 @@ ANNEX_BLOB = 'f1302bdb2835f778f10c248836d105d0ac10e3a7'
 
 
 def verify_source(checkout):
+    """Check that every factor in the pinned model reproduces from FAO Annex I (needs a FoodNutritionDB checkout)."""
     read_model(checkout / 'reference_metadata' / MODEL_FILE.name)
     raw = (checkout / MODEL['source_file']).read_bytes()
     if hashlib.sha1(b'blob %d\0' % len(raw) + raw).hexdigest() != ANNEX_BLOB:
@@ -42,6 +43,7 @@ def verify_source(checkout):
 
 
 def verify_legacy():
+    """Check the model's SPAM crop codes and factors against the original MATLAB-era workbooks in ancillary/."""
     cross = xlrd.open_workbook(str(ROOT / 'ancillary/Foodcodes_SPAMtoFAOSTAT.xls')).sheet_by_index(0)
     table = xlrd.open_workbook(str(ROOT / 'ancillary/Nutrition_SPAMcrops.xls')).sheet_by_index(0)
     for key, row in MODEL['spam_crops'].items():
@@ -52,6 +54,7 @@ def verify_legacy():
 
 
 def main():
+    """Run the factor checks, confirm the SPAM 2020 masses, and write results/kcal_factor_check.csv."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--fndb', type=Path, help=f'FoodNutritionDB checkout at {SOURCE_COMMIT}')
     args = parser.parse_args()

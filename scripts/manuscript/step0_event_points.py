@@ -45,6 +45,7 @@ COLUMN_ORDER = [
 
 
 def main():
+    """Compute the event points for the four crops and write results/historical_events_computed.csv."""
     results_dir = ROOT / 'results'
     results_dir.mkdir(exist_ok=True)
     all_events_for_export = []
@@ -56,7 +57,11 @@ def main():
         grid_manager.load_spam_data()
         events_data = load_real_events(crop, config, grid_manager)
         if events_data.empty:
-            continue
+            # load_real_events logs an error and returns an empty table when any step fails. Skipping the
+            # crop here would write a CSV without its rows and every figure would silently lose those
+            # points, so stop instead (bug review, 2026-12-17).
+            logger.error(f'No events were computed for {crop}; see the error above')
+            return 1
         export_df = events_data.copy()
         export_df['crop_type'] = crop
         # Short publication label ("Dust Bowl 1930s" etc.) from the canonical EVENT_LABELS table

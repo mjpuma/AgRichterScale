@@ -44,7 +44,7 @@ The traced variants narrow China to the North China Plain (Hebei, Shandong, Hena
 
 Only the workbook footprint is above the 3-month buffer. Mapping notes from the run:
 
-- SPAM spells Fukushima "Hukusima", so it is missing from `traced_any_cause`. Adding it moves all-grain from 0.485× to 0.486×.
+- SPAM spells Fukushima "Hukusima". It was missing from `traced_any_cause` until the 2026-12-17 bug review added the alias (agrichter/data/spatial_mapper.py); on V2r0 adding it moved all-grain from 0.485× to 0.486×.
 - SPAM has no Delhi unit under India, so Delhi adds nothing in any variant, the workbook one included.
 - Iceland has no SPAM grain cells. Its zero means no grain area, not no impact.
 - Liechtenstein and the Holy See have no FIPS mapping (workbook variants only).

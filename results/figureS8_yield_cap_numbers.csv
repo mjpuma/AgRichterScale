@@ -1,0 +1,144 @@
+kind,scenario,item,value
+cap_t_per_ha,record,WHEA_A,17.95
+cap_t_per_ha,record,BARL_A,16.2
+cap_t_per_ha,record,MAIZ_A,39.15656053374
+cap_t_per_ha,record,RICE_A,18.7725
+cap_t_per_ha,record,SORG_A,16.179346482
+cap_t_per_ha,record,MILL_A,16.179346482
+cap_t_per_ha,record,PMIL_A,16.179346482
+cap_t_per_ha,record,OCER_A,16.179346482
+cells_capped,record,allgrain,47415.0
+world_production_change,record,allgrain,-0.00021830630788954863
+cap_t_per_ha,p99.9,WHEA_A,10.330579131395353
+cap_t_per_ha,p99.9,BARL_A,10.75978037159622
+cap_t_per_ha,p99.9,MAIZ_A,25.150890868596882
+cap_t_per_ha,p99.9,RICE_A,17.351452072005713
+cap_t_per_ha,p99.9,SORG_A,11.03821688898921
+cap_t_per_ha,p99.9,MILL_A,9.112727494673296
+cap_t_per_ha,p99.9,PMIL_A,4.739298427562
+cap_t_per_ha,p99.9,OCER_A,13.379929094938658
+cells_capped,p99.9,allgrain,54370.0
+world_production_change,p99.9,allgrain,-0.0008472411188894524
+upper_ratio_at_MD,published,1,1.0
+upper_ratio_at_MD,published,2,1.0
+upper_ratio_at_MD,published,3,1.0
+upper_ratio_at_MD,published,4,1.0
+upper_ratio_at_MD,published,5,1.0
+upper_ratio_at_MD,published,6,1.0
+upper_crossing_MD,published,1-month supply,5.235480243445081
+upper_crossing_MD,published,3-month supply,5.839003695245685
+upper_crossing_MD,published,Total stocks,5.939966319389935
+lower_ratio_at_MD,published,1,1.0
+lower_ratio_at_MD,published,2,1.0
+lower_ratio_at_MD,published,3,1.0
+lower_ratio_at_MD,published,4,1.0
+lower_ratio_at_MD,published,5,1.0
+lower_ratio_at_MD,published,6,1.0
+lower_crossing_MD,published,1-month supply,6.310062270162397
+lower_crossing_MD,published,3-month supply,6.569258334994223
+lower_crossing_MD,published,Total stocks,6.609491610742643
+event_kcal_ratio,published,GreatFamine,1.0
+event_kcal_ratio,published,Laki1783,1.0
+event_kcal_ratio,published,NoSummer,1.0
+event_kcal_ratio,published,PotatoFamine,1.0
+event_kcal_ratio,published,Drought18761878,1.0
+event_kcal_ratio,published,SovietFamine1921,1.0
+event_kcal_ratio,published,ChineseFamine1960,1.0
+event_kcal_ratio,published,DustBowl,1.0
+event_kcal_ratio,published,SahelDrought2010,1.0
+event_kcal_ratio,published,MillenniumDrought,1.0
+event_kcal_ratio,published,NorthKorea1990s,1.0
+event_kcal_ratio,published,ENSO2015_2016,1.0
+event_kcal_ratio,published,Solomon,1.0
+event_kcal_ratio,published,Vanuatu,1.0
+event_kcal_ratio,published,EastTimor,1.0
+event_kcal_ratio,published,Haiti,1.0
+event_kcal_ratio,published,SierraLeone,1.0
+event_kcal_ratio,published,Liberia,1.0
+event_kcal_ratio,published,Yemen,1.0
+event_kcal_ratio,published,Ethiopia,1.0
+event_kcal_ratio,published,Laos,1.0
+event_kcal_ratio,published,Bangladesh,1.0
+event_kcal_ratio,published,Syria,1.0
+upper_ratio_at_MD,record,1,0.7791464527145275
+upper_ratio_at_MD,record,2,0.9276346720570862
+upper_ratio_at_MD,record,3,0.9742311662062172
+upper_ratio_at_MD,record,4,0.9884016041057293
+upper_ratio_at_MD,record,5,0.9972592154494117
+upper_ratio_at_MD,record,6,0.9993901364221036
+upper_crossing_MD,record,1-month supply,5.236617364214936
+upper_crossing_MD,record,3-month supply,5.839470941448587
+upper_crossing_MD,record,Total stocks,5.940359720149229
+lower_ratio_at_MD,record,1,0.9999999996620226
+lower_ratio_at_MD,record,2,0.9999999993792746
+lower_ratio_at_MD,record,3,0.9998811388920263
+lower_ratio_at_MD,record,4,0.9998399470635727
+lower_ratio_at_MD,record,5,0.9999886261720324
+lower_ratio_at_MD,record,6,0.9998323247502012
+lower_crossing_MD,record,1-month supply,6.310075500264861
+lower_crossing_MD,record,3-month supply,6.569268955541919
+lower_crossing_MD,record,Total stocks,6.609502501988087
+event_kcal_ratio,record,GreatFamine,0.9989669570188442
+event_kcal_ratio,record,Laki1783,0.9999643282384563
+event_kcal_ratio,record,NoSummer,0.9999682037938212
+event_kcal_ratio,record,PotatoFamine,0.998842512227662
+event_kcal_ratio,record,Drought18761878,0.9998629653110358
+event_kcal_ratio,record,SovietFamine1921,0.9999950101453561
+event_kcal_ratio,record,ChineseFamine1960,0.9999152548066456
+event_kcal_ratio,record,DustBowl,1.0
+event_kcal_ratio,record,SahelDrought2010,0.9999987283852855
+event_kcal_ratio,record,MillenniumDrought,0.9999949249899416
+event_kcal_ratio,record,NorthKorea1990s,0.9999975517011244
+event_kcal_ratio,record,ENSO2015_2016,0.9995950134970367
+event_kcal_ratio,record,Solomon,1.0
+event_kcal_ratio,record,Vanuatu,1.0
+event_kcal_ratio,record,EastTimor,1.0
+event_kcal_ratio,record,Haiti,1.0
+event_kcal_ratio,record,SierraLeone,1.0
+event_kcal_ratio,record,Liberia,1.0
+event_kcal_ratio,record,Yemen,1.0
+event_kcal_ratio,record,Ethiopia,0.9999471374611394
+event_kcal_ratio,record,Laos,0.999999682124426
+event_kcal_ratio,record,Bangladesh,0.9999998057575596
+event_kcal_ratio,record,Syria,0.9999982104138405
+upper_ratio_at_MD,p99.9,1,0.5038785573614873
+upper_ratio_at_MD,p99.9,2,0.6218383647175767
+upper_ratio_at_MD,p99.9,3,0.7939722192402512
+upper_ratio_at_MD,p99.9,4,0.9492493095392316
+upper_ratio_at_MD,p99.9,5,0.9901708844075029
+upper_ratio_at_MD,p99.9,6,0.997667393773195
+upper_crossing_MD,p99.9,1-month supply,5.239454430702976
+upper_crossing_MD,p99.9,3-month supply,5.840773029866692
+upper_crossing_MD,p99.9,Total stocks,5.941462667291775
+lower_ratio_at_MD,p99.9,1,0.9999999996620226
+lower_ratio_at_MD,p99.9,2,0.9999999993792746
+lower_ratio_at_MD,p99.9,3,0.9998811388920263
+lower_ratio_at_MD,p99.9,4,0.9998399470635727
+lower_ratio_at_MD,p99.9,5,0.999349697154591
+lower_ratio_at_MD,p99.9,6,0.9995917997357193
+lower_crossing_MD,p99.9,1-month supply,6.31009576845069
+lower_crossing_MD,p99.9,3-month supply,6.569292431935591
+lower_crossing_MD,p99.9,Total stocks,6.609526478781608
+event_kcal_ratio,p99.9,GreatFamine,0.9981907896076189
+event_kcal_ratio,p99.9,Laki1783,0.9998397884425025
+event_kcal_ratio,p99.9,NoSummer,0.9996282076562835
+event_kcal_ratio,p99.9,PotatoFamine,0.9979895862393315
+event_kcal_ratio,p99.9,Drought18761878,0.9988340528285359
+event_kcal_ratio,p99.9,SovietFamine1921,0.9999950101453561
+event_kcal_ratio,p99.9,ChineseFamine1960,0.9996334803646917
+event_kcal_ratio,p99.9,DustBowl,0.9999999311827247
+event_kcal_ratio,p99.9,SahelDrought2010,0.9999966405880821
+event_kcal_ratio,p99.9,MillenniumDrought,0.9999185883803133
+event_kcal_ratio,p99.9,NorthKorea1990s,0.9999975517011244
+event_kcal_ratio,p99.9,ENSO2015_2016,0.9965611202354138
+event_kcal_ratio,p99.9,Solomon,1.0
+event_kcal_ratio,p99.9,Vanuatu,1.0
+event_kcal_ratio,p99.9,EastTimor,1.0
+event_kcal_ratio,p99.9,Haiti,1.0
+event_kcal_ratio,p99.9,SierraLeone,1.0
+event_kcal_ratio,p99.9,Liberia,1.0
+event_kcal_ratio,p99.9,Yemen,1.0
+event_kcal_ratio,p99.9,Ethiopia,0.998394937889755
+event_kcal_ratio,p99.9,Laos,0.999999682124426
+event_kcal_ratio,p99.9,Bangladesh,0.9978763473991082
+event_kcal_ratio,p99.9,Syria,0.9999982104138405

@@ -131,6 +131,7 @@ def outlines(shp):
 
 
 def main():
+    """Write the per-crop map layers, the event footprints and the world outline used by the explorer map."""
     ap = argparse.ArgumentParser()
     ap.add_argument('--naturalearth', required=True, help='path to naturalearth_lowres.shp')
     args = ap.parse_args()

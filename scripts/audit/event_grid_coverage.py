@@ -14,6 +14,7 @@ import pandas as pd
 
 
 def warnings(log):
+    """Parse the step0 log into (crop, event, key, place) for every country or subdivision that matched no grid cell."""
     found = set()
     events = set()
     for line in log.splitlines():
@@ -35,6 +36,7 @@ def warnings(log):
 
 
 def raw(root, kind, columns):
+    """Raw SPAM table (P or H) summed by country, FIPS0 and subdivision, before any production filter."""
     path, = root.glob(f'**/spam2020{SPAM_RELEASE}_global_{kind}_TA.csv')
     keys = ['ADM0_NAME', 'FIPS0', 'ADM1_NAME']
     frame = pd.read_csv(path, usecols=keys + columns, low_memory=False)
@@ -42,6 +44,7 @@ def raw(root, kind, columns):
 
 
 def main(log, root):
+    """Look up each unmatched place in the raw SPAM tables and record how much grain it holds there."""
     factors = pd.read_csv('results/kcal_factor_check.csv').set_index('column').kcal_per_g
     columns = list(factors.index[factors.index.str.endswith('_A')])
     prod, area = (raw(root, kind, columns) for kind in ['P', 'H'])
@@ -52,6 +55,7 @@ def main(log, root):
     for crop, event, key, value in warnings(log.read_text()):
         cols = columns if crop == 'allgrain' else [dict(wheat='WHEA_A', maize='MAIZ_A', rice='RICE_A')[crop]]
         def select(frame):
+            """Rows of the raw table that belong to the unmatched place (by FIPS0, or by country and first-part ADM1 name)."""
             if key != 'ADM1_NAME':
                 return frame[frame[key] == value]
             countries = places.loc[(places.workbook_name == value) & (places.event_id == event),

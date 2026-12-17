@@ -34,3 +34,9 @@ def test_exact_name_does_not_pull_in_longer_names():
 
 def test_unmatched_name_returns_nothing():
     assert _mapper()._filter_by_state(GRID, ['Kansas']).empty
+
+
+def test_fukushima_matches_spam_kunrei_spelling():
+    # SPAM 2020 writes Fukushima as 'Hukusima' (Kunrei-shiki); bug review 2026-12-17
+    grid = pd.DataFrame({'ADM1_NAME': ['Hukusima', 'Miyagi']})
+    assert _mapper()._filter_by_state(grid, ['Fukushima']).index.tolist() == [0]

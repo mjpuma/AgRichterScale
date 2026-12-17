@@ -55,6 +55,7 @@ def crossing(M, P, v):
 
 
 def main():
+    """Draw Fig. S6 and write the land behind the upper and lower bounds where each reaches total stocks."""
     journal_style.apply()
     config = Config(crop_type='allgrain', root_dir='.', use_dynamic_thresholds=True)
     prod_df, harv_df = GridDataManager(config).load_spam_data()

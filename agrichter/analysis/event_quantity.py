@@ -38,6 +38,7 @@ FIELDS = [
 
 
 def build_rows():
+    """One label row per registry event: whether it is plotted, and the note that its points are 2020 exposure."""
     with REGISTRY.open(newline="", encoding="utf-8") as handle:
         event_ids = [row["event_id"] for row in csv.DictReader(handle)]
     plotted = set(HISTORICAL_EVENTS)

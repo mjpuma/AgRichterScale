@@ -87,7 +87,10 @@ def data():
           'Total stocks': stats['avg_stocks'] * kpt / world}
     p = load_usda_wide('production')
     a = p[(p.Commodity == 'Allgrain') & (p.Country == 'World')].sort_values('Year')
-    obs = -stats['shocks']   # shortfall below trend is positive
+    # Shortfall below trend is positive. It is a share of that year's USDA trend value, while the envelope and
+    # buffers are shares of the SPAM 2020 total; the two denominators differ by a few percent (USDA trend 2025
+    # vs SPAM 2020 kcal), which does not show on the log axis.
+    obs = -stats['shocks']
     yrs = a.Year.values
     ev = pd.read_csv('results/historical_events_computed.csv')
     ev = ev[(ev.crop_type == 'allgrain') & (ev.production_loss_kcal > 0)].copy()

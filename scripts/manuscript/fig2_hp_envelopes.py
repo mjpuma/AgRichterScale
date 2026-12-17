@@ -174,6 +174,7 @@ def number_cluster(ax, mid):
 
 
 def main():
+    """Draw Figure 2 from the cache (rebuilt with --recompute or when missing)."""
     d = compute() if ('--recompute' in sys.argv or not CACHE.exists()) else pickle.load(open(CACHE, 'rb'))
     # Reset any style set while computing, then apply the journal style
     mpl.rcParams.update(mpl.rcParamsDefault)
