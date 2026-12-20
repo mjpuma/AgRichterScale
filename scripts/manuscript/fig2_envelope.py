@@ -62,6 +62,10 @@ SHORT = {'ChineseFamine1960': 'China 1959', 'ENSO2015_2016': 'El Niño 2015', 'D
          'Ethiopia': 'Ethiopia 1983'}
 
 
+# The Potato Famine is a potato failure; it is checked against the potato envelope in Fig. S7 and is left out of the
+# grain figures (Michael, 2026-12-20). The main-text grain analysis therefore has 22 events.
+NOT_GRAIN = {'PotatoFamine'}
+
 def data():
     """Collect everything the figure plots, with every quantity as a share of world grain production.
 
@@ -93,7 +97,7 @@ def data():
     obs = -stats['shocks']
     yrs = a.Year.values
     ev = pd.read_csv('results/historical_events_computed.csv')
-    ev = ev[(ev.crop_type == 'allgrain') & (ev.production_loss_kcal > 0)].copy()
+    ev = ev[(ev.crop_type == 'allgrain') & (ev.production_loss_kcal > 0) & ~ev.event_name.isin(NOT_GRAIN)].copy()
     ev['share'] = ev.production_loss_kcal / world
     viz = AgRichterScaleVisualizer(Config(crop_type='allgrain', root_dir='.'), use_event_types=True)
     ev['cls'] = ev.event_type.map(viz._consolidate_event_type)

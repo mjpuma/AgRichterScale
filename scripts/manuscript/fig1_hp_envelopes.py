@@ -39,6 +39,9 @@ from agrichter.visualization import journal_style  # noqa: E402
 
 OUT = ROOT / 'results'
 CACHE = OUT / 'cache' / 'fig1_envelopes.pkl'
+# The Potato Famine is a potato failure; it is checked against the potato envelope in Fig. S7 and is left out of the
+# grain figures (Michael, 2026-12-20). The main-text grain analysis therefore has 22 events.
+NOT_GRAIN = {'PotatoFamine'}
 CROPS = [('allgrain', 'All grains'), ('wheat', 'Wheat'), ('maize', 'Maize'), ('rice', 'Rice')]
 NAVY, FILL = '#08306b', '#c6dbef'   # envelope bounds and band
 # Config threshold key -> (legend label, colour, line style)
@@ -176,6 +179,8 @@ def number_cluster(ax, mid):
 def main():
     """Draw Figure 1 from the cache (rebuilt with --recompute or when missing)."""
     d = compute() if ('--recompute' in sys.argv or not CACHE.exists()) else pickle.load(open(CACHE, 'rb'))
+    for v in d.values():
+        v['ev'] = v['ev'][~v['ev'].event_name.isin(NOT_GRAIN)]
     # Reset any style set while computing, then apply the journal style
     mpl.rcParams.update(mpl.rcParamsDefault)
     journal_style.apply()
@@ -198,9 +203,12 @@ def main():
         ax.texts[-1].set_fontsize(14)   # the panel title is the last text added
 
     # The envelope and its bounds are described in the caption, not the legend
+    # Only driver classes that appear in the figure (none is Pest & Disease once the Potato Famine is left out)
+    present = {c for v in d.values() for c in v['ev'].event_type.apply(consolidate)}
     h = [mpl.lines.Line2D([0], [0], color=c, ls=ls, lw=2.0, label=lab) for lab, c, ls in THRESH.values()]
     h += [mpl.lines.Line2D([0], [0], marker=mk, color='w', markerfacecolor=c, markeredgecolor='#222222',
-                           markeredgewidth=0.6, markersize=10, label=k) for k, (c, mk) in STYLES.items()]
+                           markeredgewidth=0.6, markersize=10, label=k) for k, (c, mk) in STYLES.items()
+          if k in present]
     fig.legend(handles=h, loc='lower center', ncol=4, fontsize=13, frameon=False, bbox_to_anchor=(0.54, 0.02),
                columnspacing=1.8, handlelength=2.4)
     for ext in ('png', 'pdf'):

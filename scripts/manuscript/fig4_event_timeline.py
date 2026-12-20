@@ -59,6 +59,10 @@ LABEL_POS = {
 }
 
 
+# The Potato Famine is a potato failure; it is checked against the potato envelope in Fig. S7 and is left out of the
+# grain figures (Michael, 2026-12-20). The main-text grain analysis therefore has 22 events.
+NOT_GRAIN = {'PotatoFamine'}
+
 def envelope_crossings():
     """Return {'1 Month': M_D, '3 Months': M_D}: where the global all-grain upper envelope first reaches
     each supply threshold (first envelope step at or above it, no interpolation).
@@ -81,7 +85,7 @@ def main():
     # --- events: all-grain rows only, with numeric start and end years
     """Draw Figure 4: each event's M_D against its onset year, with the 1-month and 3-month crossing lines."""
     ev = pd.read_csv(ROOT / 'results/historical_events_computed.csv')
-    ev = ev[ev.crop_type == 'allgrain'].copy()
+    ev = ev[(ev.crop_type == 'allgrain') & ~ev.event_name.isin(NOT_GRAIN)].copy()
     ev['y0'] = ev.year_start.astype(int)
     ev['y1'] = pd.to_numeric(ev.year_end, errors='coerce').fillna(ONGOING_END).astype(int)
     ev['ongoing'] = ev.year_end.astype(str).str.contains('ongoing')
