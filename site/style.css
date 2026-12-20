@@ -144,3 +144,7 @@ code { font-size: 0.9em; }
 .formula-box { border-top: 1px solid var(--rule); padding-top: 10px; }
 .formula { margin: 0; font-size: 1.05rem; color: var(--navy); }
 .formula-box .hint { margin: 4px 0 0; }
+
+/* short note under the header */
+.card.new { border-left: 4px solid var(--navy); padding: 12px 18px; }
+.card.new p { margin: 0; }

@@ -12,6 +12,10 @@ size could remove: the upper bound when the most productive grid cells are hit f
 least productive are. The bounds are compared with the world's grain buffers (one month of consumption, three
 months, and total ending stocks).
 
+**A magnitude with bounds.** An earthquake's magnitude does not say how much damage to expect. An AgRichter magnitude
+comes with bounds on the production at risk, wherever the disruption hits. At $M_D = 6$ (1 million km²), that is 2% to
+32% of the world's grain calories.
+
 This repository holds the `agrichter` Python package, the scripts that rebuild every figure and table in the
 manuscript and SI, and a source-traced audit of the 23 historical events.
 
