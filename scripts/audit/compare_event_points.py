@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Write the event points that Figures 2 and 3 plot, using the agrichter code of one tree.
+"""Write the event points that Figures 1 and 4 plot, using the agrichter code of one tree.
 
 Run it once on a checkout of the pre-fix parser and once on this repository, against
 the same SPAM 2020 files, to see which points the parser fix moved. The values are

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
-Figure S4: Tail-Model Sensitivity for the Exceedance-Probability Analysis (Figure 1)
+Figure S4: Tail-Model Sensitivity for the Exceedance-Probability Analysis (Figure 2)
 
-Figure 1 uses a deliberately conservative exponential tail calibrated so that
+Figure 2 uses a deliberately conservative exponential tail calibrated so that
 P(|shock| > sigma) = 0.32. This supplementary analysis quantifies how sensitive
 the headline return periods are to that modeling choice by comparing four tail
 models fitted to the same detrended USDA production shocks (1960-present):
@@ -19,8 +19,8 @@ buffer and total ending stocks), with 95% bootstrap confidence intervals.
 
 Outputs: results/figureS4_tail_sensitivity.png / .svg
 
-Note (2026-12-15): "Figure 1" above is the exceedance-probability ("Fragility Gap") Figure 1 of
-Jan-Jul 2026 (scripts/fig4_overhaul.py, retired). The December 2026 Figure 1 plots the observed shortfalls
+Note (2026-12-15): "Figure 2" above is the exceedance-probability ("Fragility Gap") Figure 2 of
+Jan-Jul 2026 (scripts/fig4_overhaul.py, retired). The December 2026 Figure 2 plots the observed shortfalls
 directly and fits no tail model, so this figure now supports the return periods quoted in the text rather
 than a main figure.
 
@@ -53,7 +53,7 @@ N_BOOT = 1000
 
 
 def compute_shocks():
-    """Detrended fractional production shocks, matching Figure 1 (linear trend)."""
+    """Detrended fractional production shocks, matching Figure 2 (linear trend)."""
     prod_df = load_usda_wide("production")
     allgrain = prod_df[
         (prod_df['Commodity'] == 'Allgrain') & (prod_df['Country'] == 'World')
@@ -91,7 +91,7 @@ def fit_models(shocks):
 
     models = {}
 
-    # 1. Conservative exponential (Figure 1 calibration)
+    # 1. Conservative exponential (Figure 2 calibration)
     lam_c = sigma / (-np.log(0.32))
     models['Conservative exponential'] = lambda x, lam=lam_c: np.exp(-x / lam)
 

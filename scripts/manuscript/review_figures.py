@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
-"""Figures 1, 2 and 3 and Figs. S4, S5 and S7 of the PNAS review manuscript (AgRichter_first_pass.tex).
+"""Figures 1, 2 and 4 and Figs. S4, S5 and S7 of the PNAS review manuscript (AgRichter_first_pass.tex).
 
     python3 scripts/manuscript/review_figures.py
 
-Writes results/figure3_categories.png, figure2_categories.png, figure1_observed.png,
+Writes results/figure4_categories.png, figure1_categories.png, figure2_observed.png,
 figureS4_observed_trends.png, figureS5_categories.png and figureS7_potatoes.png. The four global envelopes
 are cached in results/cache/review/ (rebuilt on every run). Needs results/historical_events_computed.csv
 (step0_event_points.py) and the Laki and El Nino footprint sensitivities (scripts/audit/), SPAM 2020 and
 the USDA PSD files.
 
-Events are grouped as historical analogues, whole-country scenarios and El Nino 2015-16. Figure 1 compares
+Events are grouped as historical analogues, whole-country scenarios and El Nino 2015-16. Figure 2 compares
 2020 exposure with observed annual world shortfalls relative to a 1960-2025 trend; Fig. S4 repeats the
 shortfalls for three trend forms; Fig. S5 scales each point by loss fractions 1, 0.5 and 0.25; Fig. S7 is
 the separate potato example in tonnes.
@@ -75,7 +75,7 @@ def get(crop):
 d=get('allgrain')
 assert len(d)==22   # all 22 grain events have all-grain exposure
 
-# --- Figure 3: M_D of each event. For Laki and El Nino the filled marker is the source-traced footprint
+# --- Figure 4: M_D of each event. For Laki and El Nino the filled marker is the source-traced footprint
 # that the paper plots and the open marker is the original workbook (catalogue) footprint.
 fig,axes=plt.subplots(1,2,figsize=(13.8,7.4),layout='constrained')
 for ax,group,ttl in zip(axes,[hist+[enso],ct],['A   Historical analogues and El Niño','B   Whole-country scenarios']):
@@ -94,7 +94,7 @@ for ax,group,ttl in zip(axes,[hist+[enso],ct],['A   Historical analogues and El 
     ax.tick_params(axis='y',length=0,pad=8)
     ax.grid(axis='x',alpha=.22)
     ax.spines['left'].set_visible(False)
-save(fig,'figure3_categories')
+save(fig,'figure4_categories')
 def points(ax,e,scale=1,size=54):
     """Scatter events e at (M_D, kcal x scale), styled by group."""
     for group,c,m,l in sets:
@@ -110,7 +110,7 @@ def levels(ax,values,stocks=True):
     for v,c,ls in zip(values,[teal,rust,'#763b93'],[':', '--','-.']):
         ax.axhline(v,color=c,ls=ls,lw=1.6,zorder=2)
 ref=[Line2D([],[],color=c,ls=ls,lw=2,label=l) for c,ls,l in zip([teal,rust,'#763b93'],[':','--','-.'],['One month','Three months','Ending stocks'])]
-# --- Figure 2: envelopes for all grains (top) and wheat, maize, rice, with event points and supply lines.
+# --- Figure 1: envelopes for all grains (top) and wheat, maize, rice, with event points and supply lines.
 # n = events with positive exposure for each crop (asserted so a dropped footprint stops the run).
 fig=plt.figure(figsize=(11.6,9))
 gs=fig.add_gridspec(2,3,height_ratios=[1.4,1],hspace=.32,wspace=.13)
@@ -137,8 +137,8 @@ for j,(crop,title,n) in enumerate(zip(crops,['A   All grains','B   Wheat','C   M
             ax.text(.1,a[k]*1.16,l,color=c,fontsize=10)
 fig.supylabel('Grain production exposed (kcal)',x=.036)
 fig.supxlabel(r'Disruption magnitude, $M_D$',y=.035)
-save(fig,'figure2_categories')
-# --- Figure 1 and Fig. S4: all-grain exposure as a share of SPAM 2020 world production, beside observed
+save(fig,'figure1_categories')
+# --- Figure 2 and Fig. S4: all-grain exposure as a share of SPAM 2020 world production, beside observed
 # world shortfalls (USDA PSD Allgrain, 1960-2025) relative to a fitted trend.
 A=np.load(cache/'allgrain.npz')
 world=A['up'].max()   # SPAM 2020 world all-grain production (kcal): the envelope's end point
@@ -152,7 +152,7 @@ assert list(y.index)==list(range(1960,2026))
 C,S=[worldseries(k).loc[2019:2021].mean() for k in ['consumption','endingstocks']]
 base=np.array([C/12,C/4,S])   # the same three buffers, in 1000 MT (for panel B, relative to trend)
 x=np.arange(len(y))
-# trend forms: linear (Fig. 1 and Fig. S4A), quadratic (S4B), log-linear (S4C)
+# trend forms: linear (Fig. 2 and Fig. S4A), quadratic (S4B), log-linear (S4C)
 trends=[np.polyval(np.polyfit(x,y,1),x),np.polyval(np.polyfit(x,y,2),x),np.exp(np.polyval(np.polyfit(x,np.log(y),1),x))]
 def loss(fit):
     """Shortfall below the fitted trend, % of the fitted value (0 in years above trend)."""
@@ -182,7 +182,7 @@ b.bar(y.index,s,width=.85,color=navy)
 b.set(xlim=(1959,2026),ylim=(0,32),xlabel='Year',ylabel='Share of fitted production (%)')
 b.annotate('2002   12.2%',(2002,s.max()),xytext=(1985,16),arrowprops=dict(arrowstyle='-',color=gray))
 fig.legend(handles=keys+ref,ncol=3,loc='lower center',frameon=False)
-save(fig,'figure1_observed')
+save(fig,'figure2_observed')
 # Fig. S4: the shortfalls under the three trend forms; none reaches the 3-month buffer (asserted)
 fig,axs=plt.subplots(3,1,figsize=(10,7.1),sharex=True)
 fig.subplots_adjust(hspace=.44,bottom=.16)

@@ -6,7 +6,7 @@ Two world maps (Robinson) of SPAM 2020 all-grain land at its native 5-arcminute 
      the most productive cells (highest kcal per hectare) taken first until their harvested area is 10^M_D km^2;
   b) the land behind the lower bound at the magnitude where the lower bound reaches total stocks: the least
      productive cells taken first.
-These are the two edges of the grey band in Figure 1. Grey shading in the background is all-grain production
+These are the two edges of the grey band in Figure 2. Grey shading in the background is all-grain production
 (log scale). The cells are ranked exactly as agrichter.analysis.envelope_v2 ranks them (yield P/H, stable sort),
 so each map holds the production its bound plots at that magnitude; the script checks this.
 

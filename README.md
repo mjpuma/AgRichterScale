@@ -26,10 +26,10 @@ at risk, and the buffers exceeded, for any disrupted area, magnitude or historic
 
 | | |
 |---|---|
-| **Fig. 3.** Historical events on the magnitude scale, by year of onset. | <img src="results/figure3_event_timeline.png" width="380" alt="Figure 3: event timeline"> |
-| **Fig. 2.** Global H-P envelopes for all grains, wheat, maize and rice. | <img src="results/figure2_hp_envelopes.png" width="380" alt="Figure 2: global H-P envelopes"> |
-| **Fig. 4.** Location leverage: how much where a disruption falls matters in each country. | <img src="results/figure4_location_leverage.png" width="380" alt="Figure 4: location leverage map"> |
-| **Fig. 1.** The envelope against the buffers, as shares of world grain, beside observed shortfalls. | <img src="results/figure1_envelope.png" width="380" alt="Figure 1: envelope against the buffers"> |
+| **Fig. 1.** Global H-P envelopes for all grains, wheat, maize and rice. | <img src="results/figure1_hp_envelopes.png" width="380" alt="Figure 1: global H-P envelopes"> |
+| **Fig. 2.** The envelope against the buffers, as shares of world grain, beside observed shortfalls. | <img src="results/figure2_envelope.png" width="380" alt="Figure 2: envelope against the buffers"> |
+| **Fig. 3.** Location leverage: how much where a disruption falls matters in each country. | <img src="results/figure3_location_leverage.png" width="380" alt="Figure 3: location leverage map"> |
+| **Fig. 4.** Historical events on the magnitude scale, by year of onset. | <img src="results/figure4_event_timeline.png" width="380" alt="Figure 4: event timeline"> |
 
 Event points are each footprint's **2020 exposure** at loss fraction 1, not observed losses.
 

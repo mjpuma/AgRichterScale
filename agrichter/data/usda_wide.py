@@ -1,6 +1,6 @@
 """Shared loader for wide-format USDA PSD grain files (years as columns).
 
-Used by the Figure 1 risk scripts and the methodology/sensitivity supplements.
+Used by the Figure 2 risk scripts and the methodology/sensitivity supplements.
 Values are in the native USDA PSD unit (1000 MT).
 
 Provenance: July 2026 fixes (written to give all scripts one loader for the refreshed USDA files).

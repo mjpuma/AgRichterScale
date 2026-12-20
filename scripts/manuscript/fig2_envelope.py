@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Figure 1: where the magnitude scale meets the global grain buffers.
+"""Figure 2: where the magnitude scale meets the global grain buffers.
 
 Left panel: share of world grain production (log scale) against magnitude M_D, with
   - the global all-grain H-P envelope (upper bound thick, lower bound thin, band between them),
@@ -14,13 +14,13 @@ Left panel: share of world grain production (log scale) against magnitude M_D, w
 Right panel: the observed record on the same share axis, each year's shortfall of world Allgrain production
 below its linear trend, 1960-2025 (only shortfalls of at least 0.5% are drawn; the worst year is labelled).
 
-Output: results/figure1_envelope.png and .pdf (Overleaf: figures/figure1_envelope_2026-12-17.png).
+Output: results/figure2_envelope.png and .pdf (Overleaf: figures/figure2_envelope_2026-12-17.png).
 Data: SPAM 2020 (envelope), USDAdata/ (shocks and buffers, via agrichter.workflow.calculate_shocks),
 results/historical_events_computed.csv (step0_event_points.py).
 
 Provenance: the shock model (linear detrending of USDA world production) is from the Jan 2026 "Fragility Gap"
-Figure 1 of the Python port (scripts/fig4_overhaul.py). This redesign, "option C", was written in the Nov-Dec
-2026 audit (scripts/drafts/fig4_options.py and fig1_envelope.py, branch drafts/figure-1-and-3-options) and
+Figure 2 of the Python port (scripts/fig4_overhaul.py). This redesign, "option C", was written in the Nov-Dec
+2026 audit (scripts/drafts/fig4_options.py and fig2_envelope.py, branch drafts/figure-1-and-3-options) and
 approved by Michael on 2026-12-15; it had not reached main before the 2026-12-15 cleanup, which merged the
 data step and the drawing into this one file without changing either.
 """
@@ -98,7 +98,7 @@ def data():
     viz = AgRichterScaleVisualizer(Config(crop_type='allgrain', root_dir='.'), use_event_types=True)
     ev['cls'] = ev.event_type.map(viz._consolidate_event_type)
     styles = {k: dict(v) for k, v in viz.event_type_styles.items()}
-    styles['Compound/Other']['marker'] = 'h'   # hexagon, as in Figs 2 and 3
+    styles['Compound/Other']['marker'] = 'h'   # hexagon, as in Figs 1 and 4
     ev['name'] = [SHORT.get(e, d) for e, d in zip(ev.event_name, ev.display_name)]
     # only the years with a shortfall are kept
     return dict(M_env=M_env, up=up, lo_M=lo_M, lo=lo, th=th, obs=obs[obs > 0], yrs=yrs[obs > 0], ev=ev, styles=styles)
@@ -201,7 +201,7 @@ def main():
                                     markersize=10, label='Observed annual shortfall'))
     fig.legend(handles=handles, loc='upper center', bbox_to_anchor=(0.51, 0.045), ncol=3, frameon=False, fontsize=13.5)
     for ext in ('png', 'pdf'):
-        fig.savefig(OUT / f'figure1_envelope.{ext}', dpi=300 if ext == 'png' else None, bbox_inches='tight', facecolor='white')
+        fig.savefig(OUT / f'figure2_envelope.{ext}', dpi=300 if ext == 'png' else None, bbox_inches='tight', facecolor='white')
     print('upper/lower crossing of total stocks', round(m_up, 3), round(m_lo, 3),
           {k: round(cross(M, up, v), 3) for k, v in th.items()}, {k: round(cross(lo_M, lo, v), 3) for k, v in th.items()})
     print('area km2 at crossings', round(10 ** m_up), round(10 ** m_lo), 'world grain area km2', round(10 ** M.max()))

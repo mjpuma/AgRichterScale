@@ -12,7 +12,7 @@
     { key: '3-month supply', color: '#e08214', dash: '9 6', cls: '' },
     { key: 'Total stocks', color: '#762a83', dash: '14 5 3 5', cls: '' },
   ];
-  // Driver classes as in Fig. 2 (colour, marker)
+  // Driver classes as in Fig. 1 (colour, marker)
   const DRIVERS = {
     'Climate & Weather': ['#1f77b4', 'circle'],
     'Conflict & Policy': ['#d62728', 'square'],
@@ -64,7 +64,7 @@
     return (p >= 10 ? p.toFixed(0) : p >= 1 ? p.toFixed(1) : p.toFixed(2)) + '%';
   }
   function refProduction(crop) {
-    // share denominator: SPAM 2020 world production of the crop (kcal), as in Fig. 1
+    // share denominator: SPAM 2020 world production of the crop (kcal), as in Fig. 2
     return DATA.crops[crop].total_kcal;
   }
   function refLabel(crop) {

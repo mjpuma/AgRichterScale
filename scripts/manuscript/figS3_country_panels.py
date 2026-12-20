@@ -6,7 +6,7 @@ Generates country-level H-P envelope figures for major producers and additional 
 to show varying envelope shapes.
 
 Provenance: Python port (Dec 2025) as scripts/fig3_country_envelopes.py, the original six-country
-Figure 4. The location-leverage map replaced that figure in December 2026; the per-country panels it writes
+Figure 3. The location-leverage map replaced that figure in December 2026; the per-country panels it writes
 to results/individual_plots/figure3_<country>_individual.png are Fig. S3 (Egypt and Australia;
 Overleaf: individual_plots/figure3_egypt_individual_2026-11.png and ..._australia_individual_2026-12.png).
 It still writes the old six-panel results/figure3_country_envelopes.png and
@@ -192,10 +192,10 @@ def get_global_stats():
 
 
 def journal_panel(country, data, folder):
-    """SI panels use the same colours, units, symbols and thresholds as Figure 2."""
+    """SI panels use the same colours, units, symbols and thresholds as Figure 1."""
     import numpy as np
     from agrichter.visualization import journal_style
-    from scripts.manuscript.fig2_hp_envelopes import FILL, NAVY, STYLES, THRESH, consolidate
+    from scripts.manuscript.fig1_hp_envelopes import FILL, NAVY, STYLES, THRESH, consolidate
 
     with mpl.rc_context():
         mpl.rcParams.update(mpl.rcParamsDefault)
