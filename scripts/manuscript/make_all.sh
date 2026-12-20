@@ -2,7 +2,7 @@
 # Rebuild every figure and table in the manuscript and SI, in dependency order.
 #
 #   bash scripts/manuscript/make_all.sh            # everything (about 15-30 minutes)
-#   bash scripts/manuscript/make_all.sh --recompute  # also rebuild the Fig 2 and Fig 3 caches
+#   bash scripts/manuscript/make_all.sh --recompute  # also rebuild the Fig 1 and Fig 3 caches
 #
 # Needs SPAM 2020 V2r2 production and harvested-area CSVs (scripts/data/prepare_spam_v2r2.py) in the
 # repository root, or set AGRICHTER_SPAM_ROOT to the folder that holds spam2020V2r2_global_production/ and
@@ -29,11 +29,11 @@ python3 scripts/audit/event_grid_coverage.py logs/manuscript/step0_event_points.
 python3 scripts/audit/laki_footprint_sensitivity.py --spam-root "${AGRICHTER_SPAM_ROOT:-.}" --out results/laki_footprint_sensitivity.csv
 python3 scripts/audit/enso_footprint_sensitivity.py --spam-root "${AGRICHTER_SPAM_ROOT:-.}" --out results/enso2015_footprint_sensitivity.csv
 # 1-4. Main figures (Fig 3 and Table S3 need the per-country metrics first)
-run fig1_event_timeline.py
-run fig2_hp_envelopes.py ${RECOMPUTE}
+run fig1_hp_envelopes.py ${RECOMPUTE}
+run fig2_envelope.py
 run country_envelope_metrics.py
 run fig3_location_leverage.py ${RECOMPUTE}
-run fig4_envelope.py
+run fig4_event_timeline.py
 # Supplementary figures
 run figS1_global_maps.py
 run figS2_comparative.py

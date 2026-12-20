@@ -192,10 +192,10 @@ def get_global_stats():
 
 
 def journal_panel(country, data, folder):
-    """SI panels use the same colours, units, symbols and thresholds as Figure 2."""
+    """SI panels use the same colours, units, symbols and thresholds as Figure 1."""
     import numpy as np
     from agrichter.visualization import journal_style
-    from scripts.manuscript.fig2_hp_envelopes import FILL, NAVY, STYLES, THRESH, consolidate
+    from scripts.manuscript.fig1_hp_envelopes import FILL, NAVY, STYLES, THRESH, consolidate
 
     with mpl.rc_context():
         mpl.rcParams.update(mpl.rcParamsDefault)

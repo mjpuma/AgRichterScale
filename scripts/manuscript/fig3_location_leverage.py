@@ -20,7 +20,7 @@ envelope with maize and wheat moved between provinces to the official Crop Estim
 which is 9.9x. The map colour and Table S3 keep the published inputs.
 
 Output: results/figure3_location_leverage.png, .svg and .pdf
-(Overleaf: figures/figure3_location_leverage_2026-12c.png).
+(Overleaf: figures/figure3_location_leverage_2026-12-17b.png).
 The example envelopes are cached in results/cache/fig3_example_envelopes.csv; pass --recompute to rebuild
 them from SPAM 2020 (set AGRICHTER_SPAM_ROOT if SPAM is not under the repository root).
 Borders: Natural Earth 1:50m admin-0 countries, downloaded by cartopy on first use and joined to SPAM on the

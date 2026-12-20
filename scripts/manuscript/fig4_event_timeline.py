@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Figure 1: the 23 plotted historical events on a timeline of magnitude against year of onset.
+"""Figure 4: the 23 plotted historical events on a timeline of magnitude against year of onset.
 
 x: years of each event (a bar from start to end year, a marker at the onset year; an arrow marks an
    event that is still ongoing). The axis is broken into three segments (1305-1330, 1775-1885, 1915-2026)
@@ -14,10 +14,10 @@ USDA PSD Allgrain supply thresholds.
 Markers follow the event driver classes (climate & weather, conflict & policy, pest & disease, geophysical,
 compound/other). All values are 2020 exposure at loss fraction 1, not observed losses.
 
-Output: results/figure1_event_timeline.png (Overleaf: figures/figure1_event_timeline_2026-12b.png).
+Output: results/figure4_event_timeline.png (Overleaf: figures/figure4_event_timeline_2026-12-17.png).
 
 Provenance: written in the Nov-Dec 2026 audit as scripts/drafts/fig1_option_timeline.py (PR 22) and adopted
-by Michael as Figure 1 on 2026-12-14. Moved here and commented in the 2026-12-15 cleanup; the drawing code is
+by Michael as Figure 4 on 2026-12-14. Moved here and commented in the 2026-12-15 cleanup; the drawing code is
 unchanged. The envelope and the event-type styles come from the Python port of Michael's MATLAB AgRichter code.
 """
 import logging
@@ -40,7 +40,7 @@ from agrichter.visualization import journal_style  # noqa: E402
 
 journal_style.apply()
 
-OUT = ROOT / 'results' / 'figure1_event_timeline.png'
+OUT = ROOT / 'results' / 'figure4_event_timeline.png'
 # Broken x axis: the three year ranges and their relative panel widths
 SEGMENTS = [(1305, 1330), (1775, 1885), (1915, 2026)]
 WIDTHS = [1.0, 2.2, 4.4]
@@ -59,12 +59,16 @@ LABEL_POS = {
 }
 
 
+# The Potato Famine is a potato failure; it is checked against the potato envelope in Fig. S7 and is left out of the
+# grain figures (Michael, 2026-12-20). The main-text grain analysis therefore has 22 events.
+NOT_GRAIN = {'PotatoFamine'}
+
 def envelope_crossings():
     """Return {'1 Month': M_D, '3 Months': M_D}: where the global all-grain upper envelope first reaches
     each supply threshold (first envelope step at or above it, no interpolation).
 
     The envelope has 1,000 points spaced evenly in log10(area), so this step value lies at most about 0.007
-    M_D above the interpolated crossing used in Fig. 4, Fig. S5 and the text (5.24 vs 5.235, 5.84 vs 5.839):
+    M_D above the interpolated crossing used in Fig. 2, Fig. S5 and the text (5.24 vs 5.235, 5.84 vs 5.839):
     invisible at the figure's scale. Noted in the 2026-12-17 bug review."""
     cfg = Config(crop_type='allgrain', root_dir=str(ROOT), use_dynamic_thresholds=True)
     prod, harv = GridDataManager(cfg).load_spam_data()
@@ -79,9 +83,9 @@ def envelope_crossings():
 
 def main():
     # --- events: all-grain rows only, with numeric start and end years
-    """Draw Figure 1: each event's M_D against its onset year, with the 1-month and 3-month crossing lines."""
+    """Draw Figure 4: each event's M_D against its onset year, with the 1-month and 3-month crossing lines."""
     ev = pd.read_csv(ROOT / 'results/historical_events_computed.csv')
-    ev = ev[ev.crop_type == 'allgrain'].copy()
+    ev = ev[(ev.crop_type == 'allgrain') & ~ev.event_name.isin(NOT_GRAIN)].copy()
     ev['y0'] = ev.year_start.astype(int)
     ev['y1'] = pd.to_numeric(ev.year_end, errors='coerce').fillna(ONGOING_END).astype(int)
     ev['ongoing'] = ev.year_end.astype(str).str.contains('ongoing')

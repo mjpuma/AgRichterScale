@@ -1,7 +1,7 @@
 """MATLAB-exact H-P Envelope visualization with convergence analysis.
 
 Draws an H-P envelope with the historical events and thresholds. Used by Fig. S3 (the country panels)
-and, for its event-type classes, by Figure 2.
+and, for its event-type classes, by Figure 1.
 
 Provenance: Python port (Oct 2025). Changed in the July 2026 fixes (event labels) and in the Nov-Dec 2026 audit
 (the y axis now reads "SPAM 2020 production disrupted at loss fraction 1").
@@ -488,7 +488,7 @@ class HPEnvelopeVisualizer:
             logger.warning("No events data provided for plotting")
             return
         
-        # Priority events for labeling (same as Fig 1)
+        # Priority events for labeling (same as Fig 4)
         priority_map = {
             'allgrain': ['DustBowl', 'ChineseFamine1960', 'Drought18761878', 'ENSO2015_2016', 
                          'SovietFamine1921', 'Ethiopia', 'Bangladesh', 'SahelDrought2010',

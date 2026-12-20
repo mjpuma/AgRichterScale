@@ -44,11 +44,11 @@ Run all of them with `bash scripts/manuscript/make_all.sh`. Outputs go to `resul
 | Manuscript item | Overleaf file | Script (`scripts/manuscript/`) | Output in `results/` |
 |---|---|---|---|
 | (input to Figs 1, 2, 4, S5, Table S2) | – | `step0_event_points.py` | `historical_events_computed.csv` |
-| Figure 1, event timeline | `figures/figure1_event_timeline_2026-12b.png` | `fig1_event_timeline.py` | `figure1_event_timeline.png` |
-| Figure 2, global H-P envelopes | `figures/figure2_hp_envelopes_2026-12.png` | `fig2_hp_envelopes.py` | `figure2_hp_envelopes.png` / `.pdf` |
+| Figure 1, global H-P envelopes | `figures/figure1_hp_envelopes_2026-12-17.png` | `fig1_hp_envelopes.py` | `figure1_hp_envelopes.png` / `.pdf` |
+| Figure 2, share of world grain | `figures/figure2_envelope_2026-12-17.png` | `fig2_envelope.py` | `figure2_envelope.png` / `.pdf` |
 | (input to Fig 3, Table S3) | – | `country_envelope_metrics.py` | `country_envelope_metrics.csv` |
-| Figure 3, location leverage | `figures/figure3_location_leverage_2026-12c.png` | `fig3_location_leverage.py` | `figure3_location_leverage.png` / `.svg` / `.pdf` |
-| Figure 4, share of world grain | `figures/figure4_envelope_2026-12.png` | `fig4_envelope.py` | `figure4_envelope.png` / `.pdf` |
+| Figure 3, location leverage | `figures/figure3_location_leverage_2026-12-17b.png` | `fig3_location_leverage.py` | `figure3_location_leverage.png` / `.svg` / `.pdf` |
+| Figure 4, event timeline | `figures/figure4_event_timeline_2026-12-17.png` | `fig4_event_timeline.py` | `figure4_event_timeline.png` |
 | Fig. S1, global maps | `figures/figureS1_global_maps.png` | `figS1_global_maps.py` | `figureS1_global_maps.png` |
 | Fig. S2, national fingerprints | `figures/figureS2_comparative_envelopes_semilogx.png` | `figS2_comparative.py` | `figureS2_comparative_envelopes_semilogx.png` |
 | Fig. S3, Egypt and Australia envelopes | `individual_plots/figure3_egypt_individual_2026-11.png`, `…australia_individual_2026-12.png` | `figS3_country_panels.py` | `individual_plots/figure3_<country>_individual.png` |
@@ -94,11 +94,11 @@ later. Each Python file's opening docstring gives the same information in more d
 | File | Written | Changed by | Was |
 |---|---|---|---|
 | `step0_event_points.py` | Python port | July fixes, audit, cleanup | Computation half of `scripts/fig1_agrichter_scale.py` |
-| `fig1_event_timeline.py` | audit | cleanup | `scripts/drafts/fig1_option_timeline.py` |
-| `fig2_hp_envelopes.py` | audit | cleanup | `scripts/drafts/fig2_refined.py` (the `--mode=numbers` variant) |
+| `fig4_event_timeline.py` | audit | cleanup | `scripts/drafts/fig1_option_timeline.py` |
+| `fig1_hp_envelopes.py` | audit | cleanup | `scripts/drafts/fig2_refined.py` (the `--mode=numbers` variant) |
 | `country_envelope_metrics.py` | audit | cleanup | `scripts/drafts/country_envelope_metrics.py` |
 | `fig3_location_leverage.py` | audit | cleanup | `scripts/drafts/fig3_refined.py` |
-| `fig4_envelope.py` | audit | cleanup | `scripts/drafts/fig4_options.py` and `fig4_envelope.py` (on branch `drafts/figure-1-and-3-options` only) |
+| `fig2_envelope.py` | audit | cleanup | `scripts/drafts/fig4_options.py` and `fig4_envelope.py` (on branch `drafts/figure-1-and-3-options` only) |
 | `figS1_global_maps.py` | Python port | cleanup | `scripts/figS1_global_maps.py` |
 | `figS2_comparative.py` | Python port | July fixes, cleanup | `scripts/figS2_comparative.py` |
 | `figS3_country_panels.py` | Python port | audit, cleanup | `scripts/fig3_country_envelopes.py` (the old six-country Figure 3; its per-country panels are now Fig. S3) |
@@ -114,7 +114,7 @@ later. Each Python file's opening docstring gives the same information in more d
 `screen_faostat_disruptions.py`, `inspect_faostat_snapshot.py`, `link_faostat_observations.py`,
 `validate_historical_registry.py`, `build_archival_reconstruction.py`, `audit_event_footprints.py`,
 `audit_event_classification.py` and `compare_event_points.py` were all written in the audit. So were
-`laki_footprint_sensitivity.py` and `enso_footprint_sensitivity.py`, whose CSVs Figure 1 reads for the
+`laki_footprint_sensitivity.py` and `enso_footprint_sensitivity.py`, whose CSVs Figure 4 reads for the
 open "catalogue footprint" markers. Each one's documentation is in `docs/`, as linked from the README.
 
 ### `scripts/data/`
@@ -141,5 +141,5 @@ evidence tables, the softened claims and the footprint corrections, and they kee
 - $M_D$ is fixed by the footprint's harvested area; the loss fraction is a separate severity (Fig. S5, explorer). Before, partial loss lowered $M_D$ by log10 f.
 - Energy now comes from the [pinned FAO model in FoodNutritionDB](docs/guide/DATA.md#grain-energy). This supersedes the USDA FoodData Central factors from PR #28. The USDA PSD consumption and stock series are unchanged.
 - Pearl millet (SPAM `PMIL_A`) is now in the all-grain basket; the port had mapped SPAM 2010's PMIL/SMIL to `MILL_A` (small millet) only.
-- Fig. 4 and the explorer divide by SPAM 2020 world production (one denominator).
+- Fig. 2 and the explorer divide by SPAM 2020 world production (one denominator).
 - The Laki and El Niño audit scripts read the thresholds from `Config` instead of typed-in values.

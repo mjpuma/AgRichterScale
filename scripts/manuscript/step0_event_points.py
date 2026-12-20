@@ -11,7 +11,7 @@ years and region joined from ancillary/food_disruptions.csv.
 
 Provenance: this is the computation half of scripts/fig1_agrichter_scale.py (Python port, Jan 2026; CSV
 export added Jan-Feb 2026; footprint fixes in the Nov-Dec 2026 audit, PRs 10, 19, 21 and 22). That script
-also drew the original "AgRichter Scale" Figure 1, which the event timeline replaced in December 2026; the
+also drew the original "AgRichter Scale" Figure 4, which the event timeline replaced in December 2026; the
 cleanup of 2026-12-15 kept only the computation. The CSV is identical to the one the old script wrote.
 
 Run from anywhere: python3 scripts/manuscript/step0_event_points.py

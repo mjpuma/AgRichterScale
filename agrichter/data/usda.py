@@ -433,7 +433,7 @@ class AgriPhaseThresholdCalculator:
             # Use the full USDA "Allgrain" aggregate (wheat, corn, rice,
             # barley, oats, rye, millet, sorghum, mixed grain) so the
             # threshold basket matches the SPAM allgrain envelope and the
-            # Figure 4 risk analysis. Summing only wheat+rice+maize (the old
+            # Figure 2 risk analysis. Summing only wheat+rice+maize (the old
             # behavior) understated the buffers by ~10%.
             avg_consumption, avg_stocks = self._allgrain_means_from_wide(year_range)
         else:

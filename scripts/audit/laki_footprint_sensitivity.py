@@ -14,7 +14,7 @@ They are exposure, not observed losses.
     python scripts/audit/laki_footprint_sensitivity.py --repo-only --out results/laki_footprint_sensitivity_repo_only.csv
 
 Provenance: Nov-Dec 2026 audit (PR 21); documented in docs/LAKI_FOOTPRINT_CHECK.md. Its output
-results/laki_footprint_sensitivity.csv gives Figure 1 the catalogue-footprint marker for Laki. Moved to
+results/laki_footprint_sensitivity.csv gives Figure 4 the catalogue-footprint marker for Laki. Moved to
 scripts/audit/ in the 2026-12-15 cleanup.
 """
 import os

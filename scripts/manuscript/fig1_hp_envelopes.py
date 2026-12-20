@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Figure 2: global H-P (harvest-production) envelopes for all grains, wheat, maize and rice.
+"""Figure 1: global H-P (harvest-production) envelopes for all grains, wheat, maize and rice.
 
 Each panel plots production disrupted (kcal, log scale) against magnitude M_D = log10(disrupted harvested
 area, km2). The shaded band is the H-P envelope from SPAM 2020: its upper bound adds grid cells from the
@@ -12,8 +12,8 @@ The large All grains panel names every event: small events (M_D < 4.6) beside th
 mid-size cluster (4.6 <= M_D < 5.8) by number with a key at lower right, and the largest events
 (M_D >= 5.8) in a column with leader lines. The three crop panels below carry no names.
 
-Output: results/figure2_hp_envelopes.png and .pdf (Overleaf: figures/figure2_hp_envelopes_2026-12.png).
-The envelopes and events are cached in results/cache/fig2_envelopes.pkl; pass --recompute to rebuild them
+Output: results/figure1_hp_envelopes.png and .pdf (Overleaf: figures/figure1_hp_envelopes_2026-12-17.png).
+The envelopes and events are cached in results/cache/fig1_envelopes.pkl; pass --recompute to rebuild them
 (set AGRICHTER_SPAM_ROOT if SPAM is not under the repository root).
 
 Provenance: the envelope algorithm is the Python port of Michael J. Puma's MATLAB AgRichter code (Oct 2025),
@@ -38,12 +38,15 @@ os.chdir(ROOT)
 from agrichter.visualization import journal_style  # noqa: E402
 
 OUT = ROOT / 'results'
-CACHE = OUT / 'cache' / 'fig2_envelopes.pkl'
+CACHE = OUT / 'cache' / 'fig1_envelopes.pkl'
+# The Potato Famine is a potato failure; it is checked against the potato envelope in Fig. S7 and is left out of the
+# grain figures (Michael, 2026-12-20). The main-text grain analysis therefore has 22 events.
+NOT_GRAIN = {'PotatoFamine'}
 CROPS = [('allgrain', 'All grains'), ('wheat', 'Wheat'), ('maize', 'Maize'), ('rice', 'Rice')]
 NAVY, FILL = '#08306b', '#c6dbef'   # envelope bounds and band
 # Config threshold key -> (legend label, colour, line style)
 THRESH = {'1 Month': ('1-month supply', '#fdb863', ':'), '3 Months': ('3-month supply', '#e08214', '--')}
-# Driver classes as in the event registry figures; compound is a hexagon as in Fig 1
+# Driver classes as in the event registry figures; compound is a hexagon as in Fig 4
 STYLES = {
     'Climate & Weather': ('#1f77b4', 'o'),
     'Conflict & Policy': ('#d62728', 's'),
@@ -174,8 +177,10 @@ def number_cluster(ax, mid):
 
 
 def main():
-    """Draw Figure 2 from the cache (rebuilt with --recompute or when missing)."""
+    """Draw Figure 1 from the cache (rebuilt with --recompute or when missing)."""
     d = compute() if ('--recompute' in sys.argv or not CACHE.exists()) else pickle.load(open(CACHE, 'rb'))
+    for v in d.values():
+        v['ev'] = v['ev'][~v['ev'].event_name.isin(NOT_GRAIN)]
     # Reset any style set while computing, then apply the journal style
     mpl.rcParams.update(mpl.rcParamsDefault)
     journal_style.apply()
@@ -198,14 +203,17 @@ def main():
         ax.texts[-1].set_fontsize(14)   # the panel title is the last text added
 
     # The envelope and its bounds are described in the caption, not the legend
+    # Only driver classes that appear in the figure (none is Pest & Disease once the Potato Famine is left out)
+    present = {c for v in d.values() for c in v['ev'].event_type.apply(consolidate)}
     h = [mpl.lines.Line2D([0], [0], color=c, ls=ls, lw=2.0, label=lab) for lab, c, ls in THRESH.values()]
     h += [mpl.lines.Line2D([0], [0], marker=mk, color='w', markerfacecolor=c, markeredgecolor='#222222',
-                           markeredgewidth=0.6, markersize=10, label=k) for k, (c, mk) in STYLES.items()]
+                           markeredgewidth=0.6, markersize=10, label=k) for k, (c, mk) in STYLES.items()
+          if k in present]
     fig.legend(handles=h, loc='lower center', ncol=4, fontsize=13, frameon=False, bbox_to_anchor=(0.54, 0.02),
                columnspacing=1.8, handlelength=2.4)
     for ext in ('png', 'pdf'):
-        fig.savefig(OUT / f'figure2_hp_envelopes.{ext}', dpi=300 if ext == 'png' else None, bbox_inches='tight', facecolor='white')
-    print('saved', OUT / 'figure2_hp_envelopes.png')
+        fig.savefig(OUT / f'figure1_hp_envelopes.{ext}', dpi=300 if ext == 'png' else None, bbox_inches='tight', facecolor='white')
+    print('saved', OUT / 'figure1_hp_envelopes.png')
 
 
 if __name__ == '__main__':
