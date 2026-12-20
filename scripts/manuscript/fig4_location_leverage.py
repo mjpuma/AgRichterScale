@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Figure 3: location leverage. A world map of envelope width with nine normalised national envelopes.
+"""Figure 4: location leverage. A world map of envelope width with nine normalised national envelopes.
 
 Map: each country is coloured by its all-grain envelope width at 10% of national grain area (upper /
 lower envelope production; results/country_envelope_metrics.csv). Wide envelopes mean that where a
@@ -19,9 +19,9 @@ envelope with maize and wheat moved between provinces to the official Crop Estim
 (ancillary/south_africa_official_provincial_production_v1.csv; national totals and mapped areas unchanged),
 which is 9.9x. The map colour and Table S3 keep the published inputs.
 
-Output: results/figure3_location_leverage.png, .svg and .pdf
-(Overleaf: figures/figure3_location_leverage_2026-12c.png).
-The example envelopes are cached in results/cache/fig3_example_envelopes.csv; pass --recompute to rebuild
+Output: results/figure4_location_leverage.png, .svg and .pdf
+(Overleaf: figures/figure4_location_leverage_2026-12-17b.png).
+The example envelopes are cached in results/cache/fig4_example_envelopes.csv; pass --recompute to rebuild
 them from SPAM 2020 (set AGRICHTER_SPAM_ROOT if SPAM is not under the repository root).
 Borders: Natural Earth 1:50m admin-0 countries, downloaded by cartopy on first use and joined to SPAM on the
 FIPS 10-4 country code.
@@ -53,7 +53,7 @@ from agrichter.visualization import journal_style  # noqa: E402
 journal_style.apply()
 
 OUT = ROOT / 'results'
-CACHE = OUT / 'cache' / 'fig3_example_envelopes.csv'
+CACHE = OUT / 'cache' / 'fig4_example_envelopes.csv'
 # (SPAM ADM0_NAME, label, anchor lon/lat for the leader line)
 TOP = [
     ('United States of America', 'USA', (-98.0, 39.0)),
@@ -214,7 +214,7 @@ def add_row(fig, ax_map, row, m, env, y0, top):
 
 
 def main():
-    """Draw Figure 3: the envelope-width map and the normalised country examples."""
+    """Draw Figure 4: the envelope-width map and the normalised country examples."""
     m = pd.read_csv(OUT / 'country_envelope_metrics.csv')
     # use the cached example envelopes unless asked to recompute or an example is missing from the cache
     env = pd.read_csv(CACHE) if CACHE.exists() else None
@@ -238,8 +238,8 @@ def main():
     add_row(fig, ax_map, BOTTOM, m, env, 0.115, top=False)
 
     for ext in ('png', 'svg', 'pdf'):
-        fig.savefig(OUT / f'figure3_location_leverage.{ext}', dpi=300 if ext == 'png' else None, bbox_inches='tight', facecolor='white')
-    print('saved', OUT / 'figure3_location_leverage.png')
+        fig.savefig(OUT / f'figure4_location_leverage.{ext}', dpi=300 if ext == 'png' else None, bbox_inches='tight', facecolor='white')
+    print('saved', OUT / 'figure4_location_leverage.png')
 
 
 if __name__ == '__main__':

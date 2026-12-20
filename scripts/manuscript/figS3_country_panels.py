@@ -6,7 +6,7 @@ Generates country-level H-P envelope figures for major producers and additional 
 to show varying envelope shapes.
 
 Provenance: Python port (Dec 2025) as scripts/fig3_country_envelopes.py, the original six-country
-Figure 3. The location-leverage map replaced that figure in December 2026; the per-country panels it writes
+Figure 4. The location-leverage map replaced that figure in December 2026; the per-country panels it writes
 to results/individual_plots/figure3_<country>_individual.png are Fig. S3 (Egypt and Australia;
 Overleaf: individual_plots/figure3_egypt_individual_2026-11.png and ..._australia_individual_2026-12.png).
 It still writes the old six-panel results/figure3_country_envelopes.png and

@@ -9,7 +9,7 @@
 | Event metadata | `ancillary/food_disruptions.csv`, `ancillary/event_attributes.csv` | Driver class, years, region | Wording softened in the audit ([SOFTENED_CLAIMS](../SOFTENED_CLAIMS.md)) |
 | Country and crop codes | `ancillary/CountryCode_Convert.xls`, `Nutrition_SPAMcrops.xls`, `Foodcodes_SPAMtoFAOSTAT.xls` | MATLAB-era lookup tables | GDAM, FIPS 10-4 and ISO3 codes |
 | Caloric content | `agrichter/core/energy.py` (`CALORIC_CONTENT`) | kcal per gram for each grain | |
-| Country borders | Natural Earth 1:50m admin-0 | Downloaded by cartopy | Figure 3 and Fig. S1 |
+| Country borders | Natural Earth 1:50m admin-0 | Downloaded by cartopy | Figure 4 and Fig. S1 |
 | Historical evidence (audit only) | `ancillary/*_v1.csv`, `historical_event_registry.csv`, `historical_loss_evidence_seed.csv` | Opened FAO, USDA, GIEWS, journal and archival pages | Index: [Audit records](AUDIT.md) |
 | FAOSTAT production (audit only) | Local FAOSTAT QCL snapshot (not in git) | FAO FAOSTAT | [FAOSTAT_SCREENING](../FAOSTAT_SCREENING.md) |
 

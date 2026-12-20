@@ -43,5 +43,5 @@ python -m pytest --no-cov tests                         # about 17 minutes; a fe
 python scripts/manuscript/tableS2_verification.py       # envelope invariants; exits non-zero on failure
 ```
 
-Natural Earth borders are downloaded by cartopy on first use. Figure 3 and Fig. S1 need them, so run those
+Natural Earth borders are downloaded by cartopy on first use. Figure 4 and Fig. S1 need them, so run those
 two once with network access.

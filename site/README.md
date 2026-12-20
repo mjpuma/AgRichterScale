@@ -1,6 +1,6 @@
 # AgRichter Scale explorer (GitHub Pages)
 
-A static page that redraws the global H-P envelope (Fig. 2) and the buffer comparison (Fig. 4) in the browser.
+A static page that redraws the global H-P envelope (Fig. 2) and the buffer comparison (Fig. 1) in the browser.
 A reader enters a disrupted harvested area, a magnitude M_D or a historical event, and a loss share, and sees
 the range of production removed and which buffers (1-month supply, 3-month supply, total stocks) it exceeds.
 

@@ -12,7 +12,7 @@ The large All grains panel names every event: small events (M_D < 4.6) beside th
 mid-size cluster (4.6 <= M_D < 5.8) by number with a key at lower right, and the largest events
 (M_D >= 5.8) in a column with leader lines. The three crop panels below carry no names.
 
-Output: results/figure2_hp_envelopes.png and .pdf (Overleaf: figures/figure2_hp_envelopes_2026-12.png).
+Output: results/figure2_hp_envelopes.png and .pdf (Overleaf: figures/figure2_hp_envelopes_2026-12-17.png).
 The envelopes and events are cached in results/cache/fig2_envelopes.pkl; pass --recompute to rebuild them
 (set AGRICHTER_SPAM_ROOT if SPAM is not under the repository root).
 
@@ -43,7 +43,7 @@ CROPS = [('allgrain', 'All grains'), ('wheat', 'Wheat'), ('maize', 'Maize'), ('r
 NAVY, FILL = '#08306b', '#c6dbef'   # envelope bounds and band
 # Config threshold key -> (legend label, colour, line style)
 THRESH = {'1 Month': ('1-month supply', '#fdb863', ':'), '3 Months': ('3-month supply', '#e08214', '--')}
-# Driver classes as in the event registry figures; compound is a hexagon as in Fig 1
+# Driver classes as in the event registry figures; compound is a hexagon as in Fig 3
 STYLES = {
     'Climate & Weather': ('#1f77b4', 'o'),
     'Conflict & Policy': ('#d62728', 's'),

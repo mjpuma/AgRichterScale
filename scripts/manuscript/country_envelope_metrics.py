@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Per-country all-grain envelope metrics behind Figure 3 and Table S3.
+"""Per-country all-grain envelope metrics behind Figure 4 and Table S3.
 
 For every country with at least 1,000 km2 of SPAM 2020 grain harvested area, this builds the national
 all-grain H-P envelope and records:
   width_10pct    upper / lower envelope production when 10% of the country's grain area is disrupted
-                 ("location leverage" at a size-normalised footprint; the Figure 3 map colour).
+                 ("location leverage" at a size-normalised footprint; the Figure 4 map colour).
   width_M4       the same ratio at M_D = 4 (10,000 km2), for countries with more than 20,000 km2 of grain.
   area_cross_1m, area_cross_3m
                  smallest disrupted area whose upper-envelope production reaches the national 1-month or

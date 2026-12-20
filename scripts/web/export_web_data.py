@@ -2,16 +2,16 @@
 """Export the data behind the AgRichter web explorer (site/) to site/data/agrichter.json.
 
 The web explorer is a static page (GitHub Pages) that redraws the H-P envelope of Fig. 2 and the buffer view
-of Fig. 4 in the browser and lets a reader enter a disrupted area. It runs no science of its own: every number
+of Fig. 1 in the browser and lets a reader enter a disrupted area. It runs no science of its own: every number
 it shows comes from this file, which is computed with the same package functions as the manuscript figures.
 
 What is exported, for each crop (all grains, wheat, maize, rice):
   * the global H-P envelope from SPAM 2020: upper and lower production bounds (kcal) against disrupted
     harvested area (km2), each on its own area sequence, thinned to about 600 points evenly spaced in M_D;
-  * the 1-month and 3-month supply thresholds and total ending stocks (USDA PSD 2019-2021, as in Figs. 2, 4);
+  * the 1-month and 3-month supply thresholds and total ending stocks (USDA PSD 2019-2021, as in Figs. 1, 2);
   * the historical event footprints from results/historical_events_computed.csv (step0_event_points.py):
     2020 exposure at loss fraction 1, not observed losses;
-and, for all grains only (as in Fig. 4):
+and, for all grains only (as in Fig. 1):
   * world trend production (kcal), total ending stocks (kcal), and the observed annual shortfalls of world
     production below its linear trend (USDA PSD, 1960 onward).
 
@@ -69,7 +69,7 @@ def main():
     stats = calculate_shocks()
     kpt_all = 1e9 * Config(crop_type='allgrain', root_dir='.').get_caloric_content()   # kcal per 1000 MT
     # USDA linear-trend production in the last year (kcal). Exported for reference only: the explorer's share
-    # denominator is the SPAM 2020 total ('total_kcal' below), as in Fig. 4 (site/app.js, refProduction).
+    # denominator is the SPAM 2020 total ('total_kcal' below), as in Fig. 1 (site/app.js, refProduction).
     world = stats['current_trend_prod'] * kpt_all
     events = pd.read_csv(ROOT / 'results' / 'historical_events_computed.csv')
     viz = AgRichterScaleVisualizer(Config(crop_type='allgrain', root_dir='.'), use_event_types=True)
@@ -98,7 +98,7 @@ def main():
         }
         print(crop, 'upper', len(up_m), 'lower', len(lo_m), 'events', len(ev), 'thresholds', thr)
 
-    # Fig. 4 quantities (all grains)
+    # Fig. 1 quantities (all grains)
     from agrichter.data.usda_wide import load_usda_wide
     p = load_usda_wide('production')
     yrs = p[(p.Commodity == 'Allgrain') & (p.Country == 'World')].sort_values('Year').Year.values

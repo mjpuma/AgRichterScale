@@ -20,18 +20,18 @@ bash scripts/manuscript/make_all.sh
 ```
 
 Every script finds the repository root by itself, so it can be run from any folder:
-`python3 scripts/manuscript/fig4_envelope.py`. Outputs go to `results/`, and each script's log goes to
-`logs/manuscript/`. Figures 2 and 3 cache their envelopes in `results/cache/` (not tracked). Pass
+`python3 scripts/manuscript/fig1_envelope.py`. Outputs go to `results/`, and each script's log goes to
+`logs/manuscript/`. Figures 2 and 4 cache their envelopes in `results/cache/` (not tracked). Pass
 `--recompute` to rebuild those caches.
 
 | Order | Script | Makes | Overleaf file |
 |---|---|---|---|
 | 0 | `step0_event_points.py` | `historical_events_computed.csv`: event area, production and M_D per crop (2020 exposure at loss fraction 1) | – |
-| 1 | `fig1_event_timeline.py` | `figure1_event_timeline.png` | `figures/figure1_event_timeline_2026-12b.png` |
-| 2 | `fig2_hp_envelopes.py` | `figure2_hp_envelopes.png` / `.pdf` | `figures/figure2_hp_envelopes_2026-12.png` |
-| 3 | `country_envelope_metrics.py` | `country_envelope_metrics.csv` (input to Fig 3 and Table S3) | – |
-| 4 | `fig3_location_leverage.py` | `figure3_location_leverage.png` / `.svg` / `.pdf` | `figures/figure3_location_leverage_2026-12c.png` |
-| 5 | `fig4_envelope.py` | `figure4_envelope.png` / `.pdf` | `figures/figure4_envelope_2026-12.png` |
+| 1 | `fig1_envelope.py` | `figure1_envelope.png` / `.pdf` | `figures/figure1_envelope_2026-12-17.png` |
+| 2 | `fig2_hp_envelopes.py` | `figure2_hp_envelopes.png` / `.pdf` | `figures/figure2_hp_envelopes_2026-12-17.png` |
+| 3 | `fig3_event_timeline.py` | `figure3_event_timeline.png` | `figures/figure3_event_timeline_2026-12-17.png` |
+| 4 | `country_envelope_metrics.py` | `country_envelope_metrics.csv` (input to Fig 4 and Table S3) | – |
+| 5 | `fig4_location_leverage.py` | `figure4_location_leverage.png` / `.svg` / `.pdf` | `figures/figure4_location_leverage_2026-12-17b.png` |
 | 6 | `figS1_global_maps.py` | `figureS1_global_maps.png` | `figures/figureS1_global_maps.png` |
 | 7 | `figS2_comparative.py` | `figureS2_comparative_envelopes_semilogx.png` | `figures/figureS2_comparative_envelopes_semilogx.png` |
 | 8 | `figS3_country_panels.py` | `individual_plots/figure3_<country>_individual.png` (Egypt and Australia are Fig. S3) and `country_stocks_verification_table.csv` | `individual_plots/figure3_egypt_individual_2026-11.png`, `…australia_individual_2026-12.png` |
@@ -45,16 +45,16 @@ Every script finds the repository root by itself, so it can be run from any fold
 Overleaf keeps a dated copy of each figure (`_2026-12b` and so on). The repository writes one undated file
 per output, so copy the new PNG to Overleaf under a new dated name when a figure changes.
 
-Figure 1 also reads `results/laki_footprint_sensitivity.csv` and `results/enso2015_footprint_sensitivity.csv`.
+Figure 3 also reads `results/laki_footprint_sensitivity.csv` and `results/enso2015_footprint_sensitivity.csv`.
 These are committed outputs of `scripts/audit/laki_footprint_sensitivity.py` and
-`scripts/audit/enso_footprint_sensitivity.py`, and Figure 1 uses them for the open "catalogue footprint" markers.
+`scripts/audit/enso_footprint_sensitivity.py`, and Figure 3 uses them for the open "catalogue footprint" markers.
 
 ## Data the scripts need
 
 - SPAM 2020 V2r2 production and harvested-area CSVs (not in git; Harvard Dataverse doi:10.7910/DVN/SWPENT, converted with `scripts/data/prepare_spam_v2r2.py`). Set `AGRICHTER_SPAM_RELEASE=V2r0` to reproduce the earlier V2r0 outputs.
 - `USDAdata/` (USDA PSD world grain production, consumption and ending stocks, refreshed 2026-07-14).
 - `ancillary/`: the event footprint workbooks, the footprint overrides, the event metadata and the code tables.
-- Natural Earth borders, which cartopy downloads on first use (Fig. 3 and Fig. S1).
+- Natural Earth borders, which cartopy downloads on first use (Fig. 4 and Fig. S1).
 
 ## Audit tools (`audit/`)
 

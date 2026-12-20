@@ -488,7 +488,7 @@ class HPEnvelopeVisualizer:
             logger.warning("No events data provided for plotting")
             return
         
-        # Priority events for labeling (same as Fig 1)
+        # Priority events for labeling (same as Fig 3)
         priority_map = {
             'allgrain': ['DustBowl', 'ChineseFamine1960', 'Drought18761878', 'ENSO2015_2016', 
                          'SovietFamine1921', 'Ethiopia', 'Bangladesh', 'SahelDrought2010',

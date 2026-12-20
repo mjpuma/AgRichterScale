@@ -64,7 +64,7 @@
     return (p >= 10 ? p.toFixed(0) : p >= 1 ? p.toFixed(1) : p.toFixed(2)) + '%';
   }
   function refProduction(crop) {
-    // share denominator: SPAM 2020 world production of the crop (kcal), as in Fig. 4
+    // share denominator: SPAM 2020 world production of the crop (kcal), as in Fig. 1
     return DATA.crops[crop].total_kcal;
   }
   function refLabel(crop) {

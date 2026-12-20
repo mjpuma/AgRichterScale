@@ -10,7 +10,7 @@ They are exposure, not observed losses.
     python scripts/audit/enso_footprint_sensitivity.py --spam-root /path/to/spam --out results/enso2015_footprint_sensitivity.csv
 
 Provenance: Nov-Dec 2026 audit (PR 22); documented in docs/ENSO2015_FOOTPRINT_CHECK.md. Its output
-results/enso2015_footprint_sensitivity.csv gives Figure 1 the catalogue-footprint marker for El Nino.
+results/enso2015_footprint_sensitivity.csv gives Figure 3 the catalogue-footprint marker for El Nino.
 Moved to scripts/audit/ in the 2026-12-15 cleanup.
 """
 import os
