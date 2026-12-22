@@ -44,6 +44,9 @@ N_POINTS = 600
 TRACED = {
     'Laki1783': 'Footprint re-traced in the 2026 audit (Iceland, Egypt, Chalisa-famine states of India, North China '
                 'Plain); the original workbook footprint is kept as a sensitivity. See docs/LAKI_FOOTPRINT_CHECK.md.',
+    'Drought18761878': 'Footprint re-traced in the 2026 audit to places where a source reports drought, crop failure or '
+                       'famine (northern China, parts of India, northeastern Brazil and others); the original workbook '
+                       'footprint of 25 whole countries is kept as a sensitivity. See the Supplementary Information.',
     'ENSO2015_2016': 'Footprint re-traced in the 2026 audit to the documented losses (southern Africa, Central '
                      'America, Ethiopia, Viet Nam, Indonesia). See docs/ENSO2015_FOOTPRINT_CHECK.md.',
 }

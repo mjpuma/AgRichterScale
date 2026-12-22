@@ -6,9 +6,9 @@ x: years of each event (a bar from start to end year, a marker at the onset year
    whose widths are set by WIDTHS.
 y: magnitude M_D = log10(all-grain SPAM 2020 harvested area of the footprint, km2), read from
    results/historical_events_computed.csv (step0_event_points.py).
-Laki 1783 and El Nino 2015-16 are plotted on their source-traced footprints; an open marker joined by a thin
-line shows each one's original workbook ("catalogue") footprint, read from the audit's sensitivity tables
-results/laki_footprint_sensitivity.csv and results/enso2015_footprint_sensitivity.csv.
+Laki 1783, the Great Drought 1876-78 and El Nino 2015-16 are plotted on their source-traced footprints; an open
+marker joined by a thin line shows each one's original workbook ("catalogue") footprint, read from the audit's
+sensitivity tables results/{laki,great_drought,enso2015}_footprint_sensitivity.csv.
 Dashed lines: the M_D at which the global all-grain upper envelope first reaches the 1-month and 3-month
 USDA PSD Allgrain supply thresholds.
 Markers follow the event driver classes (climate & weather, conflict & policy, pest & disease, geophysical,
@@ -49,7 +49,7 @@ ONGOING_END = 2024  # end year drawn for events whose year_end is "ongoing"
 # Hand-placed so that no label overlaps a marker, a bar or a threshold line.
 LABEL_POS = {
     'GreatFamine': (0, -44, 'center'), 'Laki1783': (8, 36, 'left'), 'NoSummer': (-6, 14, 'left'),
-    'PotatoFamine': (12, -14, 'center'), 'Drought18761878': (-6, 14, 'right'),
+    'PotatoFamine': (12, -14, 'center'), 'Drought18761878': (-6, 36, 'right'),
     'SovietFamine1921': (-4, 14, 'left'), 'DustBowl': (-4, 14, 'left'), 'ChineseFamine1960': (-4, 14, 'left'),
     'Bangladesh': (-8, 12, 'right'), 'Ethiopia': (-8, -12, 'right'), 'MillenniumDrought': (-8, 8, 'right'),
     'SahelDrought2010': (-10, -6, 'right'), 'ENSO2015_2016': (-12, 30, 'right'),
@@ -97,6 +97,7 @@ def main():
     # Events plotted on a source-traced footprint also show their workbook catalogue footprint (open marker)
     alt = {}
     for event, path in (('Laki1783', 'results/laki_footprint_sensitivity.csv'),
+                        ('Drought18761878', 'results/great_drought_footprint_sensitivity.csv'),
                         ('ENSO2015_2016', 'results/enso2015_footprint_sensitivity.csv')):
         sens = pd.read_csv(ROOT / path)
         alt[event] = float(sens[(sens.crop == 'allgrain') & (sens.variant == 'workbook')].magnitude.iloc[0])
@@ -144,7 +145,7 @@ def main():
                                 markeredgewidth=0.6, markersize=11, label=k)
                for k, v in styles.items() if k in set(ev.cls)]
     handles.append(mpl.lines.Line2D([0], [0], marker='o', color='#555555', lw=1.5, markerfacecolor='white', markersize=10,
-                                    label='Catalogue footprint (Laki, El Niño)'))
+                                    label='Catalogue footprint'))
     fig.legend(handles=handles, loc='upper center', ncol=3, frameon=False, bbox_to_anchor=(0.5, 1.03), fontsize=13)
     fig.savefig(OUT, dpi=200, bbox_inches='tight', facecolor='white')
     print('saved', OUT)

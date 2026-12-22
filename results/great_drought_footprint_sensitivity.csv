@@ -1,0 +1,17 @@
+crop,variant,harvest_area_2020_ha,production_2020_kcal,magnitude,x_3month_buffer,x_total_stocks,grid_cells,basis,what_it_tests
+allgrain,workbook,325584836.8,4.561397e+15,6.5127,1.921,1.615,295396,SPAM 2020 V2r2; mapping failures 203:no_fips,The workbook footprint: 25 whole countries.
+allgrain,traced_drought,134644475.8,1.741821e+15,6.1292,0.734,0.617,99810,SPAM 2020 V2r2,"Places where an opened source names drought, crop failure or famine in 1876-79, as plotted."
+allgrain,broad,214032919.9,2.656049e+15,6.3305,1.118,0.94,158019,SPAM 2020 V2r2,"traced_drought plus all India and Indonesia, Gansu, Ningxia, Egypt and mainland Southeast Asia."
+allgrain,broadest,235489151.9,3.086868e+15,6.372,1.3,1.093,169928,SPAM 2020 V2r2,"broad plus the Yangtze provinces and Sichuan, which no opened source names."
+wheat,workbook,74741950.8,9.698872e+14,5.8736,,,139763,SPAM 2020 V2r2; mapping failures 35:no_grid_cells;39:no_grid_cells;106:no_grid_cells;123:no_grid_cells;136:no_grid_cells;177:no_grid_cells;203:no_fips;215:no_grid_cells;247:no_grid_cells,The workbook footprint: 25 whole countries.
+wheat,traced_drought,48058937.4,6.435931e+14,5.6818,,,45812,SPAM 2020 V2r2; mapping failures 177:no_grid_cells;106:no_matching_subdivisions,"Places where an opened source names drought, crop failure or famine in 1876-79, as plotted."
+wheat,broad,56767154.3,7.510773e+14,5.7541,,,62458,SPAM 2020 V2r2; mapping failures 177:no_grid_cells;106:no_grid_cells;247:no_grid_cells;39:no_grid_cells;123:no_grid_cells;136:no_grid_cells,"traced_drought plus all India and Indonesia, Gansu, Ningxia, Egypt and mainland Southeast Asia."
+wheat,broadest,63708060.3,8.739973e+14,5.8042,,,72678,SPAM 2020 V2r2; mapping failures 177:no_grid_cells;106:no_grid_cells;247:no_grid_cells;39:no_grid_cells;123:no_grid_cells;136:no_grid_cells,"broad plus the Yangtze provinces and Sichuan, which no opened source names."
+maize,workbook,86574556.5,1.642905e+15,5.9374,,,222299,SPAM 2020 V2r2; mapping failures 35:no_grid_cells;203:no_fips,The workbook footprint: 25 whole countries.
+maize,traced_drought,31347226.5,4.967773e+14,5.4962,,,72565,SPAM 2020 V2r2,"Places where an opened source names drought, crop failure or famine in 1876-79, as plotted."
+maize,broad,41912442.8,6.741794e+14,5.6223,,,115783,SPAM 2020 V2r2,"traced_drought plus all India and Indonesia, Gansu, Ningxia, Egypt and mainland Southeast Asia."
+maize,broadest,46563561.8,7.675256e+14,5.668,,,125812,SPAM 2020 V2r2,"broad plus the Yangtze provinces and Sichuan, which no opened source names."
+rice,workbook,125572930.7,1.758626e+15,6.0989,,,160379,SPAM 2020 V2r2; mapping failures 203:no_fips,The workbook footprint: 25 whole countries.
+rice,traced_drought,39359882.2,5.172218e+14,5.5951,,,50358,SPAM 2020 V2r2,"Places where an opened source names drought, crop failure or famine in 1876-79, as plotted."
+rice,broad,92647451.0,1.116287e+15,5.9668,,,94390,SPAM 2020 V2r2,"traced_drought plus all India and Indonesia, Gansu, Ningxia, Egypt and mainland Southeast Asia."
+rice,broadest,102262635.4,1.326859e+15,6.0097,,,100701,SPAM 2020 V2r2,"broad plus the Yangtze provinces and Sichuan, which no opened source names."

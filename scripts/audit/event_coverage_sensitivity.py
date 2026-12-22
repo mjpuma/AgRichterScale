@@ -24,7 +24,11 @@ def main():
                               + extra.barley_t.fillna(0) * factors.BARL_A) * 1e6
     extra['stress_kcal'] = extra.hectares.fillna(0) * 10 * factors.MAIZ_A * 1e6
     assert not set(extra.index).intersection(sources.place)
-    assert set(extra.index).union(sources.place) == set(gaps[gaps.crop == 'allgrain'].place)
+    # Supplements exist for every gap; places no longer in any footprint (Singapore, since the Great Drought
+    # was traced to sources) are ignored
+    gap_places = set(gaps[gaps.crop == 'allgrain'].place)
+    assert gap_places <= set(extra.index).union(sources.place)
+    extra = extra.loc[extra.index.isin(gap_places)]
     rows, extended = [], []
     for event, group in gaps[gaps.crop == 'allgrain'].groupby('event'):
         additions = sources[sources.place.isin(group.place)]
