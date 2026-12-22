@@ -27,6 +27,7 @@ run step0_event_points.py
 python3 scripts/audit/independent_event_check.py
 python3 scripts/audit/event_grid_coverage.py logs/manuscript/step0_event_points.log "${AGRICHTER_SPAM_ROOT:-.}"
 python3 scripts/audit/laki_footprint_sensitivity.py --spam-root "${AGRICHTER_SPAM_ROOT:-.}" --out results/laki_footprint_sensitivity.csv
+python3 scripts/audit/great_drought_footprint_sensitivity.py --spam-root "${AGRICHTER_SPAM_ROOT:-.}" --out results/great_drought_footprint_sensitivity.csv
 python3 scripts/audit/enso_footprint_sensitivity.py --spam-root "${AGRICHTER_SPAM_ROOT:-.}" --out results/enso2015_footprint_sensitivity.csv
 # 1-4. Main figures (Fig 3 and Table S3 need the per-country metrics first)
 run fig1_hp_envelopes.py ${RECOMPUTE}

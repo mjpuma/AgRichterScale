@@ -109,7 +109,7 @@ def data():
 
 
 # Label offsets in points (dx, dy, horizontal alignment) for the events in the left panel
-LABEL = {'Drought18761878': (-10, 0, 'right'), 'ChineseFamine1960': (-10, 0, 'right'), 'Laki1783': (10, -2, 'left'),
+LABEL = {'Drought18761878': (10, 0, 'left'), 'ChineseFamine1960': (-10, 0, 'right'), 'Laki1783': (10, -2, 'left'),
          'NoSummer': (-10, 4, 'right'), 'ENSO2015_2016': (9, -10, 'left'), 'GreatFamine': (-14, 12, 'right'),
          'PotatoFamine': (-10, 0, 'right'), 'DustBowl': (-10, -2, 'right'), 'SovietFamine1921': (8, -12, 'left'),
          'SahelDrought2010': (9, -4, 'left'), 'Bangladesh': (-10, 2, 'right'), 'MillenniumDrought': (9, -6, 'left'),
